@@ -41,6 +41,8 @@ const AVATAR_MAX = 1024 * 1024;
 const IMG_BUCKET = 'erispulse-img';
 const IMG_PUBLIC_BASE = 'https://img.erisdev.com';
 const LOGO_URL_MAX = 512;                           // 模块 logo 地址长度上限
+// 模块所有者可自助编辑的字段白名单；verified / erisdev_site / submitter 为管理员或系统通道专属
+const OWNER_EDITABLE_FIELDS = ['package', 'author', 'description', 'repository', 'version', 'category', 'min_sdk_version', 'tags', 'i18n', 'logo'];
 
 // ── 模块托管域名（plugin-<label>.erisdev.com 单层 + 固定前缀；TLS 由 *.erisdev.com 免费通配符覆盖）──
 const DOMAIN_PREFIX = 'plugin-';
@@ -2148,7 +2150,9 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                     if (!isStaff(me)) return fail('FORBIDDEN', 403, '仅管理员可验证模块');
                     client_payload = { action: 'edit', name: b.name, type: b.type, uids: await myUidsJson(), staff: isStaff(me) ? 1 : 0, edit_data: JSON.stringify({ verified: !!b.verified }) };
                 } else if (b.action === 'edit') {
-                    const e = b.edit_data || {};
+                    const raw = b.edit_data || {};
+                    // 非管理员仅放行白名单字段；受控字段（verified / erisdev_site / submitter）由系统与管理员通道下发
+                    const e = isStaff(me) ? raw : Object.fromEntries(OWNER_EDITABLE_FIELDS.filter(k => k in raw).map(k => [k, raw[k]]));
                     if (e.logo !== undefined) {
                         const logoErr = checkLogo(e.logo);
                         if (logoErr) return fail('VALIDATION', 400, logoErr);
