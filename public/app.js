@@ -10,6 +10,7 @@ function makeT() {
     'zh-CN': {
         tagline: 'ErisPulse 统一身份中心与创作者工作台',
         login: '登录', register: '注册', logout: '退出', email: '邮箱', username: '用户名', password: '密码', code: '验证码',
+        loginDocs: '使用文档', backSite: '返回官网',
         tabCode: '验证码登录', tabPass: '密码登录', identifier: '用户名或邮箱',
         pwHintNew: '至少 8 位', sendCode: '发送验证码', registerLogin: '注册并登录',
         welcome: '欢迎', orEmail: '或使用邮箱', fillFirst: (f) => `请填写${f}`,
@@ -94,6 +95,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
     'zh-TW': {
         tagline: 'ErisPulse 統一身分中心與創作者工作台',
         login: '登入', register: '註冊', logout: '登出', email: '郵箱', username: '使用者名稱', password: '密碼', code: '驗證碼',
+        loginDocs: '使用文件', backSite: '返回官網',
         tabCode: '驗證碼登入', tabPass: '密碼登入', identifier: '使用者名稱或信箱',
         pwHintNew: '至少 8 位', sendCode: '發送驗證碼', registerLogin: '註冊並登入',
         welcome: '歡迎', orEmail: '或使用郵箱', fillFirst: (f) => `請填寫${f}`,
@@ -178,6 +180,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
     en: {
         tagline: 'ErisPulse identity center & creator workbench',
         login: 'Log In', register: 'Sign Up', logout: 'Log Out', email: 'Email', username: 'Username', password: 'Password', code: 'Code',
+        loginDocs: 'Documentation', backSite: 'Main site',
         tabCode: 'Code', tabPass: 'Password', identifier: 'Username or email',
         pwHintNew: 'At least 8 chars', sendCode: 'Send Code', registerLogin: 'Sign Up & Log In',
         welcome: 'Welcome', orEmail: 'or use email', fillFirst: (f) => `Enter your ${f}`,
@@ -262,6 +265,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
     ja: {
         tagline: 'ErisPulse 統一 ID センター & クリエイターワークベンチ',
         login: 'ログイン', register: '登録', logout: 'ログアウト', email: 'メール', username: 'ユーザー名', password: 'パスワード', code: 'コード',
+        loginDocs: 'ドキュメント', backSite: '公式サイト',
         tabCode: 'コード', tabPass: 'パスワード', identifier: 'ユーザー名またはメール',
         pwHintNew: '8 文字以上', sendCode: 'コード送信', registerLogin: '登録してログイン',
         welcome: 'ようこそ', orEmail: 'またはメール', fillFirst: (f) => `${f}を入力してください`,
@@ -346,6 +350,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
     ru: {
         tagline: 'Центр идентификации и рабочая станция ErisPulse',
         login: 'Вход', register: 'Регистрация', logout: 'Выйти', email: 'Почта', username: 'Имя пользователя', password: 'Пароль', code: 'Код',
+        loginDocs: 'Документация', backSite: 'Основной сайт',
         tabCode: 'По коду', tabPass: 'По паролю', identifier: 'Имя или email',
         pwHintNew: 'Минимум 8 символов', sendCode: 'Отправить код', registerLogin: 'Зарегистрироваться и войти',
         welcome: 'Добро пожаловать', orEmail: 'или по почте', fillFirst: (f) => `Введите: ${f}`,
@@ -855,6 +860,7 @@ function renderLogin(app) {
     <div class="login-wrap"><div class="login-panel">
         ${langRowHtml('login-lang')}
         <div class="login-logo">${LOGO_IMG(34)}</div>
+        <p class="login-tagline">${esc(t('tagline'))}</p>
         <div class="login-tabs">
             <button class="login-tab ${!isRegister ? 'active' : ''}" data-tab="login">${esc(t('login'))}</button>
             <button class="login-tab ${isRegister ? 'active' : ''}" data-tab="register">${esc(t('register'))}</button>
@@ -885,6 +891,11 @@ function renderLogin(app) {
         <div class="oauth-row" style="justify-content:center">
             ${oauthBtns}
         </div>` : ''}
+        <div class="login-foot">
+            <a href="https://www.erisdev.com/#docs/ecosystem/workbench.md" target="_blank" rel="noopener noreferrer">${esc(t('loginDocs'))}</a>
+            <span class="foot-sep"></span>
+            <a href="https://www.erisdev.com" target="_blank" rel="noopener noreferrer">${esc(t('backSite'))}</a>
+        </div>
     </div></div>`;
 
     app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; localStorage.setItem('wb-lang', LANG); render(); });
