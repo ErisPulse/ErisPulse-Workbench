@@ -65,6 +65,21 @@ function json(data, status = 200, extra = {}) {
         headers: { 'Content-Type': 'application/json', ...extra },
     });
 }
+
+// ── 跨域：生态官网来源可跨域读取公开端点（工作台自身同源无需此头）──
+const CORS_ORIGINS = ['https://www.erisdev.com', 'https://erisdev.com', 'https://erispulse.github.io', 'http://127.0.0.1:8765', 'http://localhost:8765'];
+function corsFor(request) {
+    const o = request.headers.get('Origin') || '';
+    return CORS_ORIGINS.includes(o) ? o : null;
+}
+function withCors(request, resp) {
+    const o = corsFor(request);
+    if (!o) return resp;
+    const h = new Headers(resp.headers);
+    h.set('Access-Control-Allow-Origin', o);
+    h.set('Vary', 'Origin');
+    return new Response(resp.body, { status: resp.status, headers: h });
+}
 const fail = (code, status, message) => json({ error: code, message: message || '' }, status);
 // 域名端点专用：附机读 reason 键（API 层 i18n 键），message 恒为英文；前端按 reason 查字典翻译
 const freason = (code, status, reason, message) => json({ error: code, reason: reason || '', message: message || '' }, status);
@@ -587,6 +602,17 @@ async function ensureTables(db) {
     await db.prepare('ALTER TABLE module_domains ADD COLUMN review INTEGER').run().catch(() => {});
     // 插件域名流量预算表（护栏用，抽样计数）
     await db.prepare('CREATE TABLE IF NOT EXISTS domain_quota (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)').run().catch(() => {});
+
+    // 文档页匿名评价：每路径每客户端每日一行，重复提交视为改票
+    await db.prepare(`CREATE TABLE IF NOT EXISTS docs_feedback (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        path TEXT NOT NULL, lang TEXT NOT NULL DEFAULT '',
+        vote TEXT NOT NULL, comment TEXT NOT NULL DEFAULT '',
+        ip_hash TEXT NOT NULL, day TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE(path, ip_hash, day)
+    )`).run().catch(() => {});
+    await db.prepare('CREATE INDEX IF NOT EXISTS idx_docs_feedback_path ON docs_feedback(path)').run().catch(() => {});
 }
 
 // raw.githubusercontent 的 CDN 会缓存旧内容：查询串变化即视为不同资源，用于拿到刚提交后的快照
@@ -965,6 +991,14 @@ export default {
             return env.ASSETS.fetch(request);
         }
 
+        // 跨域预检：允许来源回显 Origin，其余不带 CORS 头（浏览器侧默认拒绝读取）
+        if (method === 'OPTIONS') {
+            const pre = { 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' };
+            const o = corsFor(request);
+            if (o) pre['Access-Control-Allow-Origin'] = o;
+            return new Response(null, { status: 204, headers: pre });
+        }
+
         try {
             // ── 编码闸门：所有写请求先按严格 UTF-8 体检（GBK 字节直接 415）──
             if (method === 'POST' || method === 'PUT' || method === 'PATCH') {
@@ -989,6 +1023,8 @@ export default {
                         ['GET', '/api/modules/stats'], ['GET', '/api/userinfo', 'OAuth token'],
                         ['GET', '/api/avatar/:uid'],
                         ['GET', '/api/public/domains', 'active hosted domains per module (?module=, public display)'],
+                        ['POST', '/api/public/docs-feedback', 'anonymous docs page vote {path, vote: up|down, comment?, lang?}; one per path/client/day'],
+                        ['GET', '/api/public/docs-feedback/stats', 'per-path vote counts (?path=)'],
                     ],
                     authed: [
                         ['GET', '/api/me'], ['PATCH', '/api/me'],
@@ -1254,7 +1290,40 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                 sql += ' LIMIT 100';
                 const q = mod ? db.prepare(sql).bind(mod) : db.prepare(sql);
                 const rows = await q.all();
-                return json({ domains: rows.results });
+                return withCors(request, json({ domains: rows.results }));
+            }
+
+            // ── 公开：文档页评价（匿名；每路径每客户端每日一票，重复提交视为改票）──
+            if (path === '/api/public/docs-feedback' && method === 'POST') {
+                await ensureTables(db);
+                const b = await request.json().catch(() => ({}));
+                const docPath = String(b.path || '').trim();
+                const vote = b.vote === 'up' || b.vote === 'down' ? b.vote : '';
+                const comment = String(b.comment || '').slice(0, 1000).trim();
+                const lang = String(b.lang || '').slice(0, 8);
+                if (!docPath || !/^[\w][\w\-./]{0,199}$/.test(docPath)) return withCors(request, fail('VALIDATION', 400, '无效的文档路径'));
+                if (!vote) return withCors(request, fail('VALIDATION', 400, 'vote 必须为 up 或 down'));
+                const day = new Date().toISOString().slice(0, 10);
+                const ip = request.headers.get('CF-Connecting-IP') || '';
+                const ipHash = await sha256(ip + ':' + day);
+                const existing = await db.prepare('SELECT id FROM docs_feedback WHERE path = ?1 AND ip_hash = ?2 AND day = ?3').bind(docPath, ipHash, day).first();
+                if (existing) {
+                    await db.prepare('UPDATE docs_feedback SET vote = ?1, comment = ?2, lang = ?3, created_at = datetime(\'now\') WHERE id = ?4').bind(vote, comment, lang, existing.id).run();
+                } else {
+                    await db.prepare('INSERT INTO docs_feedback (path, lang, vote, comment, ip_hash, day) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(docPath, lang, vote, comment, ipHash, day).run();
+                }
+                const up = await db.prepare('SELECT COUNT(*) AS n FROM docs_feedback WHERE path = ?1 AND vote = \'up\'').bind(docPath).first();
+                const down = await db.prepare('SELECT COUNT(*) AS n FROM docs_feedback WHERE path = ?1 AND vote = \'down\'').bind(docPath).first();
+                return withCors(request, json({ ok: true, up: up.n, down: down.n }));
+            }
+            if (path === '/api/public/docs-feedback/stats' && method === 'GET') {
+                await ensureTables(db);
+                const docPath = url.searchParams.get('path') || '';
+                if (!docPath || !/^[\w][\w\-./]{0,199}$/.test(docPath)) return withCors(request, fail('VALIDATION', 400, '无效的文档路径'));
+                const rows = await db.prepare('SELECT vote, COUNT(*) AS n FROM docs_feedback WHERE path = ?1 GROUP BY vote').bind(docPath).all();
+                const up = rows.results.find(r => r.vote === 'up');
+                const down = rows.results.find(r => r.vote === 'down');
+                return withCors(request, json({ up: up ? up.n : 0, down: down ? down.n : 0 }));
             }
 
             // ═══ 以下需要登录 ═══
