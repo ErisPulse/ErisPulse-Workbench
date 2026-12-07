@@ -21,7 +21,7 @@ function makeT() {
         navTokens: '访问令牌', navActivity: '生态动态', navClaims: '认领审核',
         tkName: '令牌名称', tkSkip2fa: '此令牌免动态码（跳过 2FA）', tkSkip2faHint: '生成需当场验证一次动态码；之后 CLI/CI 调用敏感接口不再要求 totp_code', badgeNo2fa: '免2FA', tkCreate: '生成令牌', tkOnce: '令牌仅显示一次，请立即保存', tkNone: '还没有令牌', tkLast: '最后使用', tkCreated: '创建时间', tkRevoke: '撤销', tkRevokeOk: '已撤销', tkUsage: '开放 API / CLI（epsdk push）/ 外部工具链：请求头 Authorization: Bearer epat_… 即等同你的登录态', tkCopied: '已复制',
         tkModalTitle: '令牌已生成', tkWarn: '完整令牌仅此一次显示，请立即复制保存：',
-        ecReleases: '最新发布', ecIssues: '近期 Issue', ecEmpty: '暂无数据',
+        ecReleases: '最新发布', ecIssues: '近期 Issue', ecEmpty: '暂无数据', ecChangelog: '最近改动',
         clClaim: '认领此模块', clReason: '申请理由（说明你是该模块的开发者）', clSubmit: '提交认领', clPending: '认领审核中', clSubmitted: '认领申请已提交，等待审核', clApprove: '通过', clReject: '驳回', clMy: '我的认领申请', clNone: '暂无申请',
         dashDesc: '模块生态的验证、角色与身份分发中心。',
         stat: { total: '生态模块', verified: '已验证', unverified: '待验证', users: '注册用户', release: '最新发布' },
@@ -106,7 +106,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         navTokens: '存取權杖', navActivity: '生態動態', navClaims: '認領審核',
         tkName: '權杖名稱', tkSkip2fa: '此權杖免動態碼（跳過 2FA）', tkSkip2faHint: '生成需當場驗證一次動態碼；之後 CLI/CI 呼叫敏感介面不再要求 totp_code', badgeNo2fa: '免2FA', tkCreate: '生成權杖', tkOnce: '權杖僅顯示一次，請立即保存', tkNone: '還沒有權杖', tkLast: '最後使用', tkCreated: '建立時間', tkRevoke: '撤銷', tkRevokeOk: '已撤銷', tkUsage: '開放 API / CLI（epsdk push）/ 外部工具鏈：請求頭 Authorization: Bearer epat_… 即等同你的登入態', tkCopied: '已複製',
         tkModalTitle: '權杖已生成', tkWarn: '完整權杖僅此一次顯示，請立即複製保存：',
-        ecReleases: '最新發布', ecIssues: '近期 Issue', ecEmpty: '暫無資料',
+        ecReleases: '最新發布', ecIssues: '近期 Issue', ecEmpty: '暫無資料', ecChangelog: '最近變動',
         clClaim: '認領此模組', clReason: '申請理由（說明你是該模組的開發者）', clSubmit: '提交認領', clSubmitted: '認領申請已提交，審核結果將透過郵件通知', clPending: '認領審核中', clApprove: '通過', clReject: '駁回', clMy: '我的認領申請', clNone: '暫無申請',
         dashDesc: '模組生態的驗證、角色與身分分發中心。',
         stat: { total: '生態模組', verified: '已驗證', unverified: '待驗證', users: '註冊使用者', release: '最新發布' },
@@ -191,7 +191,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         navTokens: 'Access Tokens', navActivity: 'Ecosystem', navClaims: 'Ownership Claims',
         tkName: 'Token name', tkSkip2fa: 'Skip 2FA for this token', tkSkip2faHint: 'Creating it requires a live code once; afterwards CLI/CI calls to sensitive endpoints need no totp_code', badgeNo2fa: 'no-2FA', tkCreate: 'Generate Token', tkOnce: 'Shown only once — save it now', tkNone: 'No tokens yet', tkLast: 'Last used', tkCreated: 'Created', tkRevoke: 'Revoke', tkRevokeOk: 'Revoked', tkUsage: 'Open API / CLI (epsdk push) / external tools: header Authorization: Bearer epat_… acts as your session', tkCopied: 'Copied',
         tkModalTitle: 'Token created', tkWarn: 'The full token is shown only once — copy it now:',
-        ecReleases: 'Releases', ecIssues: 'Recent Issues', ecEmpty: 'No data',
+        ecReleases: 'Releases', ecIssues: 'Recent Issues', ecEmpty: 'No data', ecChangelog: 'Recent Changes',
         clClaim: 'Claim this module', clReason: 'Reason (prove you develop this module)', clSubmit: 'Submit Claim', clSubmitted: 'Claim submitted. You will be notified by email once it is reviewed.', clPending: 'Pending review', clApprove: 'Approve', clReject: 'Reject', clMy: 'My Claims', clNone: 'No claims',
         dashDesc: 'Verification, roles and identity distribution for the module ecosystem.',
         stat: { total: 'Modules', verified: 'Verified', unverified: 'Unverified', users: 'Users', release: 'Latest Release' },
@@ -276,7 +276,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         navTokens: 'アクセストークン', navActivity: 'エコシステム', navClaims: '認定審査',
         tkName: 'トークン名', tkSkip2fa: 'このトークンは 2FA 不要', tkSkip2faHint: '作成時に一度だけコードが必要。以後の CLI/CI からの重要操作は totp_code 不要', badgeNo2fa: '2FA不要', tkCreate: '生成', tkOnce: 'トークンは一度しか表示されません。今すぐ保存', tkNone: 'トークンはまだありません', tkLast: '最終使用', tkCreated: '作成日時', tkRevoke: '失効', tkRevokeOk: '失効しました', tkUsage: 'オープン API / CLI（epsdk push）/ 外部ツール：ヘッダー Authorization: Bearer epat_… でログイン状態と同等', tkCopied: 'コピーしました',
         tkModalTitle: 'トークンを生成しました', tkWarn: '完全なトークンは一度だけ表示されます。今すぐコピーしてください：',
-        ecReleases: '最新リリース', ecIssues: '最近の Issue', ecEmpty: 'データなし',
+        ecReleases: '最新リリース', ecIssues: '最近の Issue', ecEmpty: 'データなし', ecChangelog: '最近の変更',
         clClaim: 'このモジュールを認定', clReason: '申請理由（開発者であることを説明）', clSubmit: '申請', clSubmitted: '引き取り申請を送信しました。審査結果はメールでお知らせします。', clPending: '審査中', clApprove: '承認', clReject: '却下', clMy: '自分の申請', clNone: '申請なし',
         dashDesc: 'モジュールエコシステムの検証・ロール・ID 配布センター。',
         stat: { total: 'モジュール', verified: '認証済み', unverified: '未認証', users: 'ユーザー', release: '最新リリース' },
@@ -361,7 +361,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         navTokens: 'Токены доступа', navActivity: 'Экосистема', navClaims: 'Заявки на владение',
         tkName: 'Название токена', tkSkip2fa: 'Токен без 2FA', tkSkip2faHint: 'При создании нужен один код; далее CLI/CI не требуют totp_code', badgeNo2fa: 'без 2FA', tkCreate: 'Создать токен', tkOnce: 'Показывается один раз — сохраните', tkNone: 'Токенов нет', tkLast: 'Последнее использование', tkCreated: 'Создан', tkRevoke: 'Отозвать', tkRevokeOk: 'Отозван', tkUsage: 'Открытый API / CLI (epsdk push) / внешние инструменты: заголовок Authorization: Bearer epat_… равен вашей сессии', tkCopied: 'Скопировано',
         tkModalTitle: 'Токен создан', tkWarn: 'Полный токен показывается один раз — скопируйте сейчас:',
-        ecReleases: 'Релизы', ecIssues: 'Недавние issues', ecEmpty: 'Нет данных',
+        ecReleases: 'Релизы', ecIssues: 'Недавние issues', ecEmpty: 'Нет данных', ecChangelog: 'Последние изменения',
         clClaim: 'Заявить права', clReason: 'Причина (докажите, что вы автор)', clSubmit: 'Подать заявку', clSubmitted: 'Заявка отправлена. Результат придёт на почту после проверки.', clPending: 'На проверке', clApprove: 'Одобрить', clReject: 'Отклонить', clMy: 'Мои заявки', clNone: 'Заявок нет',
         dashDesc: 'Центр верификации, ролей и идентификации экосистемы модулей.',
         stat: { total: 'Модулей', verified: 'Проверено', unverified: 'Не проверено', users: 'Пользователей', release: 'Релиз' },
@@ -2183,15 +2183,27 @@ async function viewTokens(v) {
 
 // ═══ 生态动态 ═══
 async function viewActivity(v) {
+    const ecCode = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');   // 条目里的 `模块名` 与 **加粗** 渲染成对应元素
     v.innerHTML = `<div class="page-title">${esc(t('navActivity'))}</div><div class="page-desc">ErisPulse / ErisPulse-ModuleRepo</div>
         <div class="card"><h3>${esc(t('ecReleases'))}</h3><div id="ec-rel"><div class="empty">${esc(t('loading'))}</div></div></div>
+        <div class="card"><h3>${esc(t('ecChangelog'))}</h3><div id="ec-log"><div class="empty">${esc(t('loading'))}</div></div></div>
         <div class="card"><h3>${esc(t('ecIssues'))}</h3><div id="ec-iss"><div class="empty">${esc(t('loading'))}</div></div></div>`;
     const d = await api('/api/ecosystem');
-    const rel = d.releases || [], iss = d.issues || [];
+    const rel = d.releases || [], iss = d.issues || [], log = d.changelog || [];
     v.querySelector('#ec-rel').innerHTML = rel.length ? `<table><tbody>${rel.map(r => `<tr>
         <td><a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none"><b>${esc(r.tag)}</b> <span class="muted" style="font-size:12px">${esc(String(r.name || '').slice(0, 40))}</span></a></td>
         <td class="muted" style="text-align:right;font-size:11px">${esc(r.date)}</td>
     </tr>`).join('')}</tbody></table>` : `<div class="empty">${esc(t('ecEmpty'))}</div>`;
+    // 最近改动：框架 CHANGELOG 最近 3 个版本，按 Dashboard 更新面板的样式呈现（版本行 + 分类分组 + 条目）
+    v.querySelector('#ec-log').innerHTML = log.length ? log.map(c => `
+        <div class="eclog-ver">
+            <div class="eclog-head"><b>${esc(c.version)}</b>${c.dev ? `<i class="eclog-dev">dev</i>` : ''}
+                <span class="eclog-date">${esc(c.date)}</span></div>
+            ${c.summary ? `<div class="eclog-summary">${ecCode(c.summary)}</div>` : ''}
+            ${c.groups.map(g => `<div class="eclog-group"><span class="eclog-dot ${esc(g.cat)}"></span>${esc(g.name)}<span class="eclog-count">${g.items.length}</span></div>
+                <ul>${g.items.map(it => `<li>${ecCode(it)}</li>`).join('')}</ul>`).join('')}
+            ${c.more > 0 ? `<div class="eclog-more">+${c.more}</div>` : ''}
+        </div>`).join('') : `<div class="empty">${esc(t('ecEmpty'))}</div>`;
     v.querySelector('#ec-iss').innerHTML = iss.length ? `<table><tbody>${iss.map(i => `<tr>
         <td><a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:var(--tx-p);text-decoration:none">#${i.number} ${esc(String(i.title).slice(0, 50))}</a></td>
         <td class="muted" style="text-align:right;font-size:11px">${esc(i.updated)}</td>

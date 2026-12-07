@@ -696,3 +696,28 @@ select { display: none !important; }
 .nselect-opt.on { font-weight: 600; }
 .nselect-opt.dis { opacity: .45; pointer-events: none; }
 [data-theme="dark"] .nselect-pop { box-shadow: 0 18px 48px -12px rgba(0, 0, 0, .6); }
+
+/* ═══ 生态动态 · 最近改动（框架 CHANGELOG）═══ */
+.eclog-ver { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--bd) 60%, transparent); }
+.eclog-ver:first-child { padding-top: 2px; }
+.eclog-ver:last-child { border-bottom: none; padding-bottom: 2px; }
+.eclog-head { display: flex; align-items: center; gap: 8px; }
+.eclog-head b { color: var(--accent); font-size: 13.5px; }
+.eclog-dev { font-style: normal; font-size: 10px; line-height: 1; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.eclog-date { margin-left: auto; font-size: 11px; color: var(--tx-t); }
+.eclog-summary { font-size: 12px; color: var(--tx-s); line-height: 1.6; margin: 6px 0 2px; }
+.eclog-group { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--tx-p); margin: 10px 0 5px; }
+.eclog-count { font-weight: 400; color: var(--tx-t); font-size: 11px; }
+.eclog-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tx-t); flex: none; }
+.eclog-dot.added { background: #3fa76e; }
+.eclog-dot.fixed { background: #e0a13c; }
+.eclog-dot.improved { background: var(--accent); }
+.eclog-dot.changed, .eclog-dot.refactored { background: #8a94a2; }
+.eclog-dot.removed, .eclog-dot.deprecated, .eclog-dot.breaking { background: #dd6b6b; }
+.eclog-dot.security { background: #b06ae0; }
+.eclog-dot.notice { background: #e0a13c; }
+.eclog-ver ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.eclog-ver li { font-size: 12px; color: var(--tx-s); line-height: 1.6; }
+.eclog-ver li::marker { color: var(--tx-t); }
+.eclog-ver li code { font-size: 11px; background: var(--accent-soft); color: var(--accent-h); padding: 1px 5px; border-radius: 5px; }
+.eclog-more { font-size: 11px; color: var(--tx-t); margin-top: 6px; }

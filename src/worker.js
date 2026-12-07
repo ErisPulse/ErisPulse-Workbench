@@ -86,6 +86,63 @@ const freason = (code, status, reason, message) => json({ error: code, reason: r
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
 
+// ── 框架 CHANGELOG 解析（生态动态「最近改动」卡）──
+// 与 Dashboard 更新面板同一数据源；全文 270 KB+，在边缘解析成结构化数据再下发
+const CHANGELOG_URL = 'https://raw.githubusercontent.com/ErisPulse/ErisPulse/Develop/v2/CHANGELOG.md';
+const CHANGELOG_CAT = [
+    [/^(新增|added)/i, 'added'], [/^(修复|fixed|bug)/i, 'fixed'], [/^(优化|改进|improved)/i, 'improved'],
+    [/^(变更|调整|changed)/i, 'changed'], [/^(移除|removed)/i, 'removed'], [/^(废弃|弃用|deprecated)/i, 'deprecated'],
+    [/^(重构|refactored)/i, 'refactored'], [/^(安全|security)/i, 'security'], [/^(破坏|breaking|不兼容)/i, 'breaking'],
+    [/^(文档|docs?)/i, 'docs'], [/^(测试|tests?)/i, 'tests'],
+];
+const changelogCat = (name) => (CHANGELOG_CAT.find(([re]) => re.test(name)) || [null, 'other'])[1];
+
+// 取最近几个版本段。官方格式：顶层条目是贡献者（- @user），二级缩进才是改动条目；
+// 无二级条目的旧格式直接取顶层非 @ 条目。条目总数超限时截断并记入 more。
+function parseChangelog(text, maxVersions = 3, maxItems = 10) {
+    if (!text) return [];
+    const heads = [...text.matchAll(/^## \[([^\]]+)\](?:\s*-\s*(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}))?[^\n]*$/gm)];
+    const out = [];
+    for (let i = 0; i < heads.length && out.length < maxVersions; i++) {
+        const [, version, date] = heads[i];
+        const body = text.slice(heads[i].index + heads[i][0].length, i + 1 < heads.length ? heads[i + 1].index : undefined);
+        const dev = /^>\s*(?:开发|dev)/im.test(body.slice(0, 200));
+        const sm = body.match(/\*\*版本摘要\*\*\s*\n+([^\n][\s\S]*?)(?=\n\s*\n|\n?\*\*|###|$)/);
+        const summary = sm ? sm[1].trim().replace(/\s*\n\s*/g, ' ') : '';
+        const groups = [];
+        const parts = body.split(/^###\s+/m);
+        for (let p = 1; p < parts.length; p++) {
+            const nl = parts[p].indexOf('\n');
+            const name = parts[p].slice(0, nl).trim();
+            const top = [], nested = [];
+            for (const line of parts[p].slice(nl + 1).split('\n')) {
+                let m;
+                if ((m = line.match(/^\s{2,}[-*+]\s+(.*)$/))) nested.push(m[1].trim());
+                else if ((m = line.match(/^[-*+]\s+(.*)$/))) top.push(m[1].trim());
+            }
+            const items = (nested.length ? nested : top).filter(s => !/^@/.test(s));
+            if (name && items.length) groups.push({ name, cat: changelogCat(name), items });
+        }
+        // 正式版段没有 ### 分组（完整明细在对应的 dev 条目里）：把「注意事项」块作为回退内容
+        if (!groups.length) {
+            const nm = body.match(/\*\*(?:注意事项|notice|caution)\*\*\s*\n([\s\S]*?)(?=\n\s*\n|\n?\*\*|###|$)/);
+            const notes = nm ? nm[1].split('\n').map(l => (l.match(/^[-*+]\s+(.*)$/) || [])[1]).filter(Boolean) : [];
+            if (notes.length) groups.push({ name: '注意事项', cat: 'notice', items: notes.filter(s => !/^@/.test(s)) });
+        }
+        const total = groups.reduce((n, g) => n + g.items.length, 0);
+        if (!groups.length && !summary) continue;
+        let left = maxItems;
+        const capped = [];
+        for (const g of groups) {
+            const items = g.items.slice(0, Math.max(0, left));
+            left -= items.length;
+            if (items.length) capped.push({ name: g.name, cat: g.cat, items });
+        }
+        out.push({ version, date: date || '', dev, summary, groups: capped, more: Math.max(0, total - maxItems) });
+    }
+    return out;
+}
+
 // ── 编码体检 ──
 // Windows 终端默认 GBK：中文会以 GBK 字节发上来，JSON.parse 只会得到不可逆的 U+FFFD，
 // 一旦入库/入索引就再也还原不回来。所以写入前必须在字节层拦截，而不是事后修。
@@ -1453,13 +1510,16 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
             // ═══ 生态动态（GitHub 匿名 + 边缘缓存）═══
             if (path === '/api/ecosystem' && method === 'GET') {
                 const gh = (u) => fetch(u, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'ErisPulse-Workbench' }, cf: { cacheEverything: true, cacheTtl: 1800 } });
-                const [rel, iss] = await Promise.all([
+                const [rel, iss, clRaw] = await Promise.all([
                     gh('https://api.github.com/repos/ErisPulse/ErisPulse/releases?per_page=5').then(r => r.ok ? r.json() : []).catch(() => []),
                     gh('https://api.github.com/repos/ErisPulse/ErisPulse/issues?state=open&per_page=8').then(r => r.ok ? r.json() : []).catch(() => []),
+                    // CHANGELOG 原文直连 raw（CDN，无匿名限流）；失败降级为空，前端该卡显示暂无数据
+                    fetch(CHANGELOG_URL, { headers: { 'User-Agent': 'ErisPulse-Workbench' }, cf: { cacheEverything: true, cacheTtl: 1800 } }).then(r => r.ok ? r.text() : '').catch(() => ''),
                 ]);
                 return json({
                     releases: (rel || []).map(r => ({ tag: r.tag_name, name: r.name, url: r.html_url, date: (r.published_at || '').slice(0, 10) })),
                     issues: (iss || []).filter(i => !i.pull_request).map(i => ({ number: i.number, title: i.title, url: i.html_url, comments: i.comments, updated: (i.updated_at || '').slice(0, 10) })),
+                    changelog: parseChangelog(clRaw),
                 });
             }
 
