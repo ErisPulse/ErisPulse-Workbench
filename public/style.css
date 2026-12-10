@@ -7,6 +7,7 @@
     --bg-p: #f6f7f9;
     --bg-s: #eef0f3;
     --bg-t: #ffffff;
+    --bg-t-solid: #ffffff;
     --tx-p: #0a0a0a;
     --tx-s: #5f6b7a;
     --tx-t: #9aa4b1;
@@ -41,6 +42,7 @@
     --bg-p: #0f1115;
     --bg-s: #161a20;
     --bg-t: #1c2027;
+    --bg-t-solid: #1c2027;
     --tx-p: #e6e9f0;
     --tx-s: #98a2b0;
     --tx-t: #5f6875;
@@ -227,7 +229,7 @@ tr:hover td { background: var(--accent-soft); }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
 .muted { color: var(--tx-t); }
 
-.badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; ; white-space: nowrap}
+.badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--bd); background: var(--bg-s); color: var(--tx-s); white-space: nowrap}
 .badge.verified { background: var(--ok-bg); color: var(--ok-c); border-color: var(--ok-bd); }
 .badge.unverified { background: var(--wr-bg); color: var(--wr-c); border-color: var(--wr-bd); }
 .badge.role { background: var(--accent-soft); color: var(--accent); }
@@ -332,6 +334,11 @@ tr:hover td { background: var(--accent-soft); }
 
 .empty { padding: 44px 20px; text-align: center; color: var(--tx-t); font-size: 13px; }
 .empty svg { width: 34px; height: 34px; display: block; margin: 0 auto 10px; opacity: .5; }
+/* 错误态：错误文案 + 重试按钮 */
+.err-state span { display: block; margin-bottom: 12px; color: var(--er-c); }
+/* 骨架行：加载占位 */
+.skel { display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--tx-t) 22%, transparent); animation: skelPulse 1.2s ease-in-out infinite; }
+@keyframes skelPulse { 50% { opacity: .45; } }
 
 /* 头像上传遮罩 */
 .avatar-up { position: relative; cursor: pointer; display: inline-block; border-radius: 50%; }
@@ -620,6 +627,8 @@ tr:hover td { background: var(--accent-soft); }
     border-radius: var(--radius-lg); box-shadow: var(--shadow-hover);
 }
 .modal-card h3 { margin: 0 0 8px; font-size: 15px; }
+.modal-card.secret-card { width: min(520px, calc(100vw - 40px)); padding: 24px 26px; }
+.secret-card .secret-val { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--bd); background: var(--bg-s); color: var(--tx-p); }
 .ui-confirm-msg { font-size: 13.5px; line-height: 1.6; color: var(--tx-p); margin: 4px 0 0; }
 .login-hint { margin: 0 0 12px; font-size: 12px; color: var(--tx-t); }
 

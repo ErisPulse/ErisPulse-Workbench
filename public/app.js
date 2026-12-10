@@ -15,8 +15,9 @@ function makeT() {
         loginDocs: '使用文档', backSite: '返回官网',
         tabCode: '验证码登录', tabPass: '密码登录', identifier: '用户名或邮箱',
         pwHintNew: '至少 8 位', sendCode: '发送验证码', registerLogin: '注册并登录',
-        welcome: '欢迎', orEmail: '或使用邮箱', fillFirst: (f) => `请填写${f}`,
+        welcome: '欢迎', welcomeMsg: (n) => `欢迎，${n}`, orEmail: '或使用邮箱', fillFirst: (f) => `请填写${f}`,
         codeSent: '验证码已发送', resend: (n) => `${n}s`,
+        themeToggle: '切换主题', retry: '重试', loadFailed: '加载失败', close: '关闭', oauthStateMismatch: 'OAuth 状态校验失败，请重新登录',
         navGroupMain: '总览', navGroupApp: '应用管理', navGroupSys: '系统',
         nav: { dash: '数据总览', modules: '模块列表', submit: '提交新模块', users: '用户与角色', clients: '接入应用', audit: '操作日志', profile: '账号设置', activity: '生态动态', claims: '认领审核', tokens: '访问令牌', docs: '使用文档', domains: '托管域名' },
         navGroupOpen: '开放接口',
@@ -26,8 +27,9 @@ function makeT() {
         ecReleases: '最新发布', ecIssues: '近期 Issue', ecEmpty: '暂无数据', ecChangelog: '最近改动',
         clClaim: '认领此模块', clReason: '申请理由（说明你是该模块的开发者）', clSubmit: '提交认领', clPending: '认领审核中', clSubmitted: '认领申请已提交，等待审核', clApprove: '通过', clReject: '驳回', clMy: '我的认领申请', clNone: '暂无申请',
         dashDesc: '模块生态的验证、角色与身份分发中心。',
+        modulesDesc: '生态商店条目：检索、筛选与验证管理。',
+        claimsDesc: '审核他人的认领申请，并跟踪自己提交的申请。',
         stat: { total: '生态模块', verified: '已验证', unverified: '待验证', users: '注册用户', release: '最新发布' },
-        next: '接入指引', nextBody: '服务接入：在「接入应用」登记 client，用标准 OAuth 对接\n模块验证：待验证模块一键转正\nCLI（规划中）：epsdk build / epsdk push',
         loading: '加载中',
         search: '搜索模块 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待验证', filterMine: '我的应用', filterTypeAll: '全部类型',
         newModule: '提交新模块', name: '模块', status: '状态', submitter: '提交者', official: '官方', mine: '我的',
@@ -39,7 +41,7 @@ function makeT() {
         back: '返回列表', basic: '基本信息', catTags: '分类与标签', logoSection: '图标', danger: '危险操作',
         fName: '模块名', fPackage: 'PyPI 包名', fType: '类型', fDesc: '描述（多语言用 | 分隔）', fAuthor: '作者',
         fRepo: '仓库地址', fCategory: '分类', fTags: '标签（逗号分隔）', fI18n: '界面语言', fMinSdk: '最低 SDK 版本',
-        fLogo: 'Logo', fLogoHint: '粘贴 https URL，或选择本地图片（自动压缩 ≤100KB，上架脚本会进一步处理）',
+        fLogo: 'Logo', fLogoHint: '粘贴 https URL，或选择本地图片（自动压缩 ≤256KB，上架脚本会进一步处理）',
         uploadLogo: '选择图片', logoUploading: '上传中…', logoNeedName: '请先填写模块名', logoPreview: '当前图标',
         submitModule: '提交模块', saveChanges: '保存修改', cancel: '取消',
         submitOk: '已提交，审核后上架', editOk: '修改已提交', dispatched: '已下发，稍后生效',
@@ -50,7 +52,7 @@ function makeT() {
         clientsDesc: '登记 OAuth 接入方：生态服务用 client 凭证走标准 OAuth 流程接入统一登录。',
         newClient: '登记应用', appName: '应用名称', callback: '回调地址（每行一个 https://…）',
         generate: '生成凭证', registered: '已登记应用', noClients: '还没有接入应用',
-        secretOnce: 'client_secret 仅显示一次，请立即保存', created: '已生成', clReset: '重置密钥', clResetConfirm: '重置后旧 client_secret 立即失效，确定？',
+        secretOnce: 'client_secret 仅显示一次，请立即保存', created: '已生成', clSecretTitle: '密钥已生成', clReset: '重置密钥', clResetConfirm: '重置后旧 client_secret 立即失效，确定？',
         auditDesc: '最近 100 条操作记录。', time: '时间', action: '操作', target: '对象', detail: '详情', noRecords: '暂无记录',
         profileDesc: '账号信息与登录方式。', myProfile: '资料', noEmail: '未绑定邮箱',
 oauthNotConf: '该登录方式尚未配置，需管理员在 Worker 中设置对应 OAuth 应用密钥', sec2fa: '两步验证', sec2faHint: '请从认证器应用输入 6 位动态码', sec2faVerify: '验证', sec2faBack: '返回登录',
@@ -62,7 +64,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         changePw: '修改密码（可选）', curPw: '当前密码', newPw: '新密码（至少 8 位）',
         save: '保存', saved: '已保存', avatarUpdated: '头像已更新', change: '更换',
         loginMethods: '登录方式', github: 'GitHub', codeberg: 'Codeberg', yunhu: '云湖', emailPw: '邮箱密码',
-        submitDesc: '提交新模块 / 适配器 / 驱动 / CLI 扩展到生态商店。', imgTooLarge: '图片压缩后仍超过 100KB，请换更小的图', imgReadFail: '图片读取失败，请重试',
+        submitDesc: '提交新模块 / 适配器 / 驱动 / CLI 扩展到生态商店。', imgTooLarge: '图片压缩后仍超过 256KB，请换更小的图', imgReadFail: '图片读取失败，请重试',
         useOwnerLogo: (o) => `使用 @${o} 的头像作为 Logo`, logoPreviewEmpty: '未设置，将显示首字母方块', descCount: (n) => `${n} 字符（至少 10）`,
         errName: '仅字母 / 数字 / _ / -', errPackage: 'PyPI 包名仅限字母数字与 . _ -', errDesc: '描述至少 10 个字符', errRepo: '仓库需为 github.com 或 codeberg.org 地址',
         submitting: '提交中…', saving: '保存中…', unsaved: '有未提交的修改，离开将丢失。确定离开？', filled: '已自动填充', curLogo: '当前生效图标：',
@@ -101,8 +103,9 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         loginDocs: '使用文件', backSite: '返回官網',
         tabCode: '驗證碼登入', tabPass: '密碼登入', identifier: '使用者名稱或信箱',
         pwHintNew: '至少 8 位', sendCode: '發送驗證碼', registerLogin: '註冊並登入',
-        welcome: '歡迎', orEmail: '或使用郵箱', fillFirst: (f) => `請填寫${f}`,
+        welcome: '歡迎', welcomeMsg: (n) => `歡迎，${n}`, orEmail: '或使用郵箱', fillFirst: (f) => `請填寫${f}`,
         codeSent: '驗證碼已發送', resend: (n) => `${n}s`,
+        themeToggle: '切換主題', retry: '重試', loadFailed: '載入失敗', close: '關閉', oauthStateMismatch: 'OAuth 狀態校驗失敗，請重新登入',
         navGroupMain: '總覽', navGroupApp: '應用管理', navGroupSys: '系統',
         nav: { dash: '數據總覽', modules: '模組列表', submit: '提交新模組', users: '使用者與角色', clients: '接入應用', audit: '操作日誌', profile: '帳號設定', activity: '生態動態', claims: '認領審核', tokens: '存取權杖', docs: '使用文件', domains: '託管網域' },
         navGroupOpen: '開放接口',
@@ -112,8 +115,9 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         ecReleases: '最新發布', ecIssues: '近期 Issue', ecEmpty: '暫無資料', ecChangelog: '最近變動',
         clClaim: '認領此模組', clReason: '申請理由（說明你是該模組的開發者）', clSubmit: '提交認領', clSubmitted: '認領申請已提交，審核結果將透過郵件通知', clPending: '認領審核中', clApprove: '通過', clReject: '駁回', clMy: '我的認領申請', clNone: '暫無申請',
         dashDesc: '模組生態的驗證、角色與身分分發中心。',
+        modulesDesc: '生態商店條目：檢索、篩選與驗證管理。',
+        claimsDesc: '審核他人的認領申請，並追蹤自己提交的申請。',
         stat: { total: '生態模組', verified: '已驗證', unverified: '待驗證', users: '註冊使用者', release: '最新發布' },
-        next: '接入指引', nextBody: '服務接入：在「接入應用」登記 client，用標準 OAuth 對接\n模組驗證：待驗證模組一鍵轉正\nCLI（規劃中）：epsdk build / epsdk push',
         loading: '載入中',
         search: '搜尋模組 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待驗證', filterMine: '我的應用', filterTypeAll: '全部類型',
         newModule: '提交新模組', name: '模組', status: '狀態', submitter: '提交者', official: '官方', mine: '我的',
@@ -125,7 +129,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         back: '返回列表', basic: '基本資訊', catTags: '分類與標籤', logoSection: '圖示', danger: '危險操作',
         fName: '模組名', fPackage: 'PyPI 包名', fType: '類型', fDesc: '描述（多語言用 | 分隔）', fAuthor: '作者',
         fRepo: '倉庫地址', fCategory: '分類', fTags: '標籤（逗號分隔）', fI18n: '界面語言', fMinSdk: '最低 SDK 版本',
-        fLogo: 'Logo', fLogoHint: '貼上 https URL，或選擇本地圖片（自動壓縮 ≤100KB）',
+        fLogo: 'Logo', fLogoHint: '貼上 https URL，或選擇本地圖片（自動壓縮 ≤256KB）',
         uploadLogo: '選擇圖片', logoUploading: '上傳中…', logoNeedName: '請先填寫模組名', logoPreview: '當前圖示',
         submitModule: '提交模組', saveChanges: '保存修改', cancel: '取消',
         submitOk: '已提交，審核後上架', editOk: '修改已提交', dispatched: '已下發，稍後生效',
@@ -136,7 +140,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         clientsDesc: '登記 OAuth 接入方：生態服務用 client 憑證走標準 OAuth 流程接入統一登入。',
         newClient: '登記應用', appName: '應用名稱', callback: '回呼地址（每行一個 https://…）',
         generate: '生成憑證', registered: '已登記應用', noClients: '還沒有接入應用',
-        secretOnce: 'client_secret 僅顯示一次，請立即保存', created: '已生成', clReset: '重設密鑰', clResetConfirm: '重設後舊 client_secret 立即失效，確定？',
+        secretOnce: 'client_secret 僅顯示一次，請立即保存', created: '已生成', clSecretTitle: '密鑰已生成', clReset: '重設密鑰', clResetConfirm: '重設後舊 client_secret 立即失效，確定？',
         auditDesc: '最近 100 條操作記錄。', time: '時間', action: '操作', target: '對象', detail: '詳情', noRecords: '暫無記錄',
         profileDesc: '帳號資訊與登入方式。', myProfile: '資料', noEmail: '未綁定郵箱',
 oauthNotConf: '該登入方式尚未設定，需管理員在 Worker 中設定對應 OAuth 應用密鑰', sec2fa: '兩步驗證', sec2faHint: '請從認證器應用輸入 6 位動態碼', sec2faVerify: '驗證', sec2faBack: '返回登入',
@@ -148,7 +152,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         changePw: '修改密碼（可選）', curPw: '當前密碼', newPw: '新密碼（至少 8 位）',
         save: '保存', saved: '已保存', avatarUpdated: '頭像已更新', change: '更換',
         loginMethods: '登入方式', github: 'GitHub', codeberg: 'Codeberg', yunhu: '雲湖', emailPw: '郵箱密碼',
-        submitDesc: '提交新模組 / 介面卡 / 驅動 / CLI 擴充到生態商店。', imgTooLarge: '圖片壓縮後仍超過 100KB，請換更小的圖', imgReadFail: '圖片讀取失敗，請重試',
+        submitDesc: '提交新模組 / 介面卡 / 驅動 / CLI 擴充到生態商店。', imgTooLarge: '圖片壓縮後仍超過 256KB，請換更小的圖', imgReadFail: '圖片讀取失敗，請重試',
         useOwnerLogo: (o) => `使用 @${o} 的頭像作為 Logo`, logoPreviewEmpty: '未設定，將顯示首字母方塊', descCount: (n) => `${n} 字元（至少 10）`,
         errName: '僅字母 / 數字 / _ / -', errPackage: 'PyPI 套件名僅限字母數字與 . _ -', errDesc: '描述至少 10 個字元', errRepo: '倉庫需為 github.com 或 codeberg.org 地址',
         submitting: '提交中…', saving: '儲存中…', unsaved: '有未提交的修改，離開將遺失。確定離開？', filled: '已自動填充', curLogo: '目前生效圖示：',
@@ -187,8 +191,9 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         loginDocs: 'Documentation', backSite: 'Main site',
         tabCode: 'Code', tabPass: 'Password', identifier: 'Username or email',
         pwHintNew: 'At least 8 chars', sendCode: 'Send Code', registerLogin: 'Sign Up & Log In',
-        welcome: 'Welcome', orEmail: 'or use email', fillFirst: (f) => `Enter your ${f}`,
+        welcome: 'Welcome', welcomeMsg: (n) => `Welcome, ${n}`, orEmail: 'or use email', fillFirst: (f) => `Enter your ${f}`,
         codeSent: 'Code sent', resend: (n) => `${n}s`,
+        themeToggle: 'Toggle theme', retry: 'Retry', loadFailed: 'Failed to load', close: 'Close', oauthStateMismatch: 'OAuth state mismatch — please sign in again',
         navGroupMain: 'Overview', navGroupApp: 'Apps', navGroupSys: 'System',
         nav: { dash: 'Dashboard', modules: 'Module List', submit: 'Submit Module', users: 'Users & Roles', clients: 'OAuth Clients', audit: 'Audit Log', profile: 'Account', activity: 'Ecosystem', claims: 'Ownership Claims', tokens: 'Access Tokens', docs: 'Documentation', domains: 'Hosted Domains' },
         navGroupOpen: 'Open API',
@@ -198,8 +203,9 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         ecReleases: 'Releases', ecIssues: 'Recent Issues', ecEmpty: 'No data', ecChangelog: 'Recent Changes',
         clClaim: 'Claim this module', clReason: 'Reason (prove you develop this module)', clSubmit: 'Submit Claim', clSubmitted: 'Claim submitted. You will be notified by email once it is reviewed.', clPending: 'Pending review', clApprove: 'Approve', clReject: 'Reject', clMy: 'My Claims', clNone: 'No claims',
         dashDesc: 'Verification, roles and identity distribution for the module ecosystem.',
+        modulesDesc: 'Store entries: search, filter and verification.',
+        claimsDesc: 'Review ownership claims and track your own submissions.',
         stat: { total: 'Modules', verified: 'Verified', unverified: 'Unverified', users: 'Users', release: 'Latest Release' },
-        next: 'Getting Started', nextBody: 'Connect services: register a client under "OAuth Clients"\nVerify modules in one click\nCLI (planned): epsdk build / epsdk push',
         loading: 'Loading',
         search: 'Search modules / authors / packages…', filterAll: 'All', filterUnverified: 'Unverified', filterMine: 'My Apps', filterTypeAll: 'All types',
         newModule: 'Submit Module', name: 'Module', status: 'Status', submitter: 'Submitter', official: 'Official', mine: 'Mine',
@@ -211,7 +217,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         back: 'Back to list', basic: 'Basic Info', catTags: 'Category & Tags', logoSection: 'Icon', danger: 'Danger Zone',
         fName: 'Name', fPackage: 'PyPI package', fType: 'Type', fDesc: 'Description (languages split by |)', fAuthor: 'Author',
         fRepo: 'Repository URL', fCategory: 'Category', fTags: 'Tags (comma separated)', fI18n: 'UI languages', fMinSdk: 'Min SDK version',
-        fLogo: 'Logo', fLogoHint: 'Paste an https URL or pick a local image (auto-compressed ≤100KB)',
+        fLogo: 'Logo', fLogoHint: 'Paste an https URL or pick a local image (auto-compressed ≤256KB)',
         uploadLogo: 'Pick image', logoUploading: 'Uploading…', logoNeedName: 'Enter the module name first', logoPreview: 'Current icon',
         submitModule: 'Submit', saveChanges: 'Save Changes', cancel: 'Cancel',
         submitOk: 'Submitted — listed after review', editOk: 'Changes submitted', dispatched: 'Dispatched — effective shortly',
@@ -222,7 +228,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         clientsDesc: 'Register OAuth clients so ecosystem services log in via standard OAuth.',
         newClient: 'New Client', appName: 'Application name', callback: 'Redirect URIs (one https://… per line)',
         generate: 'Generate credentials', registered: 'Registered Clients', noClients: 'No clients yet',
-        secretOnce: 'client_secret is shown only once — save it now', created: 'Created', clReset: 'Reset secret', clResetConfirm: 'The old client_secret stops working immediately. Continue?',
+        secretOnce: 'client_secret is shown only once — save it now', created: 'Created', clSecretTitle: 'Secret created', clReset: 'Reset secret', clResetConfirm: 'The old client_secret stops working immediately. Continue?',
         auditDesc: 'Latest 100 actions.', time: 'Time', action: 'Action', target: 'Target', detail: 'Detail', noRecords: 'No records',
         profileDesc: 'Account info and sign-in methods.', myProfile: 'Profile', noEmail: 'No email',
         identities: 'Linked', noIdentity: 'No OAuth linked', displayName: 'Display name',
@@ -234,7 +240,7 @@ sec2faOn: 'Enabled', sec2faOff: 'Disabled', sec2faEnable: 'Enable 2FA', sec2faDi
 sec2faSetupHint: 'Add the secret to your authenticator app (Google Authenticator / 1Password / Microsoft Authenticator), then enter a code to confirm. Losing the secret means losing access — store it safely.',
 sec2faKey: 'Secret', sec2faCode: 'Code', sec2faConfirm: 'Confirm', copy: 'Copy', sec2faScan: 'Scan the QR code with your authenticator app, or enter the secret below', sec2faEnabled: '2FA enabled', sec2faDisabled: '2FA disabled',
 fTotpHint: 'This account has 2FA enabled; actions require an authenticator code',
-        submitDesc: 'Submit a new module / adapter / driver / CLI extension to the store.', imgTooLarge: 'Image still exceeds 100KB after compression — try a smaller one', imgReadFail: 'Failed to read the image, please retry',
+        submitDesc: 'Submit a new module / adapter / driver / CLI extension to the store.', imgTooLarge: 'Image still exceeds 256KB after compression — try a smaller one', imgReadFail: 'Failed to read the image, please retry',
         useOwnerLogo: (o) => `Use @${o}'s avatar as logo`, logoPreviewEmpty: 'Not set — a first-letter tile will be shown', descCount: (n) => `${n} chars (min 10)`,
         errName: 'Letters / digits / _ / - only', errPackage: 'PyPI names allow letters, digits and . _ -', errDesc: 'Description needs at least 10 characters', errRepo: 'Repository must be on github.com or codeberg.org',
         submitting: 'Submitting…', saving: 'Saving…', unsaved: 'You have unsaved changes. Leave anyway?', filled: 'Auto-filled', curLogo: 'Current logo:',
@@ -273,8 +279,9 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         loginDocs: 'ドキュメント', backSite: '公式サイト',
         tabCode: 'コード', tabPass: 'パスワード', identifier: 'ユーザー名またはメール',
         pwHintNew: '8 文字以上', sendCode: 'コード送信', registerLogin: '登録してログイン',
-        welcome: 'ようこそ', orEmail: 'またはメール', fillFirst: (f) => `${f}を入力してください`,
+        welcome: 'ようこそ', welcomeMsg: (n) => `ようこそ、${n}`, orEmail: 'またはメール', fillFirst: (f) => `${f}を入力してください`,
         codeSent: 'コードを送信しました', resend: (n) => `${n}s`,
+        themeToggle: 'テーマ切替', retry: '再試行', loadFailed: '読み込みに失敗しました', close: '閉じる', oauthStateMismatch: 'OAuth state の検証に失敗しました。再度ログインしてください',
         navGroupMain: '概要', navGroupApp: 'アプリ管理', navGroupSys: 'システム',
         nav: { dash: 'ダッシュボード', modules: 'モジュール一覧', submit: '新規モジュール', users: 'ユーザーとロール', clients: '接続アプリ', audit: '操作ログ', profile: 'アカウント', activity: 'エコシステム', claims: '認定審査', tokens: 'アクセストークン', docs: 'ドキュメント', domains: 'ホストドメイン' },
         navGroupOpen: 'オープン API',
@@ -284,8 +291,9 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         ecReleases: '最新リリース', ecIssues: '最近の Issue', ecEmpty: 'データなし', ecChangelog: '最近の変更',
         clClaim: 'このモジュールを認定', clReason: '申請理由（開発者であることを説明）', clSubmit: '申請', clSubmitted: '引き取り申請を送信しました。審査結果はメールでお知らせします。', clPending: '審査中', clApprove: '承認', clReject: '却下', clMy: '自分の申請', clNone: '申請なし',
         dashDesc: 'モジュールエコシステムの検証・ロール・ID 配布センター。',
+        modulesDesc: 'ストア条目の検索・絞り込み・検証管理。',
+        claimsDesc: '認領申請を審査し、自分の申請状況を確認します。',
         stat: { total: 'モジュール', verified: '認証済み', unverified: '未認証', users: 'ユーザー', release: '最新リリース' },
-        next: '始め方', nextBody: 'サービス接続：「接続アプリ」で client を登録\n未認証モジュールをワンクリック承認\nCLI（計画中）：epsdk build / epsdk push',
         loading: '読み込み中',
         search: 'モジュール / 作者 / パッケージ名を検索…', filterAll: 'すべて', filterUnverified: '未認証', filterMine: '自分のアプリ', filterTypeAll: '全タイプ',
         newModule: '新規モジュール', name: 'モジュール', status: '状態', submitter: '投稿者', official: '公式', mine: '自分',
@@ -297,7 +305,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         back: '一覧に戻る', basic: '基本情報', catTags: 'カテゴリとタグ', logoSection: 'アイコン', danger: '危険な操作',
         fName: 'モジュール名', fPackage: 'PyPI パッケージ名', fType: 'タイプ', fDesc: '説明（多言語は | で区切る）', fAuthor: '作者',
         fRepo: 'リポジトリ URL', fCategory: 'カテゴリ', fTags: 'タグ（カンマ区切り）', fI18n: 'UI 言語', fMinSdk: '最小 SDK バージョン',
-        fLogo: 'Logo', fLogoHint: 'https URL を貼るかローカル画像を選択（≤100KB に自動圧縮）',
+        fLogo: 'Logo', fLogoHint: 'https URL を貼るかローカル画像を選択（≤256KB に自動圧縮）',
         uploadLogo: '画像を選択', logoUploading: 'アップロード中…', logoNeedName: '先にモジュール名を入力してください', logoPreview: '現在のアイコン',
         submitModule: '送信', saveChanges: '変更を保存', cancel: 'キャンセル',
         submitOk: '送信しました。審査後に掲載', editOk: '変更を送信しました', dispatched: '発行しました。まもなく反映',
@@ -307,8 +315,8 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         role: 'ロール', ban: 'BAN', unban: '解除', banned: 'BAN 済み', normal: '正常', roleUpdated: 'ロールを更新しました',
         clientsDesc: 'OAuth 接続アプリを登録すると、標準 OAuth でログインできます。',
         newClient: '新規アプリ', appName: 'アプリ名', callback: 'リダイレクト URI（1 行 1 件 https://…）',
-        generate: '凭证生成', registered: '登録済みアプリ', noClients: '登録はまだありません',
-        secretOnce: 'client_secret は一度しか表示されません。今すぐ保存してください', created: '生成しました', clReset: 'シークレット再発行', clResetConfirm: '再発行すると旧 client_secret は即時無効になります。続行しますか？',
+        generate: '認証情報を生成', registered: '登録済みアプリ', noClients: '登録はまだありません',
+        secretOnce: 'client_secret は一度しか表示されません。今すぐ保存してください', created: '生成しました', clSecretTitle: 'シークレットを生成しました', clReset: 'シークレット再発行', clResetConfirm: '再発行すると旧 client_secret は即時無効になります。続行しますか？',
         auditDesc: '直近 100 件の操作。', time: '時間', action: '操作', target: '対象', detail: '詳細', noRecords: '記録なし',
         profileDesc: 'アカウント情報とログイン方法。', myProfile: 'プロフィール', noEmail: 'メール未登録',
         identities: '連携済み', noIdentity: 'OAuth 未連携', displayName: '表示名',
@@ -320,7 +328,7 @@ sec2faOn: '有効', sec2faOff: '無効', sec2faEnable: '2FA を有効化', sec2f
 sec2faSetupHint: '認証アプリ（Google Authenticator / 1Password / Microsoft Authenticator など）にシークレットを手動登録し、コードを入力して確定します。シークレットを失うとログインできません。',
 sec2faKey: 'シークレット', sec2faCode: 'コード', sec2faConfirm: '確定', copy: 'コピー', sec2faScan: '認証アプリで QR コードをスキャンするか、下のシークレットを入力してください', sec2faEnabled: '2FA を有効にしました', sec2faDisabled: '2FA を無効にしました',
 fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コードが必要です',
-        submitDesc: '新しいモジュール / アダプタ / ドライバー / CLI 拡張をストアへ提出します。', imgTooLarge: '圧縮後も 100KB を超えています。より小さい画像をお試しください', imgReadFail: '画像の読み込みに失敗しました。再試行してください',
+        submitDesc: '新しいモジュール / アダプタ / ドライバー / CLI 拡張をストアへ提出します。', imgTooLarge: '圧縮後も 256KB を超えています。より小さい画像をお試しください', imgReadFail: '画像の読み込みに失敗しました。再試行してください',
         useOwnerLogo: (o) => `@${o} のアバターをロゴに使う`, logoPreviewEmpty: '未設定。先頭文字タイルが表示されます', descCount: (n) => `${n} 文字（最小 10）`,
         errName: '英数字と _ - のみ', errPackage: 'PyPI 名は英数字と . _ - のみ', errDesc: '説明は 10 文字以上', errRepo: 'リポジトリは github.com / codeberg.org のみ',
         submitting: '送信中…', saving: '保存中…', unsaved: '未送信の変更があります。破棄して移動しますか？', filled: '自動入力しました', curLogo: '現在のロゴ：',
@@ -359,8 +367,9 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         loginDocs: 'Документация', backSite: 'Основной сайт',
         tabCode: 'По коду', tabPass: 'По паролю', identifier: 'Имя или email',
         pwHintNew: 'Минимум 8 символов', sendCode: 'Отправить код', registerLogin: 'Зарегистрироваться и войти',
-        welcome: 'Добро пожаловать', orEmail: 'или по почте', fillFirst: (f) => `Введите: ${f}`,
+        welcome: 'Добро пожаловать', welcomeMsg: (n) => `Добро пожаловать, ${n}`, orEmail: 'или по почте', fillFirst: (f) => `Введите: ${f}`,
         codeSent: 'Код отправлен', resend: (n) => `${n}s`,
+        themeToggle: 'Сменить тему', retry: 'Повторить', loadFailed: 'Не удалось загрузить', close: 'Закрыть', oauthStateMismatch: 'Не совпал OAuth state — войдите снова',
         navGroupMain: 'Обзор', navGroupApp: 'Приложения', navGroupSys: 'Система',
         nav: { dash: 'Обзор', modules: 'Список модулей', submit: 'Новый модуль', users: 'Пользователи', clients: 'OAuth-клиенты', audit: 'Журнал', profile: 'Аккаунт', activity: 'Экосистема', claims: 'Заявки на владение', tokens: 'Токены доступа', docs: 'Документация', domains: 'Домены' },
         navGroupOpen: 'Открытый API',
@@ -370,8 +379,9 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         ecReleases: 'Релизы', ecIssues: 'Недавние issues', ecEmpty: 'Нет данных', ecChangelog: 'Последние изменения',
         clClaim: 'Заявить права', clReason: 'Причина (докажите, что вы автор)', clSubmit: 'Подать заявку', clSubmitted: 'Заявка отправлена. Результат придёт на почту после проверки.', clPending: 'На проверке', clApprove: 'Одобрить', clReject: 'Отклонить', clMy: 'Мои заявки', clNone: 'Заявок нет',
         dashDesc: 'Центр верификации, ролей и идентификации экосистемы модулей.',
+        modulesDesc: 'Записи магазина: поиск, фильтры и верификация.',
+        claimsDesc: 'Проверка заявок на владение и отслеживание своих заявок.',
         stat: { total: 'Модулей', verified: 'Проверено', unverified: 'Не проверено', users: 'Пользователей', release: 'Релиз' },
-        next: 'С чего начать', nextBody: 'Подключение сервисов: клиент в разделе «OAuth-клиенты»\nВерификация модулей в один клик\nCLI (в планах): epsdk build / epsdk push',
         loading: 'Загрузка',
         search: 'Поиск по модулям / авторам / пакетам…', filterAll: 'Все', filterUnverified: 'Не проверены', filterMine: 'Мои приложения', filterTypeAll: 'Все типы',
         newModule: 'Новый модуль', name: 'Модуль', status: 'Статус', submitter: 'Автор', official: 'Официальный', mine: 'Мой',
@@ -383,7 +393,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         back: 'К списку', basic: 'Основное', catTags: 'Категория и теги', logoSection: 'Иконка', danger: 'Опасная зона',
         fName: 'Название', fPackage: 'Пакет PyPI', fType: 'Тип', fDesc: 'Описание (языки через |)', fAuthor: 'Автор',
         fRepo: 'URL репозитория', fCategory: 'Категория', fTags: 'Теги (через запятую)', fI18n: 'Языки интерфейса', fMinSdk: 'Мин. версия SDK',
-        fLogo: 'Logo', fLogoHint: 'Вставьте https URL или выберите файл (автосжатие ≤100KB)',
+        fLogo: 'Logo', fLogoHint: 'Вставьте https URL или выберите файл (автосжатие ≤256KB)',
         uploadLogo: 'Выбрать файл', logoUploading: 'Загрузка…', logoNeedName: 'Сначала введите имя модуля', logoPreview: 'Текущая иконка',
         submitModule: 'Отправить', saveChanges: 'Сохранить', cancel: 'Отмена',
         submitOk: 'Отправлено — появится после проверки', editOk: 'Правка отправлена', dispatched: 'Отправлено, скоро применится',
@@ -394,7 +404,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         clientsDesc: 'Регистрируйте OAuth-клиентов — сервисы входят через стандартный OAuth.',
         newClient: 'Новый клиент', appName: 'Название', callback: 'Redirect URI (по одному https://…)',
         generate: 'Создать', registered: 'Клиенты', noClients: 'Пока нет клиентов',
-        secretOnce: 'client_secret показывается один раз — сохраните', created: 'Создано', clReset: 'Сменить секрет', clResetConfirm: 'Старый client_secret перестанет работать сразу. Продолжить?',
+        secretOnce: 'client_secret показывается один раз — сохраните', created: 'Создано', clSecretTitle: 'Секрет создан', clReset: 'Сменить секрет', clResetConfirm: 'Старый client_secret перестанет работать сразу. Продолжить?',
         auditDesc: 'Последние 100 действий.', time: 'Время', action: 'Действие', target: 'Объект', detail: 'Детали', noRecords: 'Нет записей',
         profileDesc: 'Информация об аккаунте и способы входа.', myProfile: 'Профиль', noEmail: 'Почта не указана',
         identities: 'Привязки', noIdentity: 'OAuth не привязан', displayName: 'Имя',
@@ -406,7 +416,7 @@ sec2faOn: 'Включена', sec2faOff: 'Выключена', sec2faEnable: 'В
 sec2faSetupHint: 'Добавьте секрет в приложение-аутентификатор (Google Authenticator / 1Password / Microsoft Authenticator) и введите код для подтверждения. Потеря секрета означает потерю доступа — сохраните его.',
 sec2faKey: 'Секрет', sec2faCode: 'Код', sec2faConfirm: 'Подтвердить', copy: 'Копировать', sec2faScan: 'Отсканируйте QR-код в приложении-аутентификаторе или введите секрет ниже', sec2faEnabled: '2FA включена', sec2faDisabled: '2FA отключена',
 fTotpHint: 'Для этого аккаунта включена 2FA; действия требуют код аутентификатора',
-        submitDesc: 'Отправка нового модуля / адаптера / драйвера / CLI-расширения в магазин.', imgTooLarge: 'После сжатия изображение всё ещё больше 100КБ — возьмите меньше', imgReadFail: 'Не удалось прочитать изображение, попробуйте снова',
+        submitDesc: 'Отправка нового модуля / адаптера / драйвера / CLI-расширения в магазин.', imgTooLarge: 'После сжатия изображение всё ещё больше 256КБ — возьмите меньше', imgReadFail: 'Не удалось прочитать изображение, попробуйте снова',
         useOwnerLogo: (o) => `Использовать аватар @${o} как логотип`, logoPreviewEmpty: 'Не задан — будет показана плитка с первой буквой', descCount: (n) => `${n} симв. (мин. 10)`,
         errName: 'Только латиница, цифры, _ и -', errPackage: 'Имена PyPI: латиница, цифры, . _ -', errDesc: 'Описание — минимум 10 символов', errRepo: 'Репозиторий только на github.com / codeberg.org',
         submitting: 'Отправка…', saving: 'Сохранение…', unsaved: 'Есть несохранённые изменения. Уйти?', filled: 'Заполнено автоматически', curLogo: 'Текущий логотип:',
@@ -476,10 +486,17 @@ const S = {
     modTypeFilter: 'all',
     modSearch: '',
     modDetail: null,   // 当前打开的模块（详情视图）
+    modDetailKey: null,   // 深链目标 {type, name}，列表数据就绪后解析
 };
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ── 列表状态组件：空态 / 错误态（带重试）/ 骨架行 ──
+const emptyHtml = (icon, msg) => `<div class="empty">${icon}<span>${esc(msg)}</span></div>`;
+const errorHtml = (msg) => `<div class="empty err-state"><span>${esc(msg || t('loadFailed'))}</span><button class="btn ghost sm" data-retry>${esc(t('retry'))}</button></div>`;
+const skeletonRows = (cols, rows = 5) => `<tbody class="skel-body">${Array.from({ length: rows }, () => `<tr>${'<td><span class="skel"></span></td>'.repeat(cols)}</tr>`).join('')}</tbody>`;
+const bindRetry = (root, fn) => root.querySelectorAll('[data-retry]').forEach(b => { b.onclick = fn; });
 
 // ═══ SVG 图标 ═══
 const SVG = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
@@ -592,6 +609,33 @@ function uiConfirm(message) {
         };
         setTimeout(() => wrap.querySelector('[data-a="ok"]').focus(), 40);
     });
+}
+
+/**
+ * 一次性密钥展示模态（client_secret / 访问令牌）：复制按钮 + Esc/遮罩关闭。
+ * onClose 在任意关闭路径后调用一次。
+ */
+function secretModal(title, warn, value, onClose) {
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop';
+    wrap.innerHTML = `<div class="modal-card secret-card" role="dialog" aria-modal="true">
+        <h3>${esc(title)}</h3>
+        <p class="muted" style="font-size:12.5px;margin-bottom:10px">${esc(warn)}</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
+            <input readonly value="${esc(value)}" class="secret-val" style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12px">
+            <button class="btn sm" data-copy>${esc(t('copy'))}</button>
+        </div>
+        <button class="btn" style="width:100%" data-close>${esc(t('close'))}</button>
+    </div>`;
+    document.body.appendChild(wrap);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; wrap.remove(); if (onClose) onClose(); };
+    wrap.querySelector('[data-copy]').onclick = () => { navigator.clipboard.writeText(value).then(() => toast(t('tkCopied'))).catch(() => {}); };
+    wrap.querySelector('[data-close]').onclick = close;
+    wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+    wrap.onkeydown = e => { if (e.key === 'Escape') close(); };
+    setTimeout(() => wrap.querySelector('[data-copy]').focus(), 40);
+    return { close, el: wrap };
 }
 
 // ── 表单基建：按钮防重（disabled + 文案切换）──
@@ -801,14 +845,14 @@ async function handleOAuthCallback() {
     const expected = sessionStorage.getItem('wb-oauth-state');
     sessionStorage.removeItem('wb-oauth-state');
     sessionStorage.removeItem('wb-oauth-provider');
-    if (state !== expected) { toast('OAuth state mismatch', 1); return true; }
+    if (state !== expected) { toast(t('oauthStateMismatch'), 1); return true; }
     try {
         const d = await api('/api/auth/oauth/' + provider + '/login', { method: 'POST', body: JSON.stringify({ code: code }) });
         if (d.error) return toast(d.message || d.error, 1);
         S.token = d.token;
         S.me = d.user;
         localStorage.setItem('wb-token', S.token);
-        toast((t('welcome')) + '，' + (d.user.display_name || d.user.username));
+        toast(t('welcomeMsg')(d.user.display_name || d.user.username));
         history.replaceState({}, '', location.origin + '/');
         render();
     } catch (e) {
@@ -982,7 +1026,7 @@ function acceptSession(data) {
     S.token = data.token;
     S.me = data.user;
     localStorage.setItem('wb-token', S.token);
-    toast(t('welcome') + '，' + (data.user.display_name || data.user.username));
+    toast(t('welcomeMsg')(data.user.display_name || data.user.username));
     boot();
 }
 
@@ -1028,7 +1072,7 @@ function renderShell(app) {
         <div class="topbar">
             <div class="brand">${LOGO_IMG(24)}</div>
             <div class="sp"></div>
-            <button class="theme-btn" id="theme-btn" title="Theme">${I.sun}</button>
+            <button class="theme-btn" id="theme-btn" title="${esc(t('themeToggle'))}">${I.sun}</button>
             <div class="lang-wrap">
                 <button class="lang-btn" id="lang-btn">${I.globe}</button>
                 <div class="lang-menu" id="lang-menu">${LOCALES.map(l => `<button data-lang="${l}" class="${l === LANG ? 'active' : ''}">${LANG_NAMES[l]}</button>`).join('')}</div>
@@ -1074,10 +1118,52 @@ function renderShell(app) {
     loadView();
 }
 
-/** 站内导航：只切内容区与高亮，不重建壳（侧栏/顶栏不闪变） */
-function navTo(view) {
-    S.view = view; S.modDetail = null;
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+// ═══ Hash 路由 ═══
+// 路由形状：'#/<view>' 与 '#/modules/<type>/<name>'；'#login?next=' 由 boot 兼容处理
+const VIEWS = ['dash', 'modules', 'submit', 'users', 'clients', 'audit', 'profile', 'tokens', 'activity', 'claims', 'docs', 'domains'];
+function parseHash(h) {
+    if (!h || h === '#' || h === '#/') return { view: 'dash', detail: null };
+    if (!h.startsWith('#/')) return null;
+    const parts = h.slice(2).split('/').map(x => decodeURIComponent(x));
+    const view = VIEWS.includes(parts[0]) ? parts[0] : 'dash';
+    if (view === 'modules' && parts.length >= 3 && TYPES.includes(parts[1]) && parts[2]) {
+        return { view, detail: { type: parts[1], name: parts[2] } };
+    }
+    return { view, detail: null };
+}
+const routeHash = (view, detail) => detail ? `#/modules/${detail.type}/${encodeURIComponent(detail.name)}` : '#/' + view;
+
+/** 站内导航：写 hash，由 hashchange 统一应用（侧栏/顶栏不重建） */
+function navTo(view) { location.hash = routeHash(view, null); }
+
+let _routeLock = false;
+async function onHashChange() {
+    if (_routeLock || !S.me) return;
+    const r = parseHash(location.hash);
+    if (!r) return;
+    if (!(await confirmLeave())) {
+        _routeLock = true;
+        location.hash = routeHash(S.view, S.modDetail ? { type: S.modDetail.type, name: S.modDetail.name } : null);
+        _routeLock = false;
+        return;
+    }
+    applyRoute(r);
+}
+
+function applyRoute(r) {
+    const sameView = S.view === r.view;
+    S.view = r.view;
+    S.modDetailKey = r.detail;
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === r.view));
+    if (r.detail) {
+        // 列表数据已就绪时直接开详情；否则 viewModules 在数据就绪后解析深链
+        const m = (S.modules || []).find(x => x.type === r.detail.type && x.name === r.detail.name);
+        if (sameView && m) { S.modDetail = m; S.modDetailKey = null; viewModuleDetail($('#view')); return; }
+        S.modDetail = null;
+        loadView();
+        return;
+    }
+    S.modDetail = null;
     loadView();
 }
 
@@ -1129,7 +1215,7 @@ async function viewModules(v) {
     const filter = S.modFilter;
     S.modSel = new Set();
     S.modSelectMode = false;
-    v.innerHTML = `<div class="page-title">${esc(t('nav.modules'))}</div><div class="page-desc">${esc(t('dashDesc'))}</div>
+    v.innerHTML = `<div class="page-title">${esc(t('nav.modules'))}</div><div class="page-desc">${esc(t('modulesDesc'))}</div>
         <div class="list-toolbar">
             <div class="search-box">${I.search}<input id="mod-q" value="${esc(S.modSearch || '')}" placeholder="${esc(t('search'))}"></div>
             <div class="filter-pills">
@@ -1151,7 +1237,7 @@ async function viewModules(v) {
             <button class="btn sm danger" id="batch-del">${esc(t('batchDelete'))}</button>
             <button class="btn sm ghost" id="batch-clear">${esc(t('cancel'))}</button>
         </div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="mod-table"></table></div>`;
+        <div class="card" style="padding:0;overflow:hidden"><table id="mod-table">${skeletonRows(4)}</table></div>`;
 
     v.querySelector('#go-submit').onclick = () => navTo('submit');
     v.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.modFilter = b.dataset.filter; loadView(); });
@@ -1167,8 +1253,20 @@ async function viewModules(v) {
     $('#batch-clear').onclick = () => { S.modSel.clear(); S.modSelectMode = false; renderModRows(v); };
 
     const data = await api('/api/modules');
-    if (data.error) { v.querySelector('#mod-table').innerHTML = `<tbody><tr><td colspan="4"><div class="empty">${esc(data.message || data.error)}</div></td></tr></tbody>`; return; }
+    if (data.error) {
+        v.querySelector('#mod-table').innerHTML = `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
     S.modules = data.modules || [];
+    if (S.modDetailKey) {
+        const k = S.modDetailKey;
+        S.modDetailKey = null;
+        const m = S.modules.find(x => x.type === k.type && x.name === k.name);
+        if (m) { S.modDetail = m; viewModuleDetail(v); return; }
+        toast(t('noResults'), 1);
+        location.hash = '#/modules';
+    }
     renderModRows(v);
 }
 
@@ -1205,7 +1303,7 @@ function renderModRows(v) {
     </tr></thead><tbody>${(ms.length ? ms.map(m => {
         const key = m.name + '|' + m.type;
         const sel = S.modSel.has(key), busy = !!m.pending;
-        return `<tr class="mod-row ${sel ? 'selected' : ''} ${selMode ? 'with-sel' : ''}" data-open="${esc(m.name)}">
+        return `<tr class="mod-row ${sel ? 'selected' : ''} ${selMode ? 'with-sel' : ''}" data-open="${esc(m.name)}" data-otype="${esc(m.type)}">
         ${selMode ? `<td class="c-sel"><input type="checkbox" class="mod-sel" data-key="${esc(key)}" ${sel ? 'checked' : ''}></td>` : ''}
         <td class="c-name" ${selMode ? '' : 'style="padding-left:20px"'}><div style="display:flex;align-items:center;gap:12px">
             ${modLogoHtml(m, 38)}
@@ -1215,11 +1313,11 @@ function renderModRows(v) {
         <td class="c-status">${m.verified ? `<span class="badge verified">${esc(t('verified'))}</span>` : `<span class="badge unverified">${esc(t('unverified'))}</span>`}${m.mine ? ` <span class="badge role">${esc(t('mine'))}</span>` : ''}${busy ? ` <span class="badge ${m.pending.status === 'stale' ? 'unverified' : 'role'}">${esc(((t('opLabel') || {})[m.pending.action] || m.pending.action) + ' ' + (m.pending.status === 'stale' ? t('opStale') : t('opPending')))}</span>` : ''}</td>
         <td class="c-sub muted">${esc(m.submitted_by || '—')}</td>
         <td class="c-act" style="padding-right:20px;text-align:right;white-space:nowrap">
-            ${staff() && !m.verified && !busy ? `<button class="btn sm ok" data-verify="${esc(m.name)}">${esc(t('verify'))}</button>` : ''}
+            ${staff() && !m.verified && !busy ? `<button class="btn sm ok" data-verify="${esc(m.name)}" data-vtype="${esc(m.type)}">${esc(t('verify'))}</button>` : ''}
             ${I.ext.replace('<svg', '<svg style="width:14px;height:14px;opacity:.5;vertical-align:middle"')}
         </td>
     </tr>`;
-    }).join('') : `<tr><td colspan="${cols}"><div class="empty">${I.inbox}<span>${esc(q || S.modFilter !== 'all' ? t('noResults') : t('emptyList'))}</span></div></td></tr>`)}</tbody>`;
+    }).join('') : `<tr><td colspan="${cols}">${emptyHtml(I.inbox, q || S.modFilter !== 'all' ? t('noResults') : t('emptyList'))}</td></tr>`)}</tbody>`;
 
     const all = v.querySelector('#mod-all');
     const visibleKeys = ms.map(m => m.name + '|' + m.type);
@@ -1241,12 +1339,11 @@ function renderModRows(v) {
         }
     }
 
-    const find = n => S.modules.find(m => m.name === n);
+    // 详情按 type+name 定位：同名条目在不同类型下互不串扰
+    const find = (n, ty) => S.modules.find(m => m.name === n && m.type === ty);
     v.querySelectorAll('.mod-row').forEach(r => r.onclick = (e) => {
         if (e.target.closest('button') || e.target.closest('input')) return;
-        S.modDetail = find(r.dataset.open);
-        S.view = 'modules';
-        viewModuleDetail($('#view'));
+        location.hash = routeHash('modules', { type: r.dataset.otype, name: r.dataset.open });
     });
     v.querySelectorAll('.mod-sel').forEach(cb => cb.onclick = (e) => {
         e.stopPropagation();
@@ -1255,7 +1352,7 @@ function renderModRows(v) {
     });
     v.querySelectorAll('[data-verify]').forEach(b => b.onclick = async (e) => {
         e.stopPropagation();
-        const m = find(b.dataset.verify);
+        const m = find(b.dataset.verify, b.dataset.vtype);
         const d = await withTotp(code => api('/api/modules/manage', { method: 'POST', body: JSON.stringify({ action: 'verify', name: m.name, type: m.type, verified: true, totp_code: code || undefined }) }));
         if (d.cancelled) return;
         if (d.error) return toast(d.message || d.error, 1);
@@ -1403,7 +1500,7 @@ async function viewDomains(v) {
 
     // ── 前缀即时可用性（防抖查询服务端）──
     let checkTimer = null;
-    const setHint = (text, ok) => { const h = $('#dm-label-hint'); h.textContent = text; h.style.color = ok ? '#3a94d0' : '#d9534f'; };
+    const setHint = (text, ok) => { const h = $('#dm-label-hint'); h.textContent = text; h.style.color = ok ? 'var(--accent)' : 'var(--er-c)'; };
     $('#dm-label').addEventListener('input', () => {
         clearTimeout(checkTimer);
         const val = $('#dm-label').value.trim().toLowerCase();
@@ -1412,7 +1509,7 @@ async function viewDomains(v) {
         checkTimer = setTimeout(async () => {
             const d = await api('/api/domains/check?label=' + encodeURIComponent(val)).catch(() => ({}));
             if (d.available) setHint(dm('labelAvail')(val), true);
-            else setHint(d.reason || dm('errLabel'), false);
+            else setHint(dmErr(d, dm('errLabel')), false);
         }, 350);
     });
 
@@ -1474,7 +1571,7 @@ async function viewDomains(v) {
         const [cls, key] = map[st] || ['', st];
         return `<span class="badge ${cls}">${esc(dm(key))}</span>`;
     };
-    const modeLabel = m => m === 'git' ? dm('modeGit') : m === 'redirect' ? dm('modeRedirect') : dm('modeDns');
+    const modeLabel = m => m === 'git' ? dm('modeGit') : m === 'redirect' ? dm('modeRedirect') : m === 'upload' ? dm('modeUpload') : dm('modeDns');
     // 卡片目标源：redirect=目标 URL；dns=记录；git=仓库@分支；upload=体积
     const rowTargetText = r => r.mode === 'redirect' ? (r.target_url || '') 
         : r.mode === 'dns' ? [r.dns_type, r.dns_value].filter(Boolean).join(' ')
@@ -1484,16 +1581,16 @@ async function viewDomains(v) {
     const allBtn = $('#dm-all');
     if (allBtn) allBtn.onclick = () => { S.domAll = !S.domAll; loadView(); };
     if (!domains.length) {
-        listEl.innerHTML = `<div class="empty">${I.inbox}<span>${esc(dm('empty'))}</span></div>`;
+        listEl.innerHTML = emptyHtml(I.inbox, dm('empty'));
         return;
     }
     listEl.innerHTML = domains.map(row => {
         const verifying = row.status === 'verifying' && row.mode !== 'redirect';
-        return `<div class="dm-item" style="border:1px solid var(--line,#e5e8ec);border-radius:12px;padding:14px 16px;margin-bottom:10px">
+        return `<div class="dm-item" style="border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <a href="https://${esc(row.fqdn)}" target="_blank" rel="noopener" class="mono" style="font-weight:600;font-size:14px;color:inherit">${esc(row.fqdn)}</a>
                 ${statusBadge(row.status)}
-                ${row.public === 0 ? `<span class="badge" style="font-size:11px;padding:2px 8px;border:1px solid var(--bd,#e5e8ec);border-radius:999px;color:var(--tx-s,#5f6b7a)">${esc(dm('notPublic'))}</span>` : ''}
+                ${row.public === 0 ? `<span class="badge">${esc(dm('notPublic'))}</span>` : ''}
                 <span class="muted" style="font-size:12px">${esc(modeLabel(row.mode))} · ${esc(row.module_name)} (${esc(typeLabel(row.module_type))})${staff() && domData.all && row.owner_username ? ' · @' + esc(row.owner_username) : ''}</span>
                 ${rowTargetText(row) ? `<span class="mono muted" style="font-size:11px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(rowTargetText(row))}</span>` : ''}
                 <span style="flex:1"></span>
@@ -1501,12 +1598,12 @@ async function viewDomains(v) {
                 ${row.status === 'active' || row.status === 'paused' ? `<button class="btn ghost sm" data-dm-act="pause" data-fqdn="${esc(row.label)}">${esc(row.status === 'active' ? dm('pause') : dm('resume'))}</button>` : ''}
                 ${row.status !== 'disabled' ? `<button class="btn ghost sm danger" data-dm-act="delete" data-fqdn="${esc(row.label)}">${esc(t('del'))}</button>` : ''}
             </div>
-            ${verifying ? `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line,#e5e8ec)">
+            ${verifying ? `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)">
                 <b style="font-size:13px">${esc(dm('verifyTitle'))}</b>
                 <div class="muted" style="font-size:12px;margin:6px 0">${esc(row.mode === 'git' ? dm('verifyGit') : dm('verifyDns'))} ${esc(dm('verifyExpire'))}</div>
                 ${row.mode === 'dns' ? `<div class="mono muted" style="font-size:12px;margin-bottom:6px">https://${esc(row.fqdn)}/.well-known/erisdev-verify.txt</div>` : ''}
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                    <code class="mono" style="background:rgba(58,148,208,.1);padding:4px 10px;border-radius:8px;user-select:all">${esc(row.verify_code)}</code>
+                    <code class="mono" style="background:var(--accent-soft);padding:4px 10px;border-radius:8px;user-select:all">${esc(row.verify_code)}</code>
                     <button class="btn ghost sm" data-dm-copy="${esc(row.verify_code)}">${esc(t('copy'))}</button>
                     <button class="btn sm" data-dm-act="verify" data-fqdn="${esc(row.label)}">${esc(dm('verifyBtn'))}</button>
                 </div>
@@ -1630,7 +1727,7 @@ function viewModuleDetail(v) {
             <button class="btn" id="md-save" style="min-width:140px">${esc(t('saveChanges'))}</button>
         </div>` : `<div class="card"><div class="empty" style="padding:20px">${esc((m.description || '').split('|')[0])}</div></div>`}`;
 
-    $('#mod-back').onclick = async () => { if (!(await confirmLeave())) return; S.modDetail = null; loadView(); };
+    $('#mod-back').onclick = () => { location.hash = '#/modules'; };
     const domBtn = $('#md-domain');
     if (domBtn) domBtn.onclick = async () => {
         if (!(await confirmLeave())) return;
@@ -1641,14 +1738,14 @@ function viewModuleDetail(v) {
     if (verifyBtn) verifyBtn.onclick = async () => {
         const d = await withTotp(code => api('/api/modules/manage', { method: 'POST', body: JSON.stringify({ action: 'verify', name: m.name, type: m.type, verified: !m.verified, totp_code: code || undefined }) }));
         if (d.cancelled) return;
-        d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), S.modDetail = null, loadView());
+        d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), location.hash = '#/modules');
     };
     const delBtn = $('#md-del');
     if (delBtn) delBtn.onclick = async () => {
         if (!(await uiConfirm(t('confirmDelete')))) return;
         const d = await withTotp(code => api('/api/modules/manage', { method: 'POST', body: JSON.stringify({ action: 'delete', name: m.name, type: m.type, totp_code: code || undefined }) }));
         if (d.cancelled) return;
-        d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), S.modDetail = null, loadView());
+        d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), location.hash = '#/modules');
     };
     const claimBtn = $('#md-claim');
     if (claimBtn) {
@@ -1727,7 +1824,7 @@ function viewModuleDetail(v) {
         if (d.error) return toast(dmErr(d), 1);
         clearDirty();
         toast(t('editOk'));
-        S.modDetail = null; loadView();
+        location.hash = '#/modules';
     });
     niceSelectify(v);
     mdRefresh();
@@ -1920,10 +2017,22 @@ function viewSubmit(v) {
 // ═══ 用户 / 接入应用 / 审计 / 资料 ═══
 async function viewUsers(v) {
     v.innerHTML = `<div class="page-title">${esc(t('nav.users'))}</div><div class="page-desc">${esc(t('usersDesc'))}</div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="u-table"><thead><tr><th style="padding-left:20px">${esc(t('name'))}</th><th>${esc(t('email'))}</th><th>${esc(t('role'))}</th><th>${esc(t('status'))}</th><th style="padding-right:20px"></th></tr></thead></table></div>`;
+        <div class="card" style="padding:0;overflow:hidden"><table id="u-table"><thead><tr><th style="padding-left:20px">${esc(t('name'))}</th><th>${esc(t('email'))}</th><th>${esc(t('role'))}</th><th>${esc(t('status'))}</th><th style="padding-right:20px"></th></tr></thead>${skeletonRows(5)}</table></div>`;
     const data = await api('/api/admin/users');
-    if (data.error) return v.innerHTML += `<div class="empty">${esc(data.message || data.error)}</div>`;
-    v.querySelector('#u-table').innerHTML += `<tbody>${(data.users || []).map(u => `<tr>
+    const table = v.querySelector('#u-table');
+    if (data.error) {
+        table.innerHTML += `<tbody><tr><td colspan="5">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        table.querySelector('.skel-body').remove();
+        bindRetry(v, () => loadView());
+        return;
+    }
+    table.querySelector('.skel-body').remove();
+    const users = data.users || [];
+    if (!users.length) {
+        table.innerHTML += `<tbody><tr><td colspan="5">${emptyHtml(I.users, t('noRecords'))}</td></tr></tbody>`;
+        return;
+    }
+    table.innerHTML += `<tbody>${users.map(u => `<tr>
         <td style="padding-left:20px"><div style="display:flex;align-items:center;gap:10px">${avatarHtml(u, 30)}<div><b>${esc(u.display_name || u.username)}</b><br><span class="muted" style="font-size:11px">@${esc(u.username)}</span></div></div></td>
         <td class="muted">${esc(u.email || '—')}</td>
         <td><span class="badge role">${u.role}</span></td>
@@ -1950,30 +2059,33 @@ async function viewClients(v) {
             <div class="field"><label>${esc(t('appName'))}</label><input id="cl-name"></div>
             <div class="field"><label>${esc(t('callback'))}</label><input id="cl-uris" placeholder="https://your-app.example.com/callback"></div>
             <button class="btn" id="cl-create">${esc(t('generate'))}</button>
-            <span class="hint" id="cl-result" hidden></span>
         </div>
-        <div class="card"><h3>${esc(t('registered'))}</h3><table id="cl-table"><thead><tr><th>${esc(t('appName'))}</th><th>client_id</th><th>${esc(t('callback'))}</th><th></th></tr></thead></table></div>`;
+        <div class="card"><h3>${esc(t('registered'))}</h3><table id="cl-table"><thead><tr><th>${esc(t('appName'))}</th><th>client_id</th><th>${esc(t('callback'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>`;
     const data = await api('/api/clients');
-    v.querySelector('#cl-table').innerHTML += `<tbody>${((data.clients || []).map(c => `<tr>
+    const clTable = v.querySelector('#cl-table');
+    clTable.querySelector('.skel-body').remove();
+    if (data.error) {
+        clTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
+    clTable.innerHTML += `<tbody>${((data.clients || []).map(c => `<tr>
         <td><b>${esc(c.name)}</b></td><td class="mono">${esc(c.client_id)}</td>
         <td class="muted" style="font-size:11px">${esc(JSON.parse(c.redirect_uris).join(' · '))}</td>
         <td style="white-space:nowrap"><button class="btn ghost sm" data-secret="${esc(c.client_id)}">${esc(t('clReset'))}</button>
-        <button class="btn ghost sm danger" data-del="${esc(c.client_id)}">${esc(t('del'))}</button></td></tr>`).join('') || `<tr><td colspan="4"><div class="empty">${I.inbox}<span>${esc(t('noClients'))}</span></div></td></tr>`)}</tbody>`;
+        <button class="btn ghost sm danger" data-del="${esc(c.client_id)}">${esc(t('del'))}</button></td></tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.inbox, t('noClients'))}</td></tr>`)}</tbody>`;
     $('#cl-create').onclick = () => busy($('#cl-create'), async () => {
         const uris = $('#cl-uris').value.split(/\n|,/).map(x => x.trim()).filter(Boolean);
         const d = await api('/api/clients', { method: 'POST', body: JSON.stringify({ name: $('#cl-name').value, redirect_uris: uris }) });
         if (d.error) return toast(dmErr(d), 1);
-        const out = $('#cl-result');
-        out.hidden = false;
-        out.textContent = 'client_id: ' + d.client_id + '\nclient_secret: ' + d.client_secret + '\n' + t('secretOnce');
         toast(t('created'));
-        loadView();
+        secretModal(t('clSecretTitle'), t('secretOnce'), d.client_secret, () => loadView());
     });
     v.querySelectorAll('[data-secret]').forEach(b => b.onclick = async () => {
         if (!(await uiConfirm(t('clResetConfirm')))) return;
         const d = await api('/api/clients/' + b.dataset.secret + '/secret', { method: 'POST' });
         if (d.error) return toast(dmErr(d), 1);
-        alert('client_secret: ' + d.client_secret + '\n' + t('secretOnce'));
+        secretModal(t('clSecretTitle'), t('secretOnce'), d.client_secret);
     });
     v.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
         if (!(await uiConfirm(t('confirmDelete')))) return;
@@ -1985,13 +2097,20 @@ async function viewClients(v) {
 
 async function viewAudit(v) {
     v.innerHTML = `<div class="page-title">${esc(t('nav.audit'))}</div><div class="page-desc">${esc(t('auditDesc'))}</div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="a-table"><thead><tr><th style="padding-left:20px">${esc(t('time'))}</th><th>${esc(t('action'))}</th><th>${esc(t('target'))}</th><th style="padding-right:20px">${esc(t('detail'))}</th></tr></thead></table></div>`;
+        <div class="card" style="padding:0;overflow:hidden"><table id="a-table"><thead><tr><th style="padding-left:20px">${esc(t('time'))}</th><th>${esc(t('action'))}</th><th>${esc(t('target'))}</th><th style="padding-right:20px">${esc(t('detail'))}</th></tr></thead>${skeletonRows(4)}</table></div>`;
     const data = await api('/api/admin/audit');
-    v.querySelector('#a-table').innerHTML += `<tbody>${((data.log || []).map(l => `<tr>
+    const aTable = v.querySelector('#a-table');
+    aTable.querySelector('.skel-body').remove();
+    if (data.error) {
+        aTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
+    aTable.innerHTML += `<tbody>${((data.log || []).map(l => `<tr>
         <td class="muted" style="padding-left:20px;font-size:11px">${esc(String(l.created_at || '').slice(0, 19).replace('T', ' '))}</td>
         <td><span class="mono">${esc(l.action)}</span></td>
         <td class="mono muted">${esc(l.target || '')}</td>
-        <td class="muted" style="padding-right:20px">${esc(l.detail || '')}</td></tr>`).join('') || `<tr><td colspan="4"><div class="empty">${I.audit}<span>${esc(t('noRecords'))}</span></div></td></tr>`)}</tbody>`;
+        <td class="muted" style="padding-right:20px">${esc(l.detail || '')}</td></tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.audit, t('noRecords'))}</td></tr>`)}</tbody>`;
 }
 
 async function viewProfile(v) {
@@ -2079,16 +2198,9 @@ async function viewProfile(v) {
 
 // ═══ 访问令牌 ═══
 // ═══ 文档（内置五语，每次访问刷新；无对应语言回退 en）═══
-// 文档渲染（marked + 基础消毒）
+// 文档渲染：marked 由 index.html 本地 vendor 加载（离线可用）+ 基础消毒
 async function renderMarkdown(md) {
-    if (typeof marked === 'undefined') {
-        await new Promise((res, rej) => {
-            const sc = document.createElement('script');
-            sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js';
-            sc.onload = res; sc.onerror = rej;
-            document.head.appendChild(sc);
-        });
-    }
+    if (typeof marked === 'undefined' || !marked.parse) throw new Error('marked unavailable');
     let html = '';
     try { html = marked.parse(md); } catch (err) { html = '<pre>' + esc(md) + '</pre>'; }
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -2134,8 +2246,14 @@ async function viewDocs(v) {
                 if (resp.ok) { md = await resp.text(); break; }
             } catch (e) { /* 尝试下一个语言 */ }
         }
-        if (md == null) { body.innerHTML = `<div class="empty">${esc(t('docsMissing'))}</div>`; return; }
-        body.innerHTML = await renderMarkdown(md);
+        if (md == null) { body.innerHTML = emptyHtml(I.audit, t('docsMissing')); return; }
+        try {
+            body.innerHTML = await renderMarkdown(md);
+        } catch (e) {
+            body.innerHTML = errorHtml(t('loadFailed'));
+            bindRetry(body, () => loadDoc(slug));
+            return;
+        }
         document.querySelector('.content')?.scrollTo?.({ top: 0 });
         window.scrollTo({ top: 0 });
     };
@@ -2157,7 +2275,7 @@ async function viewTokens(v) {
             </div>
             ${S.me && S.me.totp_enabled ? `<label class="tk-skip2fa"><input type="checkbox" id="tk-skip2fa"><span>${esc(t('tkSkip2fa'))}<small>${esc(t('tkSkip2faHint'))}</small></span></label>` : ''}
         </div>
-        <div class="card"><table id="tk-table"><thead><tr><th>${esc(t('tkName'))}</th><th>token</th><th>${esc(t('tkLast'))}</th><th>${esc(t('tkCreated'))}</th><th></th></tr></thead></table></div>`;
+        <div class="card"><table id="tk-table"><thead><tr><th>${esc(t('tkName'))}</th><th>token</th><th>${esc(t('tkLast'))}</th><th>${esc(t('tkCreated'))}</th><th></th></tr></thead>${skeletonRows(5)}</table></div>`;
     $('#tk-create').onclick = () => busy($('#tk-create'), async () => {
         const skip2fa = !!($('#tk-skip2fa') && $('#tk-skip2fa').checked);
         let d = await api('/api/tokens', { method: 'POST', body: JSON.stringify({ name: $('#tk-name').value, skip_2fa: skip2fa }) });
@@ -2169,29 +2287,23 @@ async function viewTokens(v) {
         }
         if (d.error) return toast(dmErr(d), 1);
         // 令牌模态窗：仅此一次显示，关闭即不可再见
-        const ov = document.createElement('div');
-        ov.style.cssText = 'position:fixed;inset:0;background:var(--modal);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px';
-        ov.innerHTML = `<div style="background:var(--bg-t-solid);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow-hover);width:min(520px,100%);padding:24px 26px">
-            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px">${esc(t('tkModalTitle'))}</h3>
-            <p style="font-size:12.5px;color:var(--tx-s);margin-bottom:10px">${esc(t('tkWarn'))}</p>
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
-                <input readonly value="${esc(d.token)}" style="flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg-s);color:var(--tx-p);font-family:ui-monospace,Menlo,monospace;font-size:12px" onclick="this.select()">
-                <button class="btn sm" id="tk-copy">Copy</button>
-            </div>
-            <button class="btn" style="width:100%" id="tk-close">${esc(t('cancel'))}</button>
-        </div>`;
-        document.body.appendChild(ov);
-        ov.querySelector('#tk-copy').onclick = () => { navigator.clipboard.writeText(d.token); toast(t('tkCopied')); };
-        ov.querySelector('#tk-close').onclick = () => { ov.remove(); loadView(); };
+        secretModal(t('tkModalTitle'), t('tkWarn'), d.token, () => loadView());
     });
     const data = await api('/api/tokens');
-    v.querySelector('#tk-table').innerHTML += `<tbody>${((data.tokens || []).map(k => `<tr>
+    const tkTable = v.querySelector('#tk-table');
+    tkTable.querySelector('.skel-body').remove();
+    if (data.error) {
+        tkTable.innerHTML += `<tbody><tr><td colspan="5">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
+    tkTable.innerHTML += `<tbody>${((data.tokens || []).map(k => `<tr>
         <td><b>${esc(k.name)}</b>${k.skip_2fa ? ` <span class="badge role">${esc(t('badgeNo2fa'))}</span>` : ''}</td>
         <td class="mono muted">${esc(k.prefix)}</td>
         <td class="muted">${esc((k.last_used_at || '').slice(0, 10)) || '—'}</td>
         <td class="muted">${esc((k.created_at || '').slice(0, 10))}</td>
         <td><button class="btn sm danger" data-tk="${k.id}">${esc(t('tkRevoke'))}</button></td>
-    </tr>`).join('') || `<tr><td colspan="5"><div class="empty">${I.inbox}<span>${esc(t('tkNone'))}</span></div></td></tr>`)}</tbody>`;
+    </tr>`).join('') || `<tr><td colspan="5">${emptyHtml(I.inbox, t('tkNone'))}</td></tr>`)}</tbody>`;
     v.querySelectorAll('[data-tk]').forEach(b => b.onclick = async () => {
         const d = await api('/api/tokens/' + b.dataset.tk + '/revoke', { method: 'POST' });
         d.error ? toast(d.message || d.error, 1) : (toast(t('tkRevokeOk')), loadView());
@@ -2229,10 +2341,17 @@ async function viewActivity(v) {
 
 // ═══ 认领审核（staff）═══
 async function viewClaims(v) {
-    v.innerHTML = `<div class="page-title">${esc(t('navClaims'))}</div><div class="page-desc">${esc(t('clApprove'))} → ${esc(t('clSubmit'))} submitter</div>
-        <div class="card"><table id="cl-table"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('submitter'))}</th><th>${esc(t('clReason'))}</th><th></th></tr></thead></table></div>`;
+    v.innerHTML = `<div class="page-title">${esc(t('navClaims'))}</div><div class="page-desc">${esc(t('claimsDesc'))}</div>
+        <div class="card"><table id="cl-table"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('submitter'))}</th><th>${esc(t('clReason'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>`;
     const data = await api('/api/admin/claims');
-    v.querySelector('#cl-table').innerHTML += `<tbody>${((data.claims || []).map(c => `<tr>
+    const clTable = v.querySelector('#cl-table');
+    clTable.querySelector('.skel-body').remove();
+    if (data.error) {
+        clTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
+    clTable.innerHTML += `<tbody>${((data.claims || []).map(c => `<tr>
         <td><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span></td>
         <td><b>@${esc(c.username)}</b></td>
         <td class="muted" style="font-size:12px;max-width:280px">${esc(c.reason || '—')}</td>
@@ -2240,7 +2359,7 @@ async function viewClaims(v) {
             <button class="btn sm ok" data-cl="${c.id}" data-act="approve">${esc(t('clApprove'))}</button>
             <button class="btn sm danger" data-cl="${c.id}" data-act="reject">${esc(t('clReject'))}</button>
         </td>
-    </tr>`).join('') || `<tr><td colspan="4"><div class="empty">${I.check}<span>${esc(t('clNone'))}</span></div></td></tr>`)}</tbody>`;
+    </tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.check, t('clNone'))}</td></tr>`)}</tbody>`;
     v.querySelectorAll('[data-cl]').forEach(b => b.onclick = async () => {
         const d = await api('/api/admin/claims/' + b.dataset.cl + '/' + b.dataset.act, { method: 'POST' });
         d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), loadView());
@@ -2291,11 +2410,16 @@ async function boot() {
         await refreshMe();
         if (!S.me) { S.token = null; localStorage.removeItem('wb-token'); }
     }
-    render();
-    applyBackground();   // loader 不显示背景图，进入界面后再加载
     if (S.me && location.hash.startsWith('#login?next=')) {
         const next = decodeURIComponent(location.hash.split('next=')[1] || '');
         if (next.startsWith('/')) { location.href = next; return; }
     }
+    if (S.me) {
+        const r = parseHash(location.hash);
+        if (r) { S.view = r.view; S.modDetailKey = r.detail; }
+        window.addEventListener('hashchange', onHashChange);
+    }
+    render();
+    applyBackground();   // loader 不显示背景图，进入界面后再加载
 }
 boot();
