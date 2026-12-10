@@ -15,10 +15,10 @@ function makeT() {
         loginDocs: '使用文档', backSite: '返回官网',
         tabCode: '验证码登录', tabPass: '密码登录', identifier: '用户名或邮箱',
         pwHintNew: '至少 8 位', sendCode: '发送验证码', registerLogin: '注册并登录',
-        welcome: '欢迎', welcomeMsg: (n) => `欢迎，${n}`, orEmail: '或使用邮箱', fillFirst: (f) => `请填写${f}`,
+        welcomeMsg: (n) => `欢迎，${n}`, orEmail: '或使用邮箱', fillFirst: (f) => `请填写${f}`,
         codeSent: '验证码已发送', resend: (n) => `${n}s`,
         themeToggle: '切换主题', retry: '重试', loadFailed: '加载失败', close: '关闭', oauthStateMismatch: 'OAuth 状态校验失败，请重新登录',
-        navGroupMain: '总览', navGroupApp: '应用管理', navGroupSys: '系统',
+        navGroupMain: '总览', navGroupSys: '系统',
         nav: { dash: '数据总览', modules: '模块列表', submit: '提交新模块', users: '用户与角色', clients: '接入应用', audit: '操作日志', profile: '账号设置', activity: '生态动态', claims: '认领审核', tokens: '访问令牌', docs: '使用文档', domains: '托管域名' },
         navGroupOpen: '开放接口',
         navTokens: '访问令牌', navActivity: '生态动态', navClaims: '认领审核',
@@ -26,9 +26,13 @@ function makeT() {
         tkModalTitle: '令牌已生成', tkWarn: '完整令牌仅此一次显示，请立即复制保存：',
         ecReleases: '最新发布', ecIssues: '近期 Issue', ecEmpty: '暂无数据', ecChangelog: '最近改动',
         clClaim: '认领此模块', clReason: '申请理由（说明你是该模块的开发者）', clSubmit: '提交认领', clPending: '认领审核中', clSubmitted: '认领申请已提交，等待审核', clApprove: '通过', clReject: '驳回', clMy: '我的认领申请', clNone: '暂无申请',
-        dashDesc: '模块生态的验证、角色与身份分发中心。',
         modulesDesc: '生态商店条目：检索、筛选与验证管理。',
         claimsDesc: '审核他人的认领申请，并跟踪自己提交的申请。',
+        navGroupStore: '商店运营', navGroupSite: '站点与域名',
+        clReview: '待审核申请', clStatus: '申请状态', stApproved: '已通过', stRejected: '已驳回',
+        auditSearch: '筛选操作 / 对象 / 详情…',
+        pagerPrev: '上一页', pagerNext: '下一页', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
+        dashOps: '进行中的操作', dashOpsNone: '暂无进行中操作', dashDomains: '域名待验证',
         stat: { total: '生态模块', verified: '已验证', unverified: '待验证', users: '注册用户', release: '最新发布' },
         loading: '加载中',
         search: '搜索模块 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待验证', filterMine: '我的应用', filterTypeAll: '全部类型',
@@ -38,7 +42,7 @@ function makeT() {
         selectMode: '选择', batchVerify: '批量转正', batchUnverify: '批量取消验证', batchDelete: '批量删除', selectAll: '全选',
         batchSelected: (n) => `已选 ${n} 项`, batchDone: (n) => `已提交 ${n} 项`, opPending: '处理中', opStale: '待确认', opLabel: { verify: '转正', unverify: '取消验证', delete: '删除', edit: '编辑', submit: '提交' },
         confirmDelete: '确认删除该模块？此操作不可撤销',
-        back: '返回列表', basic: '基本信息', catTags: '分类与标签', logoSection: '图标', danger: '危险操作',
+        basic: '基本信息', catTags: '分类与标签', logoSection: '图标', danger: '危险操作',
         fName: '模块名', fPackage: 'PyPI 包名', fType: '类型', fDesc: '描述（多语言用 | 分隔）', fAuthor: '作者',
         fRepo: '仓库地址', fCategory: '分类', fTags: '标签（逗号分隔）', fI18n: '界面语言', fMinSdk: '最低 SDK 版本',
         fLogo: 'Logo', fLogoHint: '粘贴 https URL，或选择本地图片（自动压缩 ≤256KB，上架脚本会进一步处理）',
@@ -103,10 +107,10 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         loginDocs: '使用文件', backSite: '返回官網',
         tabCode: '驗證碼登入', tabPass: '密碼登入', identifier: '使用者名稱或信箱',
         pwHintNew: '至少 8 位', sendCode: '發送驗證碼', registerLogin: '註冊並登入',
-        welcome: '歡迎', welcomeMsg: (n) => `歡迎，${n}`, orEmail: '或使用郵箱', fillFirst: (f) => `請填寫${f}`,
+        welcomeMsg: (n) => `歡迎，${n}`, orEmail: '或使用郵箱', fillFirst: (f) => `請填寫${f}`,
         codeSent: '驗證碼已發送', resend: (n) => `${n}s`,
         themeToggle: '切換主題', retry: '重試', loadFailed: '載入失敗', close: '關閉', oauthStateMismatch: 'OAuth 狀態校驗失敗，請重新登入',
-        navGroupMain: '總覽', navGroupApp: '應用管理', navGroupSys: '系統',
+        navGroupMain: '總覽', navGroupSys: '系統',
         nav: { dash: '數據總覽', modules: '模組列表', submit: '提交新模組', users: '使用者與角色', clients: '接入應用', audit: '操作日誌', profile: '帳號設定', activity: '生態動態', claims: '認領審核', tokens: '存取權杖', docs: '使用文件', domains: '託管網域' },
         navGroupOpen: '開放接口',
         navTokens: '存取權杖', navActivity: '生態動態', navClaims: '認領審核',
@@ -114,9 +118,13 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         tkModalTitle: '權杖已生成', tkWarn: '完整權杖僅此一次顯示，請立即複製保存：',
         ecReleases: '最新發布', ecIssues: '近期 Issue', ecEmpty: '暫無資料', ecChangelog: '最近變動',
         clClaim: '認領此模組', clReason: '申請理由（說明你是該模組的開發者）', clSubmit: '提交認領', clSubmitted: '認領申請已提交，審核結果將透過郵件通知', clPending: '認領審核中', clApprove: '通過', clReject: '駁回', clMy: '我的認領申請', clNone: '暫無申請',
-        dashDesc: '模組生態的驗證、角色與身分分發中心。',
         modulesDesc: '生態商店條目：檢索、篩選與驗證管理。',
         claimsDesc: '審核他人的認領申請，並追蹤自己提交的申請。',
+        navGroupStore: '商店營運', navGroupSite: '站點與網域',
+        clReview: '待審核申請', clStatus: '申請狀態', stApproved: '已通過', stRejected: '已駁回',
+        auditSearch: '篩選操作 / 對象 / 詳情…',
+        pagerPrev: '上一頁', pagerNext: '下一頁', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
+        dashOps: '進行中的操作', dashOpsNone: '暫無進行中操作', dashDomains: '網域待驗證',
         stat: { total: '生態模組', verified: '已驗證', unverified: '待驗證', users: '註冊使用者', release: '最新發布' },
         loading: '載入中',
         search: '搜尋模組 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待驗證', filterMine: '我的應用', filterTypeAll: '全部類型',
@@ -126,7 +134,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         selectMode: '選取', batchVerify: '批次轉正', batchUnverify: '批次取消驗證', batchDelete: '批次刪除', selectAll: '全選',
         batchSelected: (n) => `已選 ${n} 項`, batchDone: (n) => `已提交 ${n} 項`, opPending: '處理中', opStale: '待確認', opLabel: { verify: '轉正', unverify: '取消驗證', delete: '刪除', edit: '編輯', submit: '提交' },
         confirmDelete: '確認刪除該模組？此操作不可撤銷',
-        back: '返回列表', basic: '基本資訊', catTags: '分類與標籤', logoSection: '圖示', danger: '危險操作',
+        basic: '基本資訊', catTags: '分類與標籤', logoSection: '圖示', danger: '危險操作',
         fName: '模組名', fPackage: 'PyPI 包名', fType: '類型', fDesc: '描述（多語言用 | 分隔）', fAuthor: '作者',
         fRepo: '倉庫地址', fCategory: '分類', fTags: '標籤（逗號分隔）', fI18n: '界面語言', fMinSdk: '最低 SDK 版本',
         fLogo: 'Logo', fLogoHint: '貼上 https URL，或選擇本地圖片（自動壓縮 ≤256KB）',
@@ -191,10 +199,10 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         loginDocs: 'Documentation', backSite: 'Main site',
         tabCode: 'Code', tabPass: 'Password', identifier: 'Username or email',
         pwHintNew: 'At least 8 chars', sendCode: 'Send Code', registerLogin: 'Sign Up & Log In',
-        welcome: 'Welcome', welcomeMsg: (n) => `Welcome, ${n}`, orEmail: 'or use email', fillFirst: (f) => `Enter your ${f}`,
+        welcomeMsg: (n) => `Welcome, ${n}`, orEmail: 'or use email', fillFirst: (f) => `Enter your ${f}`,
         codeSent: 'Code sent', resend: (n) => `${n}s`,
         themeToggle: 'Toggle theme', retry: 'Retry', loadFailed: 'Failed to load', close: 'Close', oauthStateMismatch: 'OAuth state mismatch — please sign in again',
-        navGroupMain: 'Overview', navGroupApp: 'Apps', navGroupSys: 'System',
+        navGroupMain: 'Overview', navGroupSys: 'System',
         nav: { dash: 'Dashboard', modules: 'Module List', submit: 'Submit Module', users: 'Users & Roles', clients: 'OAuth Clients', audit: 'Audit Log', profile: 'Account', activity: 'Ecosystem', claims: 'Ownership Claims', tokens: 'Access Tokens', docs: 'Documentation', domains: 'Hosted Domains' },
         navGroupOpen: 'Open API',
         navTokens: 'Access Tokens', navActivity: 'Ecosystem', navClaims: 'Ownership Claims',
@@ -202,9 +210,13 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         tkModalTitle: 'Token created', tkWarn: 'The full token is shown only once — copy it now:',
         ecReleases: 'Releases', ecIssues: 'Recent Issues', ecEmpty: 'No data', ecChangelog: 'Recent Changes',
         clClaim: 'Claim this module', clReason: 'Reason (prove you develop this module)', clSubmit: 'Submit Claim', clSubmitted: 'Claim submitted. You will be notified by email once it is reviewed.', clPending: 'Pending review', clApprove: 'Approve', clReject: 'Reject', clMy: 'My Claims', clNone: 'No claims',
-        dashDesc: 'Verification, roles and identity distribution for the module ecosystem.',
         modulesDesc: 'Store entries: search, filter and verification.',
         claimsDesc: 'Review ownership claims and track your own submissions.',
+        navGroupStore: 'Store', navGroupSite: 'Sites & Domains',
+        clReview: 'Pending review', clStatus: 'Status', stApproved: 'Approved', stRejected: 'Rejected',
+        auditSearch: 'Filter action / target / detail…',
+        pagerPrev: 'Prev', pagerNext: 'Next', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
+        dashOps: 'Pending operations', dashOpsNone: 'No pending operations', dashDomains: 'Domains to verify',
         stat: { total: 'Modules', verified: 'Verified', unverified: 'Unverified', users: 'Users', release: 'Latest Release' },
         loading: 'Loading',
         search: 'Search modules / authors / packages…', filterAll: 'All', filterUnverified: 'Unverified', filterMine: 'My Apps', filterTypeAll: 'All types',
@@ -214,7 +226,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         selectMode: 'Select', batchVerify: 'Verify selected', batchUnverify: 'Unverify selected', batchDelete: 'Delete selected', selectAll: 'Select all',
         batchSelected: (n) => `${n} selected`, batchDone: (n) => `${n} submitted`, opPending: 'processing', opStale: 'awaiting confirm', opLabel: { verify: 'Verify', unverify: 'Unverify', delete: 'Delete', edit: 'Edit', submit: 'Submit' },
         confirmDelete: 'Delete this module? This cannot be undone.',
-        back: 'Back to list', basic: 'Basic Info', catTags: 'Category & Tags', logoSection: 'Icon', danger: 'Danger Zone',
+        basic: 'Basic Info', catTags: 'Category & Tags', logoSection: 'Icon', danger: 'Danger Zone',
         fName: 'Name', fPackage: 'PyPI package', fType: 'Type', fDesc: 'Description (languages split by |)', fAuthor: 'Author',
         fRepo: 'Repository URL', fCategory: 'Category', fTags: 'Tags (comma separated)', fI18n: 'UI languages', fMinSdk: 'Min SDK version',
         fLogo: 'Logo', fLogoHint: 'Paste an https URL or pick a local image (auto-compressed ≤256KB)',
@@ -279,10 +291,10 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         loginDocs: 'ドキュメント', backSite: '公式サイト',
         tabCode: 'コード', tabPass: 'パスワード', identifier: 'ユーザー名またはメール',
         pwHintNew: '8 文字以上', sendCode: 'コード送信', registerLogin: '登録してログイン',
-        welcome: 'ようこそ', welcomeMsg: (n) => `ようこそ、${n}`, orEmail: 'またはメール', fillFirst: (f) => `${f}を入力してください`,
+        welcomeMsg: (n) => `ようこそ、${n}`, orEmail: 'またはメール', fillFirst: (f) => `${f}を入力してください`,
         codeSent: 'コードを送信しました', resend: (n) => `${n}s`,
         themeToggle: 'テーマ切替', retry: '再試行', loadFailed: '読み込みに失敗しました', close: '閉じる', oauthStateMismatch: 'OAuth state の検証に失敗しました。再度ログインしてください',
-        navGroupMain: '概要', navGroupApp: 'アプリ管理', navGroupSys: 'システム',
+        navGroupMain: '概要', navGroupSys: 'システム',
         nav: { dash: 'ダッシュボード', modules: 'モジュール一覧', submit: '新規モジュール', users: 'ユーザーとロール', clients: '接続アプリ', audit: '操作ログ', profile: 'アカウント', activity: 'エコシステム', claims: '認定審査', tokens: 'アクセストークン', docs: 'ドキュメント', domains: 'ホストドメイン' },
         navGroupOpen: 'オープン API',
         navTokens: 'アクセストークン', navActivity: 'エコシステム', navClaims: '認定審査',
@@ -290,9 +302,13 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         tkModalTitle: 'トークンを生成しました', tkWarn: '完全なトークンは一度だけ表示されます。今すぐコピーしてください：',
         ecReleases: '最新リリース', ecIssues: '最近の Issue', ecEmpty: 'データなし', ecChangelog: '最近の変更',
         clClaim: 'このモジュールを認定', clReason: '申請理由（開発者であることを説明）', clSubmit: '申請', clSubmitted: '引き取り申請を送信しました。審査結果はメールでお知らせします。', clPending: '審査中', clApprove: '承認', clReject: '却下', clMy: '自分の申請', clNone: '申請なし',
-        dashDesc: 'モジュールエコシステムの検証・ロール・ID 配布センター。',
         modulesDesc: 'ストア条目の検索・絞り込み・検証管理。',
         claimsDesc: '認領申請を審査し、自分の申請状況を確認します。',
+        navGroupStore: 'ストア運営', navGroupSite: 'サイトとドメイン',
+        clReview: '審査待ち', clStatus: '状態', stApproved: '承認済み', stRejected: '却下済み',
+        auditSearch: '操作 / 対象 / 詳細で絞り込み…',
+        pagerPrev: '前へ', pagerNext: '次へ', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
+        dashOps: '処理中の操作', dashOpsNone: '処理中の操作はありません', dashDomains: '検証待ちドメイン',
         stat: { total: 'モジュール', verified: '認証済み', unverified: '未認証', users: 'ユーザー', release: '最新リリース' },
         loading: '読み込み中',
         search: 'モジュール / 作者 / パッケージ名を検索…', filterAll: 'すべて', filterUnverified: '未認証', filterMine: '自分のアプリ', filterTypeAll: '全タイプ',
@@ -302,7 +318,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         selectMode: '選択', batchVerify: '一括承認', batchUnverify: '一括承認取消', batchDelete: '一括削除', selectAll: 'すべて選択',
         batchSelected: (n) => `${n} 件選択中`, batchDone: (n) => `${n} 件を送信しました`, opPending: '処理中', opStale: '確認待ち', opLabel: { verify: '承認', unverify: '承認取消', delete: '削除', edit: '編集', submit: '送信' },
         confirmDelete: 'このモジュールを削除しますか？取り消せません。',
-        back: '一覧に戻る', basic: '基本情報', catTags: 'カテゴリとタグ', logoSection: 'アイコン', danger: '危険な操作',
+        basic: '基本情報', catTags: 'カテゴリとタグ', logoSection: 'アイコン', danger: '危険な操作',
         fName: 'モジュール名', fPackage: 'PyPI パッケージ名', fType: 'タイプ', fDesc: '説明（多言語は | で区切る）', fAuthor: '作者',
         fRepo: 'リポジトリ URL', fCategory: 'カテゴリ', fTags: 'タグ（カンマ区切り）', fI18n: 'UI 言語', fMinSdk: '最小 SDK バージョン',
         fLogo: 'Logo', fLogoHint: 'https URL を貼るかローカル画像を選択（≤256KB に自動圧縮）',
@@ -367,10 +383,10 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         loginDocs: 'Документация', backSite: 'Основной сайт',
         tabCode: 'По коду', tabPass: 'По паролю', identifier: 'Имя или email',
         pwHintNew: 'Минимум 8 символов', sendCode: 'Отправить код', registerLogin: 'Зарегистрироваться и войти',
-        welcome: 'Добро пожаловать', welcomeMsg: (n) => `Добро пожаловать, ${n}`, orEmail: 'или по почте', fillFirst: (f) => `Введите: ${f}`,
+        welcomeMsg: (n) => `Добро пожаловать, ${n}`, orEmail: 'или по почте', fillFirst: (f) => `Введите: ${f}`,
         codeSent: 'Код отправлен', resend: (n) => `${n}s`,
         themeToggle: 'Сменить тему', retry: 'Повторить', loadFailed: 'Не удалось загрузить', close: 'Закрыть', oauthStateMismatch: 'Не совпал OAuth state — войдите снова',
-        navGroupMain: 'Обзор', navGroupApp: 'Приложения', navGroupSys: 'Система',
+        navGroupMain: 'Обзор', navGroupSys: 'Система',
         nav: { dash: 'Обзор', modules: 'Список модулей', submit: 'Новый модуль', users: 'Пользователи', clients: 'OAuth-клиенты', audit: 'Журнал', profile: 'Аккаунт', activity: 'Экосистема', claims: 'Заявки на владение', tokens: 'Токены доступа', docs: 'Документация', domains: 'Домены' },
         navGroupOpen: 'Открытый API',
         navTokens: 'Токены доступа', navActivity: 'Экосистема', navClaims: 'Заявки на владение',
@@ -378,9 +394,13 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         tkModalTitle: 'Токен создан', tkWarn: 'Полный токен показывается один раз — скопируйте сейчас:',
         ecReleases: 'Релизы', ecIssues: 'Недавние issues', ecEmpty: 'Нет данных', ecChangelog: 'Последние изменения',
         clClaim: 'Заявить права', clReason: 'Причина (докажите, что вы автор)', clSubmit: 'Подать заявку', clSubmitted: 'Заявка отправлена. Результат придёт на почту после проверки.', clPending: 'На проверке', clApprove: 'Одобрить', clReject: 'Отклонить', clMy: 'Мои заявки', clNone: 'Заявок нет',
-        dashDesc: 'Центр верификации, ролей и идентификации экосистемы модулей.',
         modulesDesc: 'Записи магазина: поиск, фильтры и верификация.',
         claimsDesc: 'Проверка заявок на владение и отслеживание своих заявок.',
+        navGroupStore: 'Магазин', navGroupSite: 'Сайты и домены',
+        clReview: 'На проверке', clStatus: 'Статус', stApproved: 'Одобрено', stRejected: 'Отклонено',
+        auditSearch: 'Фильтр по действию / объекту / деталям…',
+        pagerPrev: 'Назад', pagerNext: 'Вперёд', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
+        dashOps: 'Операции в работе', dashOpsNone: 'Нет операций в работе', dashDomains: 'Домены на проверке',
         stat: { total: 'Модулей', verified: 'Проверено', unverified: 'Не проверено', users: 'Пользователей', release: 'Релиз' },
         loading: 'Загрузка',
         search: 'Поиск по модулям / авторам / пакетам…', filterAll: 'Все', filterUnverified: 'Не проверены', filterMine: 'Мои приложения', filterTypeAll: 'Все типы',
@@ -390,7 +410,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         selectMode: 'Выбрать', batchVerify: 'Подтвердить выбранные', batchUnverify: 'Снять подтверждение', batchDelete: 'Удалить выбранные', selectAll: 'Выбрать все',
         batchSelected: (n) => `Выбрано: ${n}`, batchDone: (n) => `Отправлено: ${n}`, opPending: 'обработка', opStale: 'ожидает', opLabel: { verify: 'Подтверждение', unverify: 'Снятие', delete: 'Удаление', edit: 'Правка', submit: 'Отправка' },
         confirmDelete: 'Удалить модуль? Действие необратимо.',
-        back: 'К списку', basic: 'Основное', catTags: 'Категория и теги', logoSection: 'Иконка', danger: 'Опасная зона',
+        basic: 'Основное', catTags: 'Категория и теги', logoSection: 'Иконка', danger: 'Опасная зона',
         fName: 'Название', fPackage: 'Пакет PyPI', fType: 'Тип', fDesc: 'Описание (языки через |)', fAuthor: 'Автор',
         fRepo: 'URL репозитория', fCategory: 'Категория', fTags: 'Теги (через запятую)', fI18n: 'Языки интерфейса', fMinSdk: 'Мин. версия SDK',
         fLogo: 'Logo', fLogoHint: 'Вставьте https URL или выберите файл (автосжатие ≤256KB)',
@@ -794,6 +814,7 @@ async function api(path, opts = {}) {
 function logout(silent) {
     if (!silent && S.token) api('/api/auth/logout', { method: 'POST' });
     S.token = null; S.me = null;
+    S.modDetail = null; S.modDetailKey = null;
     localStorage.removeItem('wb-token');
     render();
     if (!silent) toast(t('logout'));
@@ -864,6 +885,9 @@ async function handleOAuthCallback() {
 // ═══ 渲染 ═══
 function render() {
     const app = $('#app');
+    // 语言切换等整壳重建：保留详情深链，重建后由列表重新打开抽屉
+    if (S.modDetail) S.modDetailKey = { type: S.modDetail.type, name: S.modDetail.name };
+    closeModuleDrawer();
     S.me ? renderShell(app) : renderLogin(app);
 }
 
@@ -1043,18 +1067,20 @@ function modLogoHtml(m, size) {
 }
 
 function renderShell(app) {
-    // 开放平台导航：分组（总览 / 应用管理 / 系统）
+    // 侧栏五组：总览 / 商店运营 / 站点与域名 / 开放接口 / 系统
     const groups = [
         ['navGroupMain', [
             ['dash', 'nav.dash', I.dash, true],
             ['activity', 'nav.activity', I.audit, true],
             ['docs', 'nav.docs', I.audit, true],
         ]],
-        ['navGroupApp', [
+        ['navGroupStore', [
             ['modules', 'nav.modules', I.modules, true],
             ['submit', 'nav.submit', I.plus, true],
+            ['claims', 'nav.claims', I.check, true],
+        ]],
+        ['navGroupSite', [
             ['domains', 'nav.domains', I.globe, true],
-            ['claims', 'nav.claims', I.check, () => staff()],
         ]],
         ['navGroupOpen', [
             ['clients', 'nav.clients', I.key, true],
@@ -1163,6 +1189,7 @@ function applyRoute(r) {
         loadView();
         return;
     }
+    closeModuleDrawer();
     S.modDetail = null;
     loadView();
 }
@@ -1176,38 +1203,148 @@ function loadView() {
     ({ dash: viewDash, modules: viewModules, submit: viewSubmit, users: viewUsers, clients: viewClients, audit: viewAudit, profile: viewProfile, tokens: viewTokens, activity: viewActivity, claims: viewClaims, docs: viewDocs, domains: viewDomains }[S.view] || viewDash)(v);
 }
 
-// ═══ 总览 ═══
+// ═══ 总览（状态首页：统计瓦片 + 待办卡片 + 快捷入口）═══
+// 卡片键与渲染器一一对应；顺序与显隐由 wb-dash-layout 持久化
+const DASH_CARD_KEYS = ['stats', 'ops', 'domains', 'claims', 'release', 'entries'];
+function dashLayout() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('wb-dash-layout') || 'null'); } catch (e) {}
+    const order = saved && Array.isArray(saved.order) ? saved.order.filter(k => DASH_CARD_KEYS.includes(k)) : [];
+    for (const k of DASH_CARD_KEYS) if (!order.includes(k)) order.push(k);
+    const hidden = saved && Array.isArray(saved.hidden) ? saved.hidden.filter(k => DASH_CARD_KEYS.includes(k)) : [];
+    return { order, hidden };
+}
+function saveDashLayout(layout) { localStorage.setItem('wb-dash-layout', JSON.stringify(layout)); }
+
 async function viewDash(v) {
     v.innerHTML = `
         <div class="dash-hero">
             <div class="dash-hero-text">
-                <h2>${esc(t('welcome'))}, ${esc(S.me.display_name || S.me.username)}</h2>
+                <h2>${esc(t('welcomeMsg')(S.me.display_name || S.me.username))}</h2>
             </div>
         </div>
-        <div class="entry-grid" id="dash-entries"></div>`;
+        <div id="dash-cards"></div>`;
+    const wrap = v.querySelector('#dash-cards');
+    const layout = dashLayout();
+    const visible = layout.order.filter(k => !layout.hidden.includes(k));
+    wrap.innerHTML = visible.map(key => `<div class="dash-slot" data-card="${key}"><div class="empty">${esc(t('loading'))}</div></div>`).join('');
+    const slot = key => wrap.querySelector(`[data-card="${key}"]`);
 
-    const [mods] = await Promise.all([api('/api/modules').catch(() => ({}))]);
-    const ms = mods.modules || [];
-    const entries = [
-        ['modules', 'nav.modules', I.modules, `${ms.length} ${esc(t('stat.total'))}`],
-        ['submit', 'nav.submit', I.plus, ''],
-        ['domains', 'nav.domains', I.globe, ''],
-        ['activity', 'nav.activity', I.audit, ''],
-        ['tokens', 'nav.tokens', I.key, ''],
-        ...staff() ? [
-            ['claims', 'nav.claims', I.check, ''],
-            ['users', 'nav.users', I.users, ''],
-            ['clients', 'nav.clients', I.key, ''],
-            ['audit', 'nav.audit', I.audit, ''],
-        ] : [],
-    ];
-    v.querySelector('#dash-entries').innerHTML = entries.map(([view, label, icon, badge], i) => `
-        <button class="entry-card" data-entry="${view}" style="--i:${i}">
-            <span class="entry-ico">${icon}</span>
-            <span class="entry-title">${esc(t(label))}${badge ? ` <em>${badge}</em>` : ''}</span>
-            <span class="entry-arrow">${I.ext}</span>
-        </button>`).join('');
-    v.querySelectorAll('[data-entry]').forEach(b => b.onclick = () => navTo(b.dataset.entry));
+    const [stats, rel, ops, doms, claims, users] = await Promise.all([
+        api('/api/modules/stats').catch(() => ({})),
+        api('/api/release').catch(() => ({})),
+        api('/api/modules/ops').catch(() => ({})),
+        api('/api/domains').catch(() => ({})),
+        api('/api/modules/claims').catch(() => ({})),
+        staff() ? api('/api/admin/users').catch(() => ({})) : Promise.resolve(null),
+    ]);
+
+    // 统计瓦片
+    const statsEl = slot('stats');
+    if (statsEl) {
+        if (stats.error) { statsEl.innerHTML = `<div class="card">${errorHtml(stats.message || stats.error)}</div>`; bindRetry(statsEl, () => loadView()); }
+        else {
+            const tiles = [
+                ['modules', I.modules, stats.total ?? '—', t('stat.total'), ''],
+                ['modules', I.check, stats.verified ?? '—', t('stat.verified'), ''],
+                ['unverified', I.clock, stats.unverified ?? '—', t('stat.unverified'), 'unverified'],
+                ...(users && !users.error ? [['users', I.users, (users.users || []).length, t('stat.users'), '']] : []),
+            ];
+            statsEl.innerHTML = `<div class="stats-row">${tiles.map(([view, icon, num, label, filter]) => `
+                <button class="stat" data-stat-go="${view}" data-stat-filter="${filter}">
+                    <span class="ico">${icon}</span>
+                    <span><b>${esc(num)}</b><span>${esc(label)}</span></span>
+                </button>`).join('')}</div>`;
+            statsEl.querySelectorAll('[data-stat-go]').forEach(b => b.onclick = () => {
+                if (b.dataset.statFilter) S.modFilter = b.dataset.statFilter;
+                navTo(b.dataset.statGo);
+            });
+        }
+    }
+
+    // 进行中的操作（pending 投影）
+    const opsEl = slot('ops');
+    if (opsEl) {
+        const pending = (ops.ops || []).filter(o => o.status === 'pending');
+        opsEl.innerHTML = `<div class="card"><h3>${I.clock} ${esc(t('dashOps'))}</h3>${pending.length ? pending.map(o => `
+            <button class="dash-row" data-op-type="${esc(o.type)}" data-op-name="${esc(o.name)}">
+                <b>${esc(o.name)}</b>
+                <span class="muted" style="font-size:11px">${esc(typeLabel(o.type))}</span>
+                <span class="badge role">${esc((t('opLabel') || {})[o.action] || o.action)}</span>
+                <span class="muted dash-row-date">${esc(String(o.created_at || '').slice(0, 10))}</span>
+            </button>`).join('') : emptyHtml(I.check, t('dashOpsNone'))}</div>`;
+        opsEl.querySelectorAll('[data-op-name]').forEach(b => b.onclick = () => {
+            location.hash = routeHash('modules', { type: b.dataset.opType, name: b.dataset.opName });
+        });
+    }
+
+    // 域名待验证
+    const domEl = slot('domains');
+    if (domEl) {
+        const verifying = (doms.domains || []).filter(d => d.status === 'verifying');
+        domEl.innerHTML = `<div class="card"><h3>${I.globe} ${esc(t('dashDomains'))}</h3>${verifying.length ? verifying.map(d => `
+            <button class="dash-row" data-dom-go="1">
+                <span class="mono">${esc(d.fqdn)}</span>
+                <span class="badge unverified">${esc(t('dm.stVerifying'))}</span>
+                <span class="muted dash-row-date">${esc(d.module_name || '')}</span>
+            </button>`).join('') : emptyHtml(I.globe, t('dm.empty'))}</div>`;
+        domEl.querySelectorAll('[data-dom-go]').forEach(b => b.onclick = () => navTo('domains'));
+    }
+
+    // 我的认领
+    const clEl = slot('claims');
+    if (clEl) {
+        const mine = claims.claims || [];
+        const stBadge = st => st === 'approved' ? `<span class="badge verified">${esc(t('stApproved'))}</span>`
+            : st === 'rejected' ? `<span class="badge banned">${esc(t('stRejected'))}</span>`
+            : `<span class="badge unverified">${esc(t('clPending'))}</span>`;
+        clEl.innerHTML = `<div class="card"><h3>${I.check} ${esc(t('clMy'))}</h3>${mine.length ? mine.map(c => `
+            <button class="dash-row" data-claim-type="${esc(c.module_type)}" data-claim-name="${esc(c.module_name)}">
+                <b>${esc(c.module_name)}</b>
+                <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span>
+                ${stBadge(c.status)}
+                <span class="muted dash-row-date">${esc(String(c.created_at || '').slice(0, 10))}</span>
+            </button>`).join('') : emptyHtml(I.inbox, t('clNone'))}</div>`;
+        clEl.querySelectorAll('[data-claim-name]').forEach(b => b.onclick = () => {
+            location.hash = routeHash('modules', { type: b.dataset.claimType, name: b.dataset.claimName });
+        });
+    }
+
+    // 最新发布
+    const relEl = slot('release');
+    if (relEl) {
+        const r = rel.release;
+        relEl.innerHTML = `<div class="card"><h3>${I.package} ${esc(t('stat.release'))}</h3>${r ? `
+            <div class="dash-release">
+                <a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.tag)}</b> ${esc(r.name || '')}</a>
+                <span class="muted" style="font-size:11px">${esc(r.date || '')}</span>
+            </div>` : emptyHtml(I.package, t('ecEmpty'))}</div>`;
+    }
+
+    // 快捷入口
+    const entEl = slot('entries');
+    if (entEl) {
+        const entries = [
+            ['modules', 'nav.modules', I.modules],
+            ['submit', 'nav.submit', I.plus],
+            ['domains', 'nav.domains', I.globe],
+            ['activity', 'nav.activity', I.audit],
+            ['tokens', 'nav.tokens', I.key],
+            ['claims', 'nav.claims', I.check],
+            ...staff() ? [
+                ['users', 'nav.users', I.users],
+                ['clients', 'nav.clients', I.key],
+                ['audit', 'nav.audit', I.audit],
+            ] : [],
+        ];
+        entEl.innerHTML = `<div class="entry-grid">${entries.map(([view, label, icon], i) => `
+            <button class="entry-card" data-entry="${view}" style="--i:${i}">
+                <span class="entry-ico">${icon}</span>
+                <span class="entry-title">${esc(t(label))}</span>
+                <span class="entry-arrow">${I.ext}</span>
+            </button>`).join('')}</div>`;
+        entEl.querySelectorAll('[data-entry]').forEach(b => b.onclick = () => navTo(b.dataset.entry));
+    }
 }
 
 // ═══ 模块列表（开放平台应用列表形态：搜索 + 筛选 + logo + 行操作）═══
@@ -1259,6 +1396,7 @@ async function viewModules(v) {
         return;
     }
     S.modules = data.modules || [];
+    renderModRows(v);
     if (S.modDetailKey) {
         const k = S.modDetailKey;
         S.modDetailKey = null;
@@ -1267,7 +1405,6 @@ async function viewModules(v) {
         toast(t('noResults'), 1);
         location.hash = '#/modules';
     }
-    renderModRows(v);
 }
 
 // 批量操作：一次 2FA + 一次 dispatch；完成后重新拉取（服务端按 pending 投影目标状态）
@@ -1372,7 +1509,7 @@ async function viewDomains(v) {
     v.innerHTML = `<div class="page-title">${esc(t('nav.domains'))}</div><div class="page-desc">${esc(dm('desc'))}</div>
         <div class="card" style="max-width:860px">
             <h3>${esc(dm('apply'))}</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(dm('module'))} *</label><select id="dm-module"></select><div class="hint">${esc(dm('mineOnly'))}</div></div>
                 <div class="field"><label>${esc(dm('mode'))}</label><select id="dm-mode">
                     <option value="git">${esc(dm('modeGit'))}</option>
@@ -1393,7 +1530,7 @@ async function viewDomains(v) {
                 </label>
             </div>
             <div id="dm-git-fields">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div class="grid-2">
                     <div class="field"><label>${esc(dm('platform'))} *</label><select id="dm-platform">
                         <option value="github">GitHub</option>
                         <option value="codeberg">Codeberg</option>
@@ -1408,7 +1545,7 @@ async function viewDomains(v) {
                 <div class="field"><label>${esc(dm('target'))} *</label><input id="dm-target" placeholder="https://example.com/docs" autocomplete="off" spellcheck="false"></div>
             </div>
             <div id="dm-dns-fields" hidden>
-                <div style="display:grid;grid-template-columns:1fr 2fr;gap:14px">
+                <div class="grid-2">
                     <div class="field"><label>${esc(dm('dnsType'))} *</label><select id="dm-dns-type"><option>CNAME</option><option>A</option><option>AAAA</option></select></div>
                     <div class="field"><label>${esc(dm('dnsValue'))} *</label><input id="dm-dns-value" placeholder="origin.example.com / 203.0.113.10" autocomplete="off" spellcheck="false"></div>
                 </div>
@@ -1655,15 +1792,36 @@ async function viewDomains(v) {
     });
 }
 
-// ═══ 模块详情（应用详情形态：头部 + 分区表单，所有者可改全部字段）═══
+// ═══ 模块详情（右侧抽屉：列表保持上下文，审核动作集中在抽屉内）═══
+function closeModuleDrawer() {
+    const d = document.getElementById('mod-drawer');
+    if (d) d.remove();
+    const b = document.getElementById('mod-drawer-backdrop');
+    if (b) b.remove();
+}
 function viewModuleDetail(v) {
     const m = S.modDetail;
     if (!m) return viewModules(v);
     const cats = t('cat');
     const LANGS8 = ['zh', 'zh-TW', 'en', 'ja', 'ru', 'ko', 'ms', 'pt-br'];
     const canManage = m.mine || staff();
+    closeModuleDrawer();
+    const backdrop = document.createElement('div');
+    backdrop.className = 'drawer-backdrop';
+    backdrop.id = 'mod-drawer-backdrop';
+    const drawer = document.createElement('div');
+    drawer.className = 'drawer';
+    drawer.id = 'mod-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+    backdrop.onclick = () => { location.hash = '#/modules'; };
+    v = drawer;
     v.innerHTML = `
-        <button class="btn ghost sm" id="mod-back" style="margin-bottom:14px">${I.back.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(t('back'))}</button>
+        <div class="drawer-top">
+            <button class="btn ghost sm" id="mod-back">${I.back.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(t('close'))}</button>
+        </div>
         <div class="mod-head">
             ${modLogoHtml(m, 64)}
             <div style="flex:1;min-width:0">
@@ -1675,21 +1833,21 @@ function viewModuleDetail(v) {
                 </div>
                 <div class="muted" style="font-size:12px;margin-top:4px">${esc(m.package || '')} · ${esc(typeLabel(m.type))} · ${esc(m.submitted_by || '')}</div>
             </div>
-            <div style="display:flex;gap:8px">
+            <div class="mod-actions">
                 ${m.repository ? `<a class="btn ghost sm" href="${esc(m.repository)}" target="_blank" rel="noopener">${I.ext.replace('<svg', '<svg style="width:13px;height:13px"')} GitHub</a>` : ''}
                 ${canManage ? `<button class="btn sm ghost" id="md-domain">${I.globe.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(t('nav.domains'))}</button>` : ''}
                 ${staff() ? `<button class="btn sm ${m.verified ? 'ghost' : 'ok'}" id="md-verify">${m.verified ? esc(t('revoke')) : esc(t('verify'))}</button>` : ''}
                 ${canManage ? `<button class="btn sm danger" id="md-del">${I.trash.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(t('del'))}</button>` : ''}
                 ${!canManage ? `<button class="btn sm ghost" id="md-claim">${esc(t('clClaim'))}</button>` : ''}
             </div>
+        </div>
         ${!canManage ? `<div class="card" id="md-claim-box" hidden><h3>${esc(t('clClaim'))}</h3>
             <div class="field"><label>${esc(t('clReason'))}</label><textarea id="md-claim-reason" rows="2"></textarea></div>
             <button class="btn" id="md-claim-submit">${esc(t('clSubmit'))}</button>
         </div>` : ''}
-        </div>
         ${canManage ? `
         <div class="card"><h3>${esc(t('basic'))}</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(t('fPackage'))}</label><input id="md-package" value="${esc(m.package || '')}"></div>
                 <div class="field"><label>${esc(t('fAuthor'))}</label><input id="md-author" value="${esc(m.author || '')}"></div>
             </div>
@@ -1697,7 +1855,7 @@ function viewModuleDetail(v) {
             <div class="field"><label>${esc(t('fRepo'))}</label><input id="md-repo" value="${esc(m.repository || '')}"></div>
         </div>
         <div class="card"><h3>${esc(t('catTags'))}</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(t('fCategory'))}</label><select id="md-cat">${Object.entries(cats).map(([id, name]) => `<option value="${id}" ${+m.category === +id ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></div>
                 <div class="field"><label>${esc(t('fMinSdk'))}</label><input id="md-minsdk" value="${esc(m.min_sdk_version || '')}" placeholder=">=2.7.0"></div>
             </div>
@@ -1847,17 +2005,17 @@ function viewSubmit(v) {
     const LANGS8 = ['zh', 'zh-TW', 'en', 'ja', 'ru', 'ko', 'ms', 'pt-br'];
     v.innerHTML = `<div class="page-title">${esc(t('nav.submit'))}</div><div class="page-desc">${esc(t('submitDesc'))}</div>
         <div class="card" style="max-width:860px">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(t('fName'))} *</label><input id="sb-name" placeholder="MyModule"></div>
                 <div class="field"><label>${esc(t('fType'))} *</label><select id="sb-type">${TYPES.map(ty => `<option value="${ty}">${esc(typeLabel(ty))}</option>`).join('')}</select></div>
             </div>
             <div class="field"><label>${esc(t('fPackage'))} *</label><input id="sb-package" placeholder="ErisPulse-MyModule"></div>
             <div class="field"><label>${esc(t('fDesc'))} *</label><textarea id="sb-desc" rows="3"></textarea><div class="hint sb-count" hidden></div></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(t('fAuthor'))} *</label><input id="sb-author" value="${esc(S.me.display_name || S.me.username)}"></div>
                 <div class="field"><label>${esc(t('fRepo'))} *</label><input id="sb-repo" placeholder="https://github.com/owner/repo"></div>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="grid-2">
                 <div class="field"><label>${esc(t('fCategory'))} *</label><select id="sb-cat">${Object.entries(cats).map(([id, name]) => `<option value="${id}">${esc(name)}</option>`).join('')}</select></div>
                 <div class="field"><label>${esc(t('fMinSdk'))}</label><input id="sb-minsdk" placeholder=">=2.7.0"></div>
             </div>
@@ -2017,7 +2175,7 @@ function viewSubmit(v) {
 // ═══ 用户 / 接入应用 / 审计 / 资料 ═══
 async function viewUsers(v) {
     v.innerHTML = `<div class="page-title">${esc(t('nav.users'))}</div><div class="page-desc">${esc(t('usersDesc'))}</div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="u-table"><thead><tr><th style="padding-left:20px">${esc(t('name'))}</th><th>${esc(t('email'))}</th><th>${esc(t('role'))}</th><th>${esc(t('status'))}</th><th style="padding-right:20px"></th></tr></thead>${skeletonRows(5)}</table></div>`;
+        <div class="card" style="padding:0;overflow:hidden"><table id="u-table" class="stack"><thead><tr><th style="padding-left:20px">${esc(t('name'))}</th><th>${esc(t('email'))}</th><th>${esc(t('role'))}</th><th>${esc(t('status'))}</th><th style="padding-right:20px"></th></tr></thead>${skeletonRows(5)}</table></div>`;
     const data = await api('/api/admin/users');
     const table = v.querySelector('#u-table');
     if (data.error) {
@@ -2033,10 +2191,10 @@ async function viewUsers(v) {
         return;
     }
     table.innerHTML += `<tbody>${users.map(u => `<tr>
-        <td style="padding-left:20px"><div style="display:flex;align-items:center;gap:10px">${avatarHtml(u, 30)}<div><b>${esc(u.display_name || u.username)}</b><br><span class="muted" style="font-size:11px">@${esc(u.username)}</span></div></div></td>
-        <td class="muted">${esc(u.email || '—')}</td>
-        <td><span class="badge role">${u.role}</span></td>
-        <td>${u.status === 'banned' ? `<span class="badge banned">${esc(t('banned'))}</span>` : `<span class="muted">${esc(t('normal'))}</span>`}</td>
+        <td style="padding-left:20px" data-th="${esc(t('name'))}"><div style="display:flex;align-items:center;gap:10px">${avatarHtml(u, 30)}<div><b>${esc(u.display_name || u.username)}</b><br><span class="muted" style="font-size:11px">@${esc(u.username)}</span></div></div></td>
+        <td class="muted" data-th="${esc(t('email'))}">${esc(u.email || '—')}</td>
+        <td data-th="${esc(t('role'))}"><span class="badge role">${u.role}</span></td>
+        <td data-th="${esc(t('status'))}">${u.status === 'banned' ? `<span class="badge banned">${esc(t('banned'))}</span>` : `<span class="muted">${esc(t('normal'))}</span>`}</td>
         <td style="padding-right:20px;text-align:right;white-space:nowrap">
             <select data-role="${esc(u.uid)}" class="mini-select">${['user', 'mod', 'admin'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
             <button class="btn sm danger" data-ban="${esc(u.uid)}" data-to="${u.status === 'banned' ? 0 : 1}">${u.status === 'banned' ? esc(t('unban')) : esc(t('ban'))}</button>
@@ -2060,7 +2218,7 @@ async function viewClients(v) {
             <div class="field"><label>${esc(t('callback'))}</label><input id="cl-uris" placeholder="https://your-app.example.com/callback"></div>
             <button class="btn" id="cl-create">${esc(t('generate'))}</button>
         </div>
-        <div class="card"><h3>${esc(t('registered'))}</h3><table id="cl-table"><thead><tr><th>${esc(t('appName'))}</th><th>client_id</th><th>${esc(t('callback'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>`;
+        <div class="card"><h3>${esc(t('registered'))}</h3><table id="cl-table" class="stack"><thead><tr><th>${esc(t('appName'))}</th><th>client_id</th><th>${esc(t('callback'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>`;
     const data = await api('/api/clients');
     const clTable = v.querySelector('#cl-table');
     clTable.querySelector('.skel-body').remove();
@@ -2070,8 +2228,8 @@ async function viewClients(v) {
         return;
     }
     clTable.innerHTML += `<tbody>${((data.clients || []).map(c => `<tr>
-        <td><b>${esc(c.name)}</b></td><td class="mono">${esc(c.client_id)}</td>
-        <td class="muted" style="font-size:11px">${esc(JSON.parse(c.redirect_uris).join(' · '))}</td>
+        <td data-th="${esc(t('appName'))}"><b>${esc(c.name)}</b></td><td class="mono" data-th="client_id">${esc(c.client_id)}</td>
+        <td class="muted" style="font-size:11px" data-th="${esc(t('callback'))}">${esc(JSON.parse(c.redirect_uris).join(' · '))}</td>
         <td style="white-space:nowrap"><button class="btn ghost sm" data-secret="${esc(c.client_id)}">${esc(t('clReset'))}</button>
         <button class="btn ghost sm danger" data-del="${esc(c.client_id)}">${esc(t('del'))}</button></td></tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.inbox, t('noClients'))}</td></tr>`)}</tbody>`;
     $('#cl-create').onclick = () => busy($('#cl-create'), async () => {
@@ -2095,9 +2253,17 @@ async function viewClients(v) {
     });
 }
 
+// ═══ 审计（服务端返回最近 100 条；检索与分页在客户端完成）═══
+const AUDIT_PAGE_SIZE = 20;
 async function viewAudit(v) {
+    S.auditQ = S.auditQ || '';
+    S.auditPage = S.auditPage || 0;
     v.innerHTML = `<div class="page-title">${esc(t('nav.audit'))}</div><div class="page-desc">${esc(t('auditDesc'))}</div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="a-table"><thead><tr><th style="padding-left:20px">${esc(t('time'))}</th><th>${esc(t('action'))}</th><th>${esc(t('target'))}</th><th style="padding-right:20px">${esc(t('detail'))}</th></tr></thead>${skeletonRows(4)}</table></div>`;
+        <div class="list-toolbar"><div class="search-box">${I.search}<input id="audit-q" value="${esc(S.auditQ)}" placeholder="${esc(t('auditSearch'))}"></div></div>
+        <div class="card" style="padding:0;overflow:hidden"><table id="a-table" class="stack"><thead><tr><th style="padding-left:20px">${esc(t('time'))}</th><th>${esc(t('action'))}</th><th>${esc(t('target'))}</th><th style="padding-right:20px">${esc(t('detail'))}</th></tr></thead>${skeletonRows(4)}</table></div>
+        <div class="pager" id="audit-pager" hidden></div>`;
+    const qInput = v.querySelector('#audit-q');
+    qInput.oninput = () => { S.auditQ = qInput.value; S.auditPage = 0; renderAuditRows(v); };
     const data = await api('/api/admin/audit');
     const aTable = v.querySelector('#a-table');
     aTable.querySelector('.skel-body').remove();
@@ -2106,11 +2272,37 @@ async function viewAudit(v) {
         bindRetry(v, () => loadView());
         return;
     }
-    aTable.innerHTML += `<tbody>${((data.log || []).map(l => `<tr>
-        <td class="muted" style="padding-left:20px;font-size:11px">${esc(String(l.created_at || '').slice(0, 19).replace('T', ' '))}</td>
-        <td><span class="mono">${esc(l.action)}</span></td>
-        <td class="mono muted">${esc(l.target || '')}</td>
-        <td class="muted" style="padding-right:20px">${esc(l.detail || '')}</td></tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.audit, t('noRecords'))}</td></tr>`)}</tbody>`;
+    S.auditLog = data.log || [];
+    renderAuditRows(v);
+}
+
+function renderAuditRows(v) {
+    const q = (S.auditQ || '').toLowerCase();
+    let rows = S.auditLog || [];
+    if (q) rows = rows.filter(l => [l.action, l.target, l.detail, l.created_at].join(' ').toLowerCase().includes(q));
+    const pages = Math.max(1, Math.ceil(rows.length / AUDIT_PAGE_SIZE));
+    S.auditPage = Math.min(Math.max(0, S.auditPage || 0), pages - 1);
+    const start = S.auditPage * AUDIT_PAGE_SIZE;
+    const pageRows = rows.slice(start, start + AUDIT_PAGE_SIZE);
+    v.querySelector('#a-table').innerHTML = `<thead><tr><th style="padding-left:20px">${esc(t('time'))}</th><th>${esc(t('action'))}</th><th>${esc(t('target'))}</th><th style="padding-right:20px">${esc(t('detail'))}</th></tr></thead><tbody>${pageRows.length ? pageRows.map(l => `<tr>
+        <td class="muted" style="padding-left:20px;font-size:11px" data-th="${esc(t('time'))}">${esc(String(l.created_at || '').slice(0, 19).replace('T', ' '))}</td>
+        <td data-th="${esc(t('action'))}"><span class="mono">${esc(l.action)}</span></td>
+        <td class="mono muted" data-th="${esc(t('target'))}">${esc(l.target || '')}</td>
+        <td class="muted" style="padding-right:20px" data-th="${esc(t('detail'))}">${esc(l.detail || '')}</td></tr>`).join('') : `<tr><td colspan="4">${emptyHtml(I.audit, q ? t('noResults') : t('noRecords'))}</td></tr>`}</tbody>`;
+    renderPager(v.querySelector('#audit-pager'), rows.length, start, pageRows.length, S.auditPage, pages, p => { S.auditPage = p; renderAuditRows(v); });
+}
+
+// 客户端分页条：上一页 / 区间信息 / 下一页
+function renderPager(el, total, start, shown, page, pages, onGo) {
+    if (!el) return;
+    el.hidden = total <= 0;
+    if (el.hidden) { el.innerHTML = ''; return; }
+    el.innerHTML = `
+        <button class="btn ghost sm" data-pg="prev" ${page <= 0 ? 'disabled' : ''}>${esc(t('pagerPrev'))}</button>
+        <span class="muted" style="font-size:12px">${esc(t('pagerInfo')(start + 1, start + shown, total))}</span>
+        <button class="btn ghost sm" data-pg="next" ${page >= pages - 1 ? 'disabled' : ''}>${esc(t('pagerNext'))}</button>`;
+    el.querySelector('[data-pg="prev"]').onclick = () => onGo(page - 1);
+    el.querySelector('[data-pg="next"]').onclick = () => onGo(page + 1);
 }
 
 async function viewProfile(v) {
@@ -2275,7 +2467,7 @@ async function viewTokens(v) {
             </div>
             ${S.me && S.me.totp_enabled ? `<label class="tk-skip2fa"><input type="checkbox" id="tk-skip2fa"><span>${esc(t('tkSkip2fa'))}<small>${esc(t('tkSkip2faHint'))}</small></span></label>` : ''}
         </div>
-        <div class="card"><table id="tk-table"><thead><tr><th>${esc(t('tkName'))}</th><th>token</th><th>${esc(t('tkLast'))}</th><th>${esc(t('tkCreated'))}</th><th></th></tr></thead>${skeletonRows(5)}</table></div>`;
+        <div class="card"><table id="tk-table" class="stack"><thead><tr><th>${esc(t('tkName'))}</th><th>token</th><th>${esc(t('tkLast'))}</th><th>${esc(t('tkCreated'))}</th><th></th></tr></thead>${skeletonRows(5)}</table></div>`;
     $('#tk-create').onclick = () => busy($('#tk-create'), async () => {
         const skip2fa = !!($('#tk-skip2fa') && $('#tk-skip2fa').checked);
         let d = await api('/api/tokens', { method: 'POST', body: JSON.stringify({ name: $('#tk-name').value, skip_2fa: skip2fa }) });
@@ -2298,10 +2490,10 @@ async function viewTokens(v) {
         return;
     }
     tkTable.innerHTML += `<tbody>${((data.tokens || []).map(k => `<tr>
-        <td><b>${esc(k.name)}</b>${k.skip_2fa ? ` <span class="badge role">${esc(t('badgeNo2fa'))}</span>` : ''}</td>
-        <td class="mono muted">${esc(k.prefix)}</td>
-        <td class="muted">${esc((k.last_used_at || '').slice(0, 10)) || '—'}</td>
-        <td class="muted">${esc((k.created_at || '').slice(0, 10))}</td>
+        <td data-th="${esc(t('tkName'))}"><b>${esc(k.name)}</b>${k.skip_2fa ? ` <span class="badge role">${esc(t('badgeNo2fa'))}</span>` : ''}</td>
+        <td class="mono muted" data-th="token">${esc(k.prefix)}</td>
+        <td class="muted" data-th="${esc(t('tkLast'))}">${esc((k.last_used_at || '').slice(0, 10)) || '—'}</td>
+        <td class="muted" data-th="${esc(t('tkCreated'))}">${esc((k.created_at || '').slice(0, 10))}</td>
         <td><button class="btn sm danger" data-tk="${k.id}">${esc(t('tkRevoke'))}</button></td>
     </tr>`).join('') || `<tr><td colspan="5">${emptyHtml(I.inbox, t('tkNone'))}</td></tr>`)}</tbody>`;
     v.querySelectorAll('[data-tk]').forEach(b => b.onclick = async () => {
@@ -2339,31 +2531,53 @@ async function viewActivity(v) {
     </tr>`).join('')}</tbody></table>` : `<div class="empty">${esc(t('ecEmpty'))}</div>`;
 }
 
-// ═══ 认领审核（staff）═══
+// ═══ 认领（staff 审核待审申请；所有用户跟踪自己的申请）═══
 async function viewClaims(v) {
     v.innerHTML = `<div class="page-title">${esc(t('navClaims'))}</div><div class="page-desc">${esc(t('claimsDesc'))}</div>
-        <div class="card"><table id="cl-table"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('submitter'))}</th><th>${esc(t('clReason'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>`;
-    const data = await api('/api/admin/claims');
-    const clTable = v.querySelector('#cl-table');
-    clTable.querySelector('.skel-body').remove();
-    if (data.error) {
-        clTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
-        bindRetry(v, () => loadView());
-        return;
-    }
-    clTable.innerHTML += `<tbody>${((data.claims || []).map(c => `<tr>
-        <td><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span></td>
-        <td><b>@${esc(c.username)}</b></td>
-        <td class="muted" style="font-size:12px;max-width:280px">${esc(c.reason || '—')}</td>
+        ${staff() ? `<div class="card"><h3>${esc(t('clReview'))}</h3><table id="cl-table" class="stack"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('submitter'))}</th><th>${esc(t('clReason'))}</th><th></th></tr></thead>${skeletonRows(4)}</table></div>` : ''}
+        <div class="card"><h3>${esc(t('clMy'))}</h3><table id="mycl-table" class="stack"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('clReason'))}</th><th>${esc(t('clStatus'))}</th><th>${esc(t('time'))}</th></tr></thead>${skeletonRows(4)}</table></div>`;
+    const [data, mine] = await Promise.all([
+        staff() ? api('/api/admin/claims') : Promise.resolve({ claims: [] }),
+        api('/api/modules/claims'),
+    ]);
+    if (staff()) {
+        const clTable = v.querySelector('#cl-table');
+        clTable.querySelector('.skel-body').remove();
+        if (data.error) {
+            clTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
+            bindRetry(v, () => loadView());
+        } else {
+            clTable.innerHTML += `<tbody>${((data.claims || []).map(c => `<tr>
+        <td data-th="${esc(t('fName'))}"><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span></td>
+        <td data-th="${esc(t('submitter'))}"><b>@${esc(c.username)}</b></td>
+        <td class="muted" style="font-size:12px;max-width:280px" data-th="${esc(t('clReason'))}">${esc(c.reason || '—')}</td>
         <td style="white-space:nowrap">
             <button class="btn sm ok" data-cl="${c.id}" data-act="approve">${esc(t('clApprove'))}</button>
             <button class="btn sm danger" data-cl="${c.id}" data-act="reject">${esc(t('clReject'))}</button>
         </td>
     </tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.check, t('clNone'))}</td></tr>`)}</tbody>`;
-    v.querySelectorAll('[data-cl]').forEach(b => b.onclick = async () => {
-        const d = await api('/api/admin/claims/' + b.dataset.cl + '/' + b.dataset.act, { method: 'POST' });
-        d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), loadView());
-    });
+            v.querySelectorAll('[data-cl]').forEach(b => b.onclick = async () => {
+                const d = await api('/api/admin/claims/' + b.dataset.cl + '/' + b.dataset.act, { method: 'POST' });
+                d.error ? toast(d.message || d.error, 1) : (toast(t('dispatched')), loadView());
+            });
+        }
+    }
+    const myTable = v.querySelector('#mycl-table');
+    myTable.querySelector('.skel-body').remove();
+    if (mine.error) {
+        myTable.innerHTML += `<tbody><tr><td colspan="4">${errorHtml(mine.message || mine.error)}</td></tr></tbody>`;
+        bindRetry(v, () => loadView());
+        return;
+    }
+    const stBadge = st => st === 'approved' ? `<span class="badge verified">${esc(t('stApproved'))}</span>`
+        : st === 'rejected' ? `<span class="badge banned">${esc(t('stRejected'))}</span>`
+        : `<span class="badge unverified">${esc(t('clPending'))}</span>`;
+    myTable.innerHTML += `<tbody>${((mine.claims || []).map(c => `<tr>
+        <td data-th="${esc(t('fName'))}"><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span></td>
+        <td class="muted" style="font-size:12px" data-th="${esc(t('clReason'))}">${esc(c.reason || '—')}</td>
+        <td data-th="${esc(t('clStatus'))}">${stBadge(c.status)}</td>
+        <td class="muted" style="font-size:11px" data-th="${esc(t('time'))}">${esc(String(c.created_at || '').slice(0, 10))}</td>
+    </tr>`).join('') || `<tr><td colspan="4">${emptyHtml(I.inbox, t('clNone'))}</td></tr>`)}</tbody>`;
 }
 
 // ═══ 图片压缩（输出 WebP；≤maxBytes，多级质量/尺寸回退；长边不超过 maxSide）═══

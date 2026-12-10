@@ -485,7 +485,7 @@ async function testDetailTypes() {
         check(ty + ' 深链命中 ' + ty, env.get('S.modDetail.package') === 'P-' + ty);
     }
     env.loc.hash = '#/modules';
-    await waitFor(() => env.doc.querySelectorAll('.mod-row').length > 0);
+    await waitFor(() => env.get('S.modDetail') === null && !env.doc.querySelector('#mod-drawer') && env.doc.querySelectorAll('.mod-row').length === 5);
     check('返回列表', env.get('S.modDetail') === null && env.doc.querySelectorAll('.mod-row').length === 5);
     env.loc.hash = '#/modules/module/NoSuch';
     await waitFor(() => env.doc.querySelectorAll('.mod-row').length > 0);
@@ -587,6 +587,126 @@ async function testTokensCss() {
     check('app.js 无硬编码色', !appSrc.includes('#3a94d0') && !appSrc.includes('#d9534f') && !appSrc.includes('rgba(58,148,208'));
 }
 
+async function testDrawer() {
+    section('P1 详情抽屉');
+    const env = await bootEnv({ hash: '#/modules/adapter/Foo' });
+    await waitFor(() => env.doc.querySelector('#mod-drawer'));
+    check('抽屉打开', !!env.doc.querySelector('#mod-drawer'));
+    check('列表保持上下文', !!env.doc.querySelector('#view #mod-table') && env.doc.querySelectorAll('.mod-row').length === 5);
+    check('抽屉 role=dialog', env.doc.querySelector('#mod-drawer').getAttribute('role') === 'dialog');
+    check('抽屉内命中 adapter', env.doc.querySelector('#mod-drawer #md-package').value === 'P-adapter');
+    env.loc.hash = '#/modules';
+    await sleep(30);
+    check('关闭抽屉回列表', !env.doc.querySelector('#mod-drawer') && !!env.doc.querySelector('#view #mod-table'));
+
+    // 非 staff 非所有者：认领表单在抽屉内独立卡片，不嵌在 mod-head flex 容器
+    const env2 = await bootEnv({
+        hash: '#/modules/adapter/Foo',
+        routes: { '/api/me': { user: { uid: 'u_2', username: 'bob', display_name: 'Bob', role: 'user', totp_enabled: false }, identities: [] } },
+    });
+    await waitFor(() => env2.doc.querySelector('#mod-drawer #md-claim'));
+    const drawer = env2.doc.querySelector('#mod-drawer');
+    check('认领入口存在', !!drawer.querySelector('#md-claim'));
+    check('认领卡不嵌在 mod-head', !drawer.querySelector('.mod-head #md-claim-box') && !!drawer.querySelector('#md-claim-box'));
+    drawer.querySelector('#md-claim').click();
+    check('认领表单可展开', drawer.querySelector('#md-claim-box').hidden === false);
+}
+
+async function testSidebarGroups() {
+    section('P1 侧栏五组');
+    const env = await bootEnv({ hash: '#/dash' });
+    const titles = env.doc.querySelectorAll('.nav-group-title').map(x => x.textContent);
+    check('admin 见五组', titles.length === 5, titles.join('|'));
+    check('商店运营组存在', titles.includes(env.get("t('navGroupStore')")));
+    check('站点与域名组存在', titles.includes(env.get("t('navGroupSite')")));
+    const claimsNav = env.doc.querySelectorAll('.nav-item').find(b => b.dataset.view === 'claims');
+    check('认领入口对所有用户可见', !!claimsNav);
+}
+
+async function testDashStatus() {
+    section('P1 状态首页');
+    const env = await bootEnv({
+        hash: '#/dash',
+        routes: {
+            '/api/modules/ops': { ops: [{ id: 1, name: 'Foo', type: 'adapter', action: 'verify', status: 'pending', created_at: '2026-12-09T00:00:00' }] },
+            '/api/domains': { domains: [{ label: 'x', fqdn: 'plugin-x.erisdev.com', mode: 'git', status: 'verifying', module_name: 'Foo' }], limits: { per_module: 3, per_user: 10 } },
+            '/api/modules/claims': { claims: [{ id: 1, module_name: 'Foo', module_type: 'adapter', reason: 'r', status: 'pending', created_at: '2026-12-09' }] },
+        },
+    });
+    await waitFor(() => env.doc.querySelector('.stat'));
+    check('统计瓦片消费 stats', env.doc.querySelectorAll('.stat').length >= 3);
+    check('待验证瓦片存在', env.doc.querySelector('.stats-row').textContent.includes(env.get("t('stat.unverified')")));
+    await waitFor(() => env.doc.querySelector('[data-op-name]'));
+    check('pending 操作卡', env.doc.querySelector('[data-op-name]').dataset.opName === 'Foo');
+    check('域名待验证卡', env.doc.querySelector('[data-dom-go]') && env.doc.querySelector('#dash-cards').textContent.includes('plugin-x.erisdev.com'));
+    check('我的认领卡', env.doc.querySelector('[data-claim-name]') && env.doc.querySelector('#dash-cards').textContent.includes(env.get("t('clPending')")));
+    check('最新发布卡', env.doc.querySelector('.dash-release') && env.doc.querySelector('.dash-release').textContent.includes('v2.12.1'));
+    env.doc.querySelector('[data-op-name]').click();
+    await waitFor(() => env.doc.querySelector('#mod-drawer'));
+    check('操作行直达模块抽屉', env.get('S.modDetail.type') === 'adapter');
+}
+
+async function testAuditFilter() {
+    section('P1 审计检索与分页');
+    const log = Array.from({ length: 30 }, (_, i) => ({ created_at: '2026-12-0' + (i % 9 + 1) + 'T00:00:00', action: i < 5 ? 'module.verify' : 'token.create', target: 't' + i, detail: 'd' + i }));
+    const env = await bootEnv({ hash: '#/audit', routes: { '/api/admin/audit': { log } } });
+    await waitFor(() => env.doc.querySelector('#a-table tbody tr'));
+    check('首页 20 行', env.doc.querySelectorAll('#a-table tbody tr').length === 20);
+    check('分页条可见', env.doc.querySelector('#audit-pager').hidden === false);
+    env.doc.querySelector('#audit-pager [data-pg="next"]').click();
+    check('翻页 10 行', env.doc.querySelectorAll('#a-table tbody tr').length === 10);
+    const q = env.doc.querySelector('#audit-q');
+    q.value = 'module.verify';
+    q.dispatchEvent(new (env.get('Event'))('input', { bubbles: true }));
+    await sleep(10);
+    check('客户端检索 5 行', env.doc.querySelectorAll('#a-table tbody tr').length === 5);
+}
+
+async function testDePill() {
+    section('P1 徽章去 pill');
+    check('badge 小圆角', /\.badge\s*{[^}]*border-radius:\s*var\(--radius-xs\)/.test(cssSrc));
+    check('pill 小圆角', /\.pill\s*{[^}]*border-radius:\s*var\(--radius-sm\)/.test(cssSrc));
+    check('eclog-dev 小圆角', /\.eclog-dev\s*{[^}]*border-radius:\s*var\(--radius-xs\)/.test(cssSrc));
+}
+
+async function testMobile375() {
+    section('P1 375px 无横向溢出（stub 布局断言）');
+    check('CSS 含 640 档卡片化', cssSrc.includes('@media (max-width: 640px)') && cssSrc.includes('table.stack td[data-th]::before'));
+    check('app.js 无内联双列栅格', !appSrc.includes('grid-template-columns:1fr 1fr'));
+    const views = ['dash', 'modules', 'submit', 'users', 'clients', 'audit', 'tokens', 'claims', 'domains', 'profile'];
+    for (const view of views) {
+        const env = await bootEnv({ hash: '#/' + view });
+        await sleep(30);
+        const root = env.doc.querySelector('#view');
+        let bad = [];
+        const walk = n => {
+            for (const c of n.childNodes) {
+                if (c.nodeType !== 1) continue;
+                const st = c.getAttribute('style') || '';
+                // max-width 为上限不致溢出；只查 width / min-width 的固定像素
+                for (const m of st.matchAll(/(?<!max-)(?:min-width|width)\s*:\s*(\d+)px/g)) {
+                    if (+m[1] > 375) bad.push(c.tagName + ':' + m[0]);
+                }
+                walk(c);
+            }
+        };
+        walk(root);
+        check(view + ' 无 >375px 内联宽度', bad.length === 0, bad.join(','));
+    }
+    const env = await bootEnv({ hash: '#/users' });
+    await sleep(20);
+    check('users 表格卡片化标记', env.doc.querySelector('#u-table').classList.contains('stack'));
+    const env2 = await bootEnv({ hash: '#/tokens' });
+    await sleep(20);
+    check('tokens stack', env2.doc.querySelector('#tk-table').classList.contains('stack'));
+    const env3 = await bootEnv({ hash: '#/clients' });
+    await sleep(20);
+    check('clients stack', env3.doc.querySelector('#cl-table').classList.contains('stack'));
+    const env4 = await bootEnv({ hash: '#/audit' });
+    await sleep(20);
+    check('audit stack', env4.doc.querySelector('#a-table').classList.contains('stack'));
+}
+
 async function main() {
     await testI18nParity();
     await testRouting();
@@ -597,6 +717,12 @@ async function main() {
     await testMarkedOffline();
     await testLoginNext();
     await testTokensCss();
+    await testDrawer();
+    await testSidebarGroups();
+    await testDashStatus();
+    await testAuditFilter();
+    await testDePill();
+    await testMobile375();
     console.log(`\n${passed} passed, ${failed} failed`);
     if (failed) { console.log('failures:\n' + failures.map(f => '  - ' + f).join('\n')); process.exit(1); }
 }
