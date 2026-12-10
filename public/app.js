@@ -33,6 +33,8 @@ function makeT() {
         auditSearch: '筛选操作 / 对象 / 详情…',
         pagerPrev: '上一页', pagerNext: '下一页', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
         dashOps: '进行中的操作', dashOpsNone: '暂无进行中操作', dashDomains: '域名待验证',
+        cmdTitle: '命令面板', cmdPlaceholder: '搜索模块或跳转…', cmdHint: '↑↓ 选择 · Enter 打开 · Esc 关闭', cmdNavGroup: '跳转', cmdModulesGroup: '模块', cmdEmpty: '无匹配结果',
+        dashCustomize: '自定义首页', dashDone: '完成', dashHide: '隐藏', dashShow: '显示', dashUp: '上移', dashDown: '下移', dashHidden: '已隐藏卡片', dashStats: '生态统计', dashEntries: '快捷入口',
         stat: { total: '生态模块', verified: '已验证', unverified: '待验证', users: '注册用户', release: '最新发布' },
         loading: '加载中',
         search: '搜索模块 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待验证', filterMine: '我的应用', filterTypeAll: '全部类型',
@@ -125,6 +127,8 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         auditSearch: '篩選操作 / 對象 / 詳情…',
         pagerPrev: '上一頁', pagerNext: '下一頁', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
         dashOps: '進行中的操作', dashOpsNone: '暫無進行中操作', dashDomains: '網域待驗證',
+        cmdTitle: '命令面板', cmdPlaceholder: '搜尋模組或跳轉…', cmdHint: '↑↓ 選擇 · Enter 開啟 · Esc 關閉', cmdNavGroup: '跳轉', cmdModulesGroup: '模組', cmdEmpty: '無匹配結果',
+        dashCustomize: '自訂首頁', dashDone: '完成', dashHide: '隱藏', dashShow: '顯示', dashUp: '上移', dashDown: '下移', dashHidden: '已隱藏卡片', dashStats: '生態統計', dashEntries: '快捷入口',
         stat: { total: '生態模組', verified: '已驗證', unverified: '待驗證', users: '註冊使用者', release: '最新發布' },
         loading: '載入中',
         search: '搜尋模組 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待驗證', filterMine: '我的應用', filterTypeAll: '全部類型',
@@ -217,6 +221,8 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         auditSearch: 'Filter action / target / detail…',
         pagerPrev: 'Prev', pagerNext: 'Next', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
         dashOps: 'Pending operations', dashOpsNone: 'No pending operations', dashDomains: 'Domains to verify',
+        cmdTitle: 'Command palette', cmdPlaceholder: 'Search modules or jump to…', cmdHint: '↑↓ select · Enter open · Esc close', cmdNavGroup: 'Jump to', cmdModulesGroup: 'Modules', cmdEmpty: 'No matches',
+        dashCustomize: 'Customize home', dashDone: 'Done', dashHide: 'Hide', dashShow: 'Show', dashUp: 'Move up', dashDown: 'Move down', dashHidden: 'Hidden cards', dashStats: 'Ecosystem stats', dashEntries: 'Quick links',
         stat: { total: 'Modules', verified: 'Verified', unverified: 'Unverified', users: 'Users', release: 'Latest Release' },
         loading: 'Loading',
         search: 'Search modules / authors / packages…', filterAll: 'All', filterUnverified: 'Unverified', filterMine: 'My Apps', filterTypeAll: 'All types',
@@ -309,6 +315,8 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         auditSearch: '操作 / 対象 / 詳細で絞り込み…',
         pagerPrev: '前へ', pagerNext: '次へ', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
         dashOps: '処理中の操作', dashOpsNone: '処理中の操作はありません', dashDomains: '検証待ちドメイン',
+        cmdTitle: 'コマンドパレット', cmdPlaceholder: 'モジュール検索または移動…', cmdHint: '↑↓ 選択 · Enter 開く · Esc 閉じる', cmdNavGroup: '移動', cmdModulesGroup: 'モジュール', cmdEmpty: '一致なし',
+        dashCustomize: 'ホームをカスタマイズ', dashDone: '完了', dashHide: '非表示', dashShow: '表示', dashUp: '上へ', dashDown: '下へ', dashHidden: '非表示のカード', dashStats: 'エコシステム統計', dashEntries: 'クイックリンク',
         stat: { total: 'モジュール', verified: '認証済み', unverified: '未認証', users: 'ユーザー', release: '最新リリース' },
         loading: '読み込み中',
         search: 'モジュール / 作者 / パッケージ名を検索…', filterAll: 'すべて', filterUnverified: '未認証', filterMine: '自分のアプリ', filterTypeAll: '全タイプ',
@@ -401,6 +409,8 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         auditSearch: 'Фильтр по действию / объекту / деталям…',
         pagerPrev: 'Назад', pagerNext: 'Вперёд', pagerInfo: (a, b, n) => `${a}–${b} / ${n}`,
         dashOps: 'Операции в работе', dashOpsNone: 'Нет операций в работе', dashDomains: 'Домены на проверке',
+        cmdTitle: 'Командная панель', cmdPlaceholder: 'Поиск модулей или переход…', cmdHint: '↑↓ выбор · Enter открыть · Esc закрыть', cmdNavGroup: 'Переход', cmdModulesGroup: 'Модули', cmdEmpty: 'Нет совпадений',
+        dashCustomize: 'Настроить главную', dashDone: 'Готово', dashHide: 'Скрыть', dashShow: 'Показать', dashUp: 'Выше', dashDown: 'Ниже', dashHidden: 'Скрытые карточки', dashStats: 'Статистика', dashEntries: 'Быстрые ссылки',
         stat: { total: 'Модулей', verified: 'Проверено', unverified: 'Не проверено', users: 'Пользователей', release: 'Релиз' },
         loading: 'Загрузка',
         search: 'Поиск по модулям / авторам / пакетам…', filterAll: 'Все', filterUnverified: 'Не проверены', filterMine: 'Мои приложения', filterTypeAll: 'Все типы',
@@ -543,22 +553,48 @@ const I = {
 };
 
 const staff = () => S.me && (S.me.role === 'admin' || S.me.role === 'mod');
-// 用户菜单点外部收起（一次性绑定，menu 存在才生效）
+// 用户菜单 / 语言菜单点外部收起（document 级仅绑定一次，切语言不累积监听器）
 document.addEventListener('click', e => {
     const menu = document.getElementById('user-menu');
     const chip = document.getElementById('user-chip');
     if (menu && menu.classList.contains('open') && chip && !chip.contains(e.target) && !menu.contains(e.target)) {
         menu.classList.remove('open');
     }
+    const lm = document.getElementById('lang-menu');
+    const lb = document.getElementById('lang-btn');
+    if (lm && lm.classList.contains('open') && lb && !lb.contains(e.target) && !lm.contains(e.target)) {
+        lm.classList.remove('open');
+    }
 });
 const LOGO_IMG = (h) => `<img src="logo.png" alt="ErisPulse" style="height:${h}px;width:auto">`;
 
 function toast(msg, err) {
+    // aria-live 宿主：读屏器播报后续追加的 toast
+    let host = document.getElementById('toast-host');
+    if (!host) {
+        host = document.createElement('div');
+        host.id = 'toast-host';
+        host.setAttribute('aria-live', 'polite');
+        host.setAttribute('role', 'status');
+        document.body.appendChild(host);
+    }
     const el = document.createElement('div');
     el.className = 'toast' + (err ? ' err' : '');
     el.textContent = msg;
-    document.body.appendChild(el);
+    host.appendChild(el);
     setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, 2300);
+}
+
+// 模态焦点陷阱：Tab/Shift+Tab 在容器内循环
+function trapFocus(wrap) {
+    wrap.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const els = wrap.querySelectorAll('button, input, select, textarea, a[href]').filter(el => !el.disabled && !el.closest('[hidden]'));
+        if (!els.length) return;
+        const first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 }
 
 // 2FA 动态码弹窗：账户未开启时直接放行（resolve null）；取消则 resolve false
@@ -577,6 +613,7 @@ function askTotp() {
             </div>
         </div>`;
         document.body.appendChild(wrap);
+        trapFocus(wrap);
         const close = v => { wrap.remove(); resolve(v); };
         $('#tp-cancel').onclick = () => close(false);
         $('#tp-ok').onclick = () => {
@@ -619,6 +656,7 @@ function uiConfirm(message) {
             </div>
         </div>`;
         document.body.appendChild(wrap);
+        trapFocus(wrap);
         const done = v => { wrap.remove(); resolve(v); };
         wrap.querySelector('[data-a="ok"]').onclick = () => done(true);
         wrap.querySelector('[data-a="cancel"]').onclick = () => done(false);
@@ -648,6 +686,7 @@ function secretModal(title, warn, value, onClose) {
         <button class="btn" style="width:100%" data-close>${esc(t('close'))}</button>
     </div>`;
     document.body.appendChild(wrap);
+    trapFocus(wrap);
     let closed = false;
     const close = () => { if (closed) return; closed = true; wrap.remove(); if (onClose) onClose(); };
     wrap.querySelector('[data-copy]').onclick = () => { navigator.clipboard.writeText(value).then(() => toast(t('tkCopied'))).catch(() => {}); };
@@ -1098,6 +1137,7 @@ function renderShell(app) {
         <div class="topbar">
             <div class="brand">${LOGO_IMG(24)}</div>
             <div class="sp"></div>
+            <button class="theme-btn" id="cmd-btn" title="${esc(t('cmdTitle'))} (Ctrl+K)">${I.search}</button>
             <button class="theme-btn" id="theme-btn" title="${esc(t('themeToggle'))}">${I.sun}</button>
             <div class="lang-wrap">
                 <button class="lang-btn" id="lang-btn">${I.globe}</button>
@@ -1129,7 +1169,6 @@ function renderShell(app) {
     // renderShell 末尾已调 loadView，这里不再重复调用（避免双重表格竞态）
     app.querySelectorAll('.nav-item').forEach(b => b.onclick = async () => { if (!(await confirmLeave())) return; navTo(b.dataset.view); });
     $('#user-chip').onclick = (e) => { e.stopPropagation(); $('#user-menu').classList.toggle('open'); };
-    document.addEventListener('click', () => { const m = $('#user-menu'); if (m) m.classList.remove('open'); });
     $('#user-menu').querySelector('[data-um="profile"]').onclick = () => navTo('profile');
     $('#user-menu').querySelector('[data-um="logout"]').onclick = () => logout();
     $('#theme-btn').onclick = () => {
@@ -1137,9 +1176,9 @@ function renderShell(app) {
         document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
         localStorage.setItem('wb-theme', dark ? 'light' : 'dark');
     };
+    $('#cmd-btn').onclick = () => openPalette();
     const langBtn = $('#lang-btn'), langMenu = $('#lang-menu');
     langBtn.onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle('open'); };
-    document.addEventListener('click', () => langMenu.classList.remove('open'), { once: true });
     langMenu.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { LANG = b.dataset.lang; localStorage.setItem('wb-lang', LANG); render(); });
     loadView();
 }
@@ -1197,11 +1236,91 @@ function applyRoute(r) {
 let _lastView = null;
 function loadView() {
     const v = $('#view');
+    // 重绘后恢复焦点与滚动：搜索输入不丢焦点，列表位置不跳
+    const ae = document.activeElement;
+    const keepId = ae && ae.id && v.contains(ae) ? ae.id : null;
+    const selStart = keepId && typeof ae.selectionStart === 'number' ? ae.selectionStart : null;
+    const scrollTop = v.scrollTop;
     const viewChanged = _lastView !== S.view;
     _lastView = S.view;
     if (viewChanged) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); }
     ({ dash: viewDash, modules: viewModules, submit: viewSubmit, users: viewUsers, clients: viewClients, audit: viewAudit, profile: viewProfile, tokens: viewTokens, activity: viewActivity, claims: viewClaims, docs: viewDocs, domains: viewDomains }[S.view] || viewDash)(v);
+    if (keepId) {
+        const el = document.getElementById(keepId);
+        if (el) {
+            el.focus();
+            if (selStart != null && el.setSelectionRange) { try { el.setSelectionRange(selStart, selStart); } catch (e) {} }
+        }
+    } else if (!viewChanged) v.scrollTop = scrollTop;
 }
+
+// ═══ 命令面板（Ctrl+K / ⌘K）：导航 + 模块搜索 + 快捷提交 ═══
+const CMD_VIEWS = [
+    ['dash', 'nav.dash'], ['modules', 'nav.modules'], ['submit', 'nav.submit'], ['claims', 'nav.claims'],
+    ['domains', 'nav.domains'], ['clients', 'nav.clients'], ['tokens', 'nav.tokens'],
+    ['users', 'nav.users'], ['audit', 'nav.audit'], ['activity', 'nav.activity'], ['docs', 'nav.docs'], ['profile', 'nav.profile'],
+];
+function openPalette() {
+    if (document.getElementById('cmd-palette') || !S.me) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'modal-backdrop cmd-backdrop';
+    wrap.id = 'cmd-palette';
+    wrap.innerHTML = `<div class="cmd-card" role="dialog" aria-modal="true" aria-label="${esc(t('cmdTitle'))}">
+        <div class="cmd-input-row">${I.search}<input id="cmd-q" placeholder="${esc(t('cmdPlaceholder'))}" autocomplete="off" spellcheck="false"></div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+        <div class="cmd-hint">${esc(t('cmdHint'))}</div>
+    </div>`;
+    document.body.appendChild(wrap);
+    trapFocus(wrap);
+    const input = wrap.querySelector('#cmd-q');
+    const list = wrap.querySelector('#cmd-list');
+    let items = [], active = 0;
+    if (!S.modules) api('/api/modules').then(d => { if (!d.error) { S.modules = d.modules || []; renderList(); } }).catch(() => {});
+    const close = () => wrap.remove();
+    const exec = it => {
+        if (!it) return;
+        close();
+        if (it.kind === 'nav') navTo(it.view);
+        else location.hash = routeHash('modules', { type: it.m.type, name: it.m.name });
+    };
+    const renderList = () => {
+        const q = input.value.trim().toLowerCase();
+        const navs = CMD_VIEWS
+            .filter(([view]) => (view !== 'users' && view !== 'audit') || staff())
+            .filter(([, label]) => !q || String(t(label)).toLowerCase().includes(q))
+            .map(([view, label]) => ({ kind: 'nav', view, label: t(label) }));
+        const mods = (S.modules || [])
+            .filter(m => q && (m.name + ' ' + (m.package || '') + ' ' + (m.submitted_by || '')).toLowerCase().includes(q))
+            .slice(0, 8)
+            .map(m => ({ kind: 'module', m }));
+        items = [...navs, ...mods];
+        active = Math.min(active, Math.max(0, items.length - 1));
+        let html = '';
+        if (navs.length) html += `<div class="cmd-group">${esc(t('cmdNavGroup'))}</div>`;
+        html += navs.map((it, i) => `<button class="cmd-item ${i === active ? 'on' : ''}" data-cmd="${i}">${esc(it.label)}<span class="cmd-kind">#/${esc(it.view)}</span></button>`).join('');
+        if (mods.length) html += `<div class="cmd-group">${esc(t('cmdModulesGroup'))}</div>`;
+        html += mods.map((it, k) => {
+            const i = navs.length + k;
+            return `<button class="cmd-item ${i === active ? 'on' : ''}" data-cmd="${i}">${modLogoHtml(it.m, 20)}<b>${esc(it.m.name)}</b><span class="muted" style="font-size:11px">${esc(typeTag(it.m.type))}</span><span class="cmd-kind">${esc(it.m.package || '')}</span></button>`;
+        }).join('');
+        if (!items.length) html = `<div class="cmd-empty">${esc(t('cmdEmpty'))}</div>`;
+        list.innerHTML = html;
+        list.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => exec(items[+b.dataset.cmd]));
+    };
+    input.addEventListener('input', () => { active = 0; renderList(); });
+    input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); renderList(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); renderList(); }
+        else if (e.key === 'Enter') { e.preventDefault(); exec(items[active]); }
+        else if (e.key === 'Escape') close();
+    });
+    wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+    renderList();
+    setTimeout(() => input.focus(), 40);
+}
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+});
 
 // ═══ 总览（状态首页：统计瓦片 + 待办卡片 + 快捷入口）═══
 // 卡片键与渲染器一一对应；顺序与显隐由 wb-dash-layout 持久化
@@ -1222,13 +1341,75 @@ async function viewDash(v) {
             <div class="dash-hero-text">
                 <h2>${esc(t('welcomeMsg')(S.me.display_name || S.me.username))}</h2>
             </div>
+            <span style="flex:1"></span>
+            <button class="btn ghost sm" id="dash-customize">${esc(t('dashCustomize'))}</button>
         </div>
         <div id="dash-cards"></div>`;
     const wrap = v.querySelector('#dash-cards');
     const layout = dashLayout();
-    const visible = layout.order.filter(k => !layout.hidden.includes(k));
-    wrap.innerHTML = visible.map(key => `<div class="dash-slot" data-card="${key}"><div class="empty">${esc(t('loading'))}</div></div>`).join('');
+    wrap.innerHTML = layout.order.map(key => `<div class="dash-slot" data-card="${key}" ${layout.hidden.includes(key) ? 'hidden' : ''}><div class="empty">${esc(t('loading'))}</div></div>`).join('');
     const slot = key => wrap.querySelector(`[data-card="${key}"]`);
+
+    // ── 编排：卡片显隐 / 排序，wb-dash-layout 持久化 ──
+    let editing = false;
+    const CARD_LABEL = { stats: t('dashStats'), ops: t('dashOps'), domains: t('dashDomains'), claims: t('clMy'), release: t('stat.release'), entries: t('dashEntries') };
+    const custBtn = v.querySelector('#dash-customize');
+    const renderCtls = () => {
+        const ly = dashLayout();
+        wrap.querySelectorAll('.dash-slot').forEach(el => {
+            const key = el.dataset.card;
+            el.hidden = ly.hidden.includes(key);
+            let bar = el.querySelector('.dash-ctl');
+            if (!editing) { if (bar) bar.remove(); return; }
+            if (!bar) { bar = document.createElement('div'); bar.className = 'dash-ctl'; el.prepend(bar); }
+            const idx = ly.order.indexOf(key);
+            bar.innerHTML = `
+                <span class="dash-ctl-label">${esc(CARD_LABEL[key] || key)}</span>
+                <button class="btn ghost sm" data-ctl="up" ${idx <= 0 ? 'disabled' : ''}>${esc(t('dashUp'))}</button>
+                <button class="btn ghost sm" data-ctl="down" ${idx >= ly.order.length - 1 ? 'disabled' : ''}>${esc(t('dashDown'))}</button>
+                <button class="btn ghost sm" data-ctl="hide">${esc(t('dashHide'))}</button>`;
+            const move = dir => {
+                const l = dashLayout();
+                const i = l.order.indexOf(key);
+                const j = i + dir;
+                if (i < 0 || j < 0 || j >= l.order.length) return;
+                [l.order[i], l.order[j]] = [l.order[j], l.order[i]];
+                saveDashLayout(l);
+                applyOrder();
+            };
+            bar.querySelector('[data-ctl="up"]').onclick = () => move(-1);
+            bar.querySelector('[data-ctl="down"]').onclick = () => move(1);
+            bar.querySelector('[data-ctl="hide"]').onclick = () => {
+                const l = dashLayout();
+                if (!l.hidden.includes(key)) l.hidden.push(key);
+                saveDashLayout(l);
+                renderCtls();
+            };
+        });
+        let chips = wrap.querySelector('.dash-hidden-chips');
+        const hiddenKeys = ly.hidden;
+        if (!editing || !hiddenKeys.length) { if (chips) chips.remove(); return; }
+        if (!chips) { chips = document.createElement('div'); chips.className = 'dash-hidden-chips'; wrap.appendChild(chips); }
+        chips.innerHTML = `<span class="muted" style="font-size:12px">${esc(t('dashHidden'))}:</span>` + hiddenKeys.map(k => `<button class="btn ghost sm" data-show="${k}">${esc(CARD_LABEL[k] || k)} · ${esc(t('dashShow'))}</button>`).join('');
+        chips.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+            const l = dashLayout();
+            l.hidden = l.hidden.filter(x => x !== b.dataset.show);
+            saveDashLayout(l);
+            renderCtls();
+        });
+    };
+    const applyOrder = () => {
+        const ly = dashLayout();
+        for (const k of ly.order) { const el = wrap.querySelector(`[data-card="${k}"]`); if (el) wrap.appendChild(el); }
+        renderCtls();
+    };
+    custBtn.onclick = () => {
+        editing = !editing;
+        custBtn.textContent = editing ? t('dashDone') : t('dashCustomize');
+        wrap.classList.toggle('editing', editing);
+        renderCtls();
+    };
+    renderCtls();
 
     const [stats, rel, ops, doms, claims, users] = await Promise.all([
         api('/api/modules/stats').catch(() => ({})),
@@ -1347,11 +1528,13 @@ async function viewDash(v) {
     }
 }
 
-// ═══ 模块列表（开放平台应用列表形态：搜索 + 筛选 + logo + 行操作）═══
+// ═══ 模块列表（搜索走服务端 ?q=，状态/类型筛选与分页在客户端）═══
+const MOD_PAGE_SIZE = 25;
 async function viewModules(v) {
     const filter = S.modFilter;
     S.modSel = new Set();
     S.modSelectMode = false;
+    S.modPage = S.modPage || 0;
     v.innerHTML = `<div class="page-title">${esc(t('nav.modules'))}</div><div class="page-desc">${esc(t('modulesDesc'))}</div>
         <div class="list-toolbar">
             <div class="search-box">${I.search}<input id="mod-q" value="${esc(S.modSearch || '')}" placeholder="${esc(t('search'))}"></div>
@@ -1374,14 +1557,38 @@ async function viewModules(v) {
             <button class="btn sm danger" id="batch-del">${esc(t('batchDelete'))}</button>
             <button class="btn sm ghost" id="batch-clear">${esc(t('cancel'))}</button>
         </div>
-        <div class="card" style="padding:0;overflow:hidden"><table id="mod-table">${skeletonRows(4)}</table></div>`;
+        <div class="card" style="padding:0;overflow:hidden"><table id="mod-table">${skeletonRows(4)}</table></div>
+        <div class="pager" id="mod-pager" hidden></div>`;
 
     v.querySelector('#go-submit').onclick = () => navTo('submit');
-    v.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.modFilter = b.dataset.filter; loadView(); });
-    v.querySelectorAll('[data-typefilter]').forEach(b => b.onclick = () => { S.modTypeFilter = b.dataset.typefilter; loadView(); });
+    // 筛选只重绘行，不重建工具栏（搜索框保持焦点）
+    v.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
+        S.modFilter = b.dataset.filter; S.modPage = 0;
+        v.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('active', x === b));
+        renderModRows(v);
+    });
+    v.querySelectorAll('[data-typefilter]').forEach(b => b.onclick = () => {
+        S.modTypeFilter = b.dataset.typefilter; S.modPage = 0;
+        v.querySelectorAll('[data-typefilter]').forEach(x => x.classList.toggle('active', x === b));
+        renderModRows(v);
+    });
     const qInput = v.querySelector('#mod-q');
-    qInput.oninput = () => { S.modSearch = qInput.value; renderModRows(v); };
-    qInput.onkeydown = (e) => { if (e.key === 'Enter') renderModRows(v); };
+    let qTimer = null;
+    const serverSearch = async () => {
+        const q = (S.modSearch || '').trim();
+        const d = await api('/api/modules' + (q ? '?q=' + encodeURIComponent(q) : '')).catch(() => ({}));
+        if (d.error) return toast(d.message || d.error, 1);
+        S.modules = d.modules || [];
+        S.modPage = 0;
+        renderModRows(v);
+    };
+    qInput.oninput = () => {
+        S.modSearch = qInput.value;
+        renderModRows(v);   // 客户端即时过滤，服务端结果到达后刷新
+        clearTimeout(qTimer);
+        qTimer = setTimeout(serverSearch, 300);
+    };
+    qInput.onkeydown = (e) => { if (e.key === 'Enter') { clearTimeout(qTimer); serverSearch(); } };
     $('#sel-mode').onclick = () => { S.modSelectMode = !S.modSelectMode; S.modSel.clear(); renderModRows(v); };
 
     $('#batch-verify').onclick = () => runBatch('verify');
@@ -1389,7 +1596,7 @@ async function viewModules(v) {
     $('#batch-del').onclick = () => runBatch('delete');
     $('#batch-clear').onclick = () => { S.modSel.clear(); S.modSelectMode = false; renderModRows(v); };
 
-    const data = await api('/api/modules');
+    const data = await api('/api/modules' + ((S.modSearch || '').trim() ? '?q=' + encodeURIComponent(S.modSearch.trim()) : ''));
     if (data.error) {
         v.querySelector('#mod-table').innerHTML = `<tbody><tr><td colspan="4">${errorHtml(data.message || data.error)}</td></tr></tbody>`;
         bindRetry(v, () => loadView());
@@ -1425,11 +1632,16 @@ async function runBatch(action) {
 
 function renderModRows(v) {
     const q = (S.modSearch || '').toLowerCase();
-    let ms = S.modules;
+    let ms = S.modules || [];
     if (S.modFilter === 'unverified') ms = ms.filter(m => !m.verified);
     if (S.modFilter === 'mine') ms = ms.filter(m => m.mine);
     if (S.modTypeFilter && S.modTypeFilter !== 'all') ms = ms.filter(m => m.type === S.modTypeFilter);
     if (q) ms = ms.filter(m => (m.name + ' ' + m.submitted_by + ' ' + m.package).toLowerCase().includes(q));
+    const total = ms.length;
+    const pages = Math.max(1, Math.ceil(total / MOD_PAGE_SIZE));
+    S.modPage = Math.min(Math.max(0, S.modPage || 0), pages - 1);
+    const start = S.modPage * MOD_PAGE_SIZE;
+    const pageMs = ms.slice(start, start + MOD_PAGE_SIZE);
     if (!S.modSel) S.modSel = new Set();
     const selMode = !!S.modSelectMode;
     const cols = selMode ? 5 : 4;
@@ -1437,10 +1649,10 @@ function renderModRows(v) {
     v.querySelector('#mod-table').innerHTML = `<thead><tr>
         ${selMode ? `<th style="width:34px;padding-left:14px"><input type="checkbox" id="mod-all" title="${esc(t('selectAll'))}"></th>` : ''}
         <th ${selMode ? '' : 'style="padding-left:20px"'}>${esc(t('name'))}</th><th>${esc(t('status'))}</th><th>${esc(t('submitter'))}</th><th style="padding-right:20px"></th>
-    </tr></thead><tbody>${(ms.length ? ms.map(m => {
+    </tr></thead><tbody>${(pageMs.length ? pageMs.map(m => {
         const key = m.name + '|' + m.type;
         const sel = S.modSel.has(key), busy = !!m.pending;
-        return `<tr class="mod-row ${sel ? 'selected' : ''} ${selMode ? 'with-sel' : ''}" data-open="${esc(m.name)}" data-otype="${esc(m.type)}">
+        return `<tr class="mod-row ${sel ? 'selected' : ''} ${selMode ? 'with-sel' : ''}" data-open="${esc(m.name)}" data-otype="${esc(m.type)}" tabindex="0">
         ${selMode ? `<td class="c-sel"><input type="checkbox" class="mod-sel" data-key="${esc(key)}" ${sel ? 'checked' : ''}></td>` : ''}
         <td class="c-name" ${selMode ? '' : 'style="padding-left:20px"'}><div style="display:flex;align-items:center;gap:12px">
             ${modLogoHtml(m, 38)}
@@ -1456,8 +1668,9 @@ function renderModRows(v) {
     </tr>`;
     }).join('') : `<tr><td colspan="${cols}">${emptyHtml(I.inbox, q || S.modFilter !== 'all' ? t('noResults') : t('emptyList'))}</td></tr>`)}</tbody>`;
 
+    renderPager(v.querySelector('#mod-pager'), total, start, pageMs.length, S.modPage, pages, p => { S.modPage = p; renderModRows(v); });
     const all = v.querySelector('#mod-all');
-    const visibleKeys = ms.map(m => m.name + '|' + m.type);
+    const visibleKeys = pageMs.map(m => m.name + '|' + m.type);
     if (all) {
         all.checked = visibleKeys.length > 0 && visibleKeys.every(k => S.modSel.has(k));
         all.onchange = () => {
@@ -1476,11 +1689,18 @@ function renderModRows(v) {
         }
     }
 
-    // 详情按 type+name 定位：同名条目在不同类型下互不串扰
+    // 详情按 type+name 定位：同名条目在不同类型下互不串扰；行键盘可达（Tab 聚焦 + Enter 打开）
     const find = (n, ty) => S.modules.find(m => m.name === n && m.type === ty);
-    v.querySelectorAll('.mod-row').forEach(r => r.onclick = (e) => {
-        if (e.target.closest('button') || e.target.closest('input')) return;
-        location.hash = routeHash('modules', { type: r.dataset.otype, name: r.dataset.open });
+    v.querySelectorAll('.mod-row').forEach(r => {
+        const open = () => { location.hash = routeHash('modules', { type: r.dataset.otype, name: r.dataset.open }); };
+        r.onclick = (e) => {
+            if (e.target.closest('button') || e.target.closest('input')) return;
+            open();
+        };
+        r.onkeydown = (e) => {
+            if (e.target !== r) return;
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        };
     });
     v.querySelectorAll('.mod-sel').forEach(cb => cb.onclick = (e) => {
         e.stopPropagation();
@@ -1816,6 +2036,7 @@ function viewModuleDetail(v) {
     drawer.setAttribute('aria-modal', 'true');
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
+    trapFocus(drawer);
     backdrop.onclick = () => { location.hash = '#/modules'; };
     v = drawer;
     v.innerHTML = `
@@ -1986,6 +2207,8 @@ function viewModuleDetail(v) {
     });
     niceSelectify(v);
     mdRefresh();
+    // 初始焦点：staff 待验证条目落在转正按钮，键盘可完成 搜索→打开→转正
+    setTimeout(() => { const f = drawer.querySelector('#md-verify') || drawer.querySelector('#mod-back'); if (f) f.focus(); }, 60);
 }
 
 // ═══ 提交新模块（创建应用形态）═══

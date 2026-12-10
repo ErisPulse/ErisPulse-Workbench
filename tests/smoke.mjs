@@ -230,6 +230,7 @@ class Element extends EventTargetStub {
     removeAttribute(n) { delete this._attrs[n]; }
     hasAttribute(n) { return n in this._attrs; }
     appendChild(n) { if (n.parentNode) n.parentNode.removeChild(n); n.parentNode = this; this.childNodes.push(n); return n; }
+    prepend(n) { if (n.parentNode) n.parentNode.removeChild(n); n.parentNode = this; this.childNodes.unshift(n); }
     removeChild(n) { const i = this.childNodes.indexOf(n); if (i >= 0) this.childNodes.splice(i, 1); n.parentNode = null; return n; }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }
     after(n) {
@@ -286,6 +287,7 @@ class Element extends EventTargetStub {
     focus() { if (this.ownerDocument) this.ownerDocument.activeElement = this; this.dispatchEvent(new Ev('focus')); }
     blur() { this.dispatchEvent(new Ev('blur')); }
     select() {}
+    setSelectionRange() {}
     scrollIntoView() {}
     scrollTo() {}
     getBoundingClientRect() { return { top: 0, left: 0, right: 100, bottom: 30, width: 100, height: 30 }; }
@@ -669,6 +671,151 @@ async function testDePill() {
     check('eclog-dev 小圆角', /\.eclog-dev\s*{[^}]*border-radius:\s*var\(--radius-xs\)/.test(cssSrc));
 }
 
+async function testPaletteChain() {
+    section('P2 命令面板键盘链路：搜索→打开→转正');
+    const env = await bootEnv({ hash: '#/dash' });
+    const EvCtor = env.get('Event');
+    env.doc.dispatchEvent(new EvCtor('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+    await waitFor(() => env.doc.querySelector('#cmd-palette'));
+    check('Ctrl+K 打开面板', !!env.doc.querySelector('#cmd-palette'));
+    check('面板 role=dialog', env.doc.querySelector('.cmd-card').getAttribute('role') === 'dialog');
+    const input = env.doc.querySelector('#cmd-q');
+    await waitFor(() => env.doc.activeElement === input);
+    check('面板输入框获焦', env.doc.activeElement === input);
+    input.value = 'Foo';
+    input.dispatchEvent(new EvCtor('input', { bubbles: true }));
+    await sleep(10);
+    const modItems = env.doc.querySelectorAll('.cmd-item').filter(b => b.textContent.includes('Foo'));
+    check('模块搜索结果出现', modItems.length === 4, String(modItems.length));
+    // 选中 adapter 条目（键盘 ArrowDown 到对应项后 Enter）
+    const all = env.doc.querySelectorAll('.cmd-item');
+    const idx = all.findIndex(b => b.textContent.includes('P-adapter'));
+    check('adapter 结果在列', idx >= 0);
+    for (let i = 0; i < idx; i++) input.dispatchEvent(new EvCtor('keydown', { key: 'ArrowDown', bubbles: true }));
+    input.dispatchEvent(new EvCtor('keydown', { key: 'Enter', bubbles: true }));
+    await waitFor(() => env.doc.querySelector('#mod-drawer'));
+    check('Enter 打开模块抽屉', !env.doc.querySelector('#cmd-palette') && env.get('S.modDetail.type') === 'adapter');
+    await waitFor(() => env.doc.activeElement === env.doc.querySelector('#md-verify'));
+    check('焦点落在转正按钮', env.doc.activeElement === env.doc.querySelector('#md-verify'));
+    env.doc.querySelector('#md-verify').click();
+    await waitFor(() => env.calls.some(c => c.path === '/api/modules/manage'));
+    const call = env.calls.find(c => c.path === '/api/modules/manage');
+    const body = JSON.parse(call.body);
+    check('转正请求 type+name 正确', body.action === 'verify' && body.name === 'Foo' && body.type === 'adapter' && body.verified === true);
+    // Esc 关闭面板
+    env.doc.dispatchEvent(new EvCtor('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+    await waitFor(() => env.doc.querySelector('#cmd-palette'));
+    env.doc.querySelector('#cmd-q').dispatchEvent(new EvCtor('keydown', { key: 'Escape', bubbles: true }));
+    check('Esc 关闭面板', !env.doc.querySelector('#cmd-palette'));
+}
+
+async function testServerSearchPagination() {
+    section('P2 服务端检索 + 客户端分页');
+    const many = Array.from({ length: 60 }, (_, i) => ({ ...MODULES[0], name: 'Mod' + i, package: 'P' + i, verified: i % 2 === 0 }));
+    const env = await bootEnv({
+        hash: '#/modules',
+        routes: {
+            '/api/modules': (url) => {
+                const q = new URL('https://x.test' + url.replace(/^\//, '/')).searchParams.get('q') || '';
+                return { modules: q ? many.filter(m => m.name.toLowerCase().includes(q.toLowerCase())) : many };
+            },
+        },
+    });
+    await waitFor(() => env.doc.querySelectorAll('.mod-row').length > 0);
+    check('首页 25 行', env.doc.querySelectorAll('.mod-row').length === 25);
+    check('分页条可见', env.doc.querySelector('#mod-pager').hidden === false);
+    env.doc.querySelector('#mod-pager [data-pg="next"]').click();
+    check('第二页 25 行', env.doc.querySelectorAll('.mod-row').length === 25 && env.get('S.modPage') === 1);
+    const q = env.doc.querySelector('#mod-q');
+    q.focus();
+    q.value = 'Mod5';
+    q.dispatchEvent(new (env.get('Event'))('input', { bubbles: true }));
+    await waitFor(() => env.calls.some(c => c.url.includes('/api/modules?q=Mod5')));
+    check('检索走服务端 ?q=', true);
+    await waitFor(() => env.doc.querySelectorAll('.mod-row').length === 11);
+    check('Mod5x 共 11 条', env.doc.querySelectorAll('.mod-row').length === 11);
+    check('重绘后搜索框保持焦点', env.doc.activeElement === env.doc.querySelector('#mod-q'));
+    // 筛选不重建工具栏
+    env.doc.querySelector('[data-filter="unverified"]').click();
+    check('筛选后输入框仍在', !!env.doc.querySelector('#mod-q') && env.doc.activeElement === env.doc.querySelector('#mod-q'));
+}
+
+async function testDashOrchestration() {
+    section('P2 首页可编排');
+    const env = await bootEnv({ hash: '#/dash' });
+    await waitFor(() => env.doc.querySelector('.stat'));
+    env.doc.querySelector('#dash-customize').click();
+    check('编辑模式出现控制条', env.doc.querySelectorAll('.dash-ctl').length === 6);
+    env.doc.querySelector('[data-card="release"] [data-ctl="hide"]').click();
+    const saved = JSON.parse(env.get("localStorage.getItem('wb-dash-layout')"));
+    check('隐藏持久化', saved.hidden.includes('release') && env.doc.querySelector('[data-card="release"]').hidden === true);
+    check('隐藏卡片可恢复芯片', !!env.doc.querySelector('[data-show="release"]'));
+    env.doc.querySelector('[data-card="ops"] [data-ctl="up"]').click();
+    const saved2 = JSON.parse(env.get("localStorage.getItem('wb-dash-layout')"));
+    check('排序持久化', saved2.order.indexOf('ops') < saved2.order.indexOf('stats'));
+    env.doc.querySelector('[data-show="release"]').click();
+    const saved3 = JSON.parse(env.get("localStorage.getItem('wb-dash-layout')"));
+    check('恢复显示持久化', !saved3.hidden.includes('release'));
+    // 重新进入首页沿用布局
+    env.loc.hash = '#/tokens';
+    await waitFor(() => env.doc.querySelector('#tk-table'));
+    env.loc.hash = '#/dash';
+    await waitFor(() => env.doc.querySelector('#dash-cards'));
+    const order = env.doc.querySelectorAll('.dash-slot').map(x => x.dataset.card);
+    check('重进首页沿用排序', order.indexOf('ops') < order.indexOf('stats'), order.join(','));
+}
+
+async function testA11y() {
+    section('P2 a11y 与监听器');
+    const env = await bootEnv({ hash: '#/modules' });
+    await waitFor(() => env.doc.querySelectorAll('.mod-row').length > 0);
+    const row = env.doc.querySelector('.mod-row');
+    check('列表行 tabindex=0', row.getAttribute('tabindex') === '0');
+    row.dispatchEvent(new (env.get('Event'))('keydown', { key: 'Enter', bubbles: true }));
+    await waitFor(() => env.doc.querySelector('#mod-drawer'));
+    check('Enter 打开详情抽屉', true);
+    env.loc.hash = '#/modules';
+    await waitFor(() => !env.doc.querySelector('#mod-drawer'));
+    // toast aria-live
+    env.run("toast('x')");
+    const host = env.doc.querySelector('#toast-host');
+    check('toast 宿主 aria-live', host && host.getAttribute('aria-live') === 'polite');
+    // 切语言两次：document 级 click 监听器不累积
+    const before = env.doc.listenerCount('click');
+    env.run("LANG = 'en'; localStorage.setItem('wb-lang','en'); render();");
+    await sleep(20);
+    env.run("LANG = 'zh-CN'; localStorage.setItem('wb-lang','zh-CN'); render();");
+    await sleep(20);
+    check('切语言不泄漏 click 监听器', env.doc.listenerCount('click') === before, before + ' -> ' + env.doc.listenerCount('click'));
+    check('keydown 监听器仅 Ctrl+K 一处', env.doc.listenerCount('keydown') === 1);
+    // loadView 重绘恢复焦点
+    env.loc.hash = '#/modules';
+    await waitFor(() => env.doc.querySelector('#mod-q'));
+    env.doc.querySelector('#mod-q').focus();
+    env.run('loadView()');
+    check('loadView 重绘恢复焦点', env.doc.activeElement.id === 'mod-q');
+}
+
+async function testContrast() {
+    section('P2 玻璃卡文字对比度自检');
+    const lum = hex => {
+        const c = hex.replace('#', '');
+        const [r, g, b] = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x); return (l1 + 0.05) / (l2 + 0.05); };
+    const grab = (block, name) => { const m = block.match(new RegExp(name + ':\\s*(#[0-9a-fA-F]{6})')); return m && m[1]; };
+    const rootBlock = cssSrc.match(/:root\s*{[\s\S]*?}/)[0];
+    const darkBlock = cssSrc.match(/\[data-theme="dark"\]\s*{[\s\S]*?}/)[0];
+    for (const [theme, block] of [['light', rootBlock], ['dark', darkBlock]]) {
+        const bgp = grab(block, '--bg-p'), bgt = grab(block, '--bg-t');
+        for (const tk of ['--tx-p', '--tx-s', '--tx-t']) {
+            const fg = grab(block, tk);
+            const r = Math.min(ratio(fg, bgp), ratio(fg, bgt));
+            check(theme + ' ' + tk + ' ≥ 4.5:1', r >= 4.5, r.toFixed(2));
+        }
+    }
+}
 async function testMobile375() {
     section('P1 375px 无横向溢出（stub 布局断言）');
     check('CSS 含 640 档卡片化', cssSrc.includes('@media (max-width: 640px)') && cssSrc.includes('table.stack td[data-th]::before'));
@@ -723,6 +870,11 @@ async function main() {
     await testAuditFilter();
     await testDePill();
     await testMobile375();
+    await testPaletteChain();
+    await testServerSearchPagination();
+    await testDashOrchestration();
+    await testA11y();
+    await testContrast();
     console.log(`\n${passed} passed, ${failed} failed`);
     if (failed) { console.log('failures:\n' + failures.map(f => '  - ' + f).join('\n')); process.exit(1); }
 }
