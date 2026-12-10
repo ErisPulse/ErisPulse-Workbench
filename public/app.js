@@ -1,6 +1,8 @@
 // ═══ i18n ═══
 const LOCALES = ['zh-CN', 'zh-TW', 'en', 'ja', 'ru'];
 const LANG_NAMES = { 'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ru: 'Русский' };
+// 商店条目类型：与 worker 端 TYPES 及 packages.json 顶层容器一致
+const TYPES = ['module', 'adapter', 'driver', 'cli'];
 // 与服务端 images.js 的 IMAGE_KINDS 对齐：超出上限的上传会被拒绝
 const IMG_LOGO_MAX_BYTES = 256 * 1024;
 const IMG_LOGO_MAX_SIDE = 256;
@@ -27,7 +29,7 @@ function makeT() {
         stat: { total: '生态模块', verified: '已验证', unverified: '待验证', users: '注册用户', release: '最新发布' },
         next: '接入指引', nextBody: '服务接入：在「接入应用」登记 client，用标准 OAuth 对接\n模块验证：待验证模块一键转正\nCLI（规划中）：epsdk build / epsdk push',
         loading: '加载中',
-        search: '搜索模块 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待验证', filterMine: '我的应用',
+        search: '搜索模块 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待验证', filterMine: '我的应用', filterTypeAll: '全部类型',
         newModule: '提交新模块', name: '模块', status: '状态', submitter: '提交者', official: '官方', mine: '我的',
         verified: '已验证', unverified: '待验证', verify: '转正', revoke: '撤销验证', del: '删除', edit: '编辑',
         noResults: '没有匹配的模块', emptyList: '还没有模块',
@@ -42,6 +44,7 @@ function makeT() {
         submitModule: '提交模块', saveChanges: '保存修改', cancel: '取消',
         submitOk: '已提交，审核后上架', editOk: '修改已提交', dispatched: '已下发，稍后生效',
         cat: { 1: '工具', 2: '娱乐', 3: '管理', 4: '通知', 5: 'AI', 6: '平台对接', 7: '数据分析' },
+        typeLabel: { module: '模块', adapter: '适配器', driver: '驱动', cli: 'CLI 扩展' },
         usersDesc: '角色由工作台统一分发：admin / mod / user，所有 OAuth 接入方看到一致的角色。',
         role: '角色', ban: '封禁', unban: '解封', banned: '已封禁', normal: '正常', roleUpdated: '角色已更新',
         clientsDesc: '登记 OAuth 接入方：生态服务用 client 凭证走标准 OAuth 流程接入统一登录。',
@@ -59,7 +62,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         changePw: '修改密码（可选）', curPw: '当前密码', newPw: '新密码（至少 8 位）',
         save: '保存', saved: '已保存', avatarUpdated: '头像已更新', change: '更换',
         loginMethods: '登录方式', github: 'GitHub', codeberg: 'Codeberg', yunhu: '云湖', emailPw: '邮箱密码',
-        submitDesc: '提交新模块 / 适配器到生态商店。', imgTooLarge: '图片压缩后仍超过 100KB，请换更小的图', imgReadFail: '图片读取失败，请重试',
+        submitDesc: '提交新模块 / 适配器 / 驱动 / CLI 扩展到生态商店。', imgTooLarge: '图片压缩后仍超过 100KB，请换更小的图', imgReadFail: '图片读取失败，请重试',
         useOwnerLogo: (o) => `使用 @${o} 的头像作为 Logo`, logoPreviewEmpty: '未设置，将显示首字母方块', descCount: (n) => `${n} 字符（至少 10）`,
         errName: '仅字母 / 数字 / _ / -', errPackage: 'PyPI 包名仅限字母数字与 . _ -', errDesc: '描述至少 10 个字符', errRepo: '仓库需为 github.com 或 codeberg.org 地址',
         submitting: '提交中…', saving: '保存中…', unsaved: '有未提交的修改，离开将丢失。确定离开？', filled: '已自动填充', curLogo: '当前生效图标：',
@@ -112,7 +115,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         stat: { total: '生態模組', verified: '已驗證', unverified: '待驗證', users: '註冊使用者', release: '最新發布' },
         next: '接入指引', nextBody: '服務接入：在「接入應用」登記 client，用標準 OAuth 對接\n模組驗證：待驗證模組一鍵轉正\nCLI（規劃中）：epsdk build / epsdk push',
         loading: '載入中',
-        search: '搜尋模組 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待驗證', filterMine: '我的應用',
+        search: '搜尋模組 / 作者 / 包名…', filterAll: '全部', filterUnverified: '待驗證', filterMine: '我的應用', filterTypeAll: '全部類型',
         newModule: '提交新模組', name: '模組', status: '狀態', submitter: '提交者', official: '官方', mine: '我的',
         verified: '已驗證', unverified: '待驗證', verify: '轉正', revoke: '撤銷驗證', del: '刪除', edit: '編輯',
         noResults: '沒有匹配的模組', emptyList: '還沒有模組',
@@ -127,6 +130,7 @@ fTotpHint: '该账户已开启两步验证，操作时需输入认证器动态�
         submitModule: '提交模組', saveChanges: '保存修改', cancel: '取消',
         submitOk: '已提交，審核後上架', editOk: '修改已提交', dispatched: '已下發，稍後生效',
         cat: { 1: '工具', 2: '娛樂', 3: '管理', 4: '通知', 5: 'AI', 6: '平台對接', 7: '數據分析' },
+        typeLabel: { module: '模組', adapter: '介面卡', driver: '驅動', cli: 'CLI 擴充' },
         usersDesc: '角色由工作台統一分發：admin / mod / user，所有 OAuth 接入方看到一致的角色。',
         role: '角色', ban: '封禁', unban: '解封', banned: '已封禁', normal: '正常', roleUpdated: '角色已更新',
         clientsDesc: '登記 OAuth 接入方：生態服務用 client 憑證走標準 OAuth 流程接入統一登入。',
@@ -144,7 +148,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         changePw: '修改密碼（可選）', curPw: '當前密碼', newPw: '新密碼（至少 8 位）',
         save: '保存', saved: '已保存', avatarUpdated: '頭像已更新', change: '更換',
         loginMethods: '登入方式', github: 'GitHub', codeberg: 'Codeberg', yunhu: '雲湖', emailPw: '郵箱密碼',
-        submitDesc: '提交新模組 / 介面卡到生態商店。', imgTooLarge: '圖片壓縮後仍超過 100KB，請換更小的圖', imgReadFail: '圖片讀取失敗，請重試',
+        submitDesc: '提交新模組 / 介面卡 / 驅動 / CLI 擴充到生態商店。', imgTooLarge: '圖片壓縮後仍超過 100KB，請換更小的圖', imgReadFail: '圖片讀取失敗，請重試',
         useOwnerLogo: (o) => `使用 @${o} 的頭像作為 Logo`, logoPreviewEmpty: '未設定，將顯示首字母方塊', descCount: (n) => `${n} 字元（至少 10）`,
         errName: '僅字母 / 數字 / _ / -', errPackage: 'PyPI 套件名僅限字母數字與 . _ -', errDesc: '描述至少 10 個字元', errRepo: '倉庫需為 github.com 或 codeberg.org 地址',
         submitting: '提交中…', saving: '儲存中…', unsaved: '有未提交的修改，離開將遺失。確定離開？', filled: '已自動填充', curLogo: '目前生效圖示：',
@@ -197,7 +201,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         stat: { total: 'Modules', verified: 'Verified', unverified: 'Unverified', users: 'Users', release: 'Latest Release' },
         next: 'Getting Started', nextBody: 'Connect services: register a client under "OAuth Clients"\nVerify modules in one click\nCLI (planned): epsdk build / epsdk push',
         loading: 'Loading',
-        search: 'Search modules / authors / packages…', filterAll: 'All', filterUnverified: 'Unverified', filterMine: 'My Apps',
+        search: 'Search modules / authors / packages…', filterAll: 'All', filterUnverified: 'Unverified', filterMine: 'My Apps', filterTypeAll: 'All types',
         newModule: 'Submit Module', name: 'Module', status: 'Status', submitter: 'Submitter', official: 'Official', mine: 'Mine',
         verified: 'Verified', unverified: 'Unverified', verify: 'Verify', revoke: 'Revoke', del: 'Delete', edit: 'Edit',
         noResults: 'No matching modules', emptyList: 'No modules yet',
@@ -212,6 +216,7 @@ fTotpHint: '該帳戶已開啟兩步驗證，操作時需輸入認證器動態�
         submitModule: 'Submit', saveChanges: 'Save Changes', cancel: 'Cancel',
         submitOk: 'Submitted — listed after review', editOk: 'Changes submitted', dispatched: 'Dispatched — effective shortly',
         cat: { 1: 'Tools', 2: 'Fun', 3: 'Admin', 4: 'Notify', 5: 'AI', 6: 'Platform', 7: 'Analytics' },
+        typeLabel: { module: 'module', adapter: 'adapter', driver: 'driver', cli: 'CLI extension' },
         usersDesc: 'Roles (admin / mod / user) are distributed here; every OAuth client sees the same role.',
         role: 'Role', ban: 'Ban', unban: 'Unban', banned: 'Banned', normal: 'OK', roleUpdated: 'Role updated',
         clientsDesc: 'Register OAuth clients so ecosystem services log in via standard OAuth.',
@@ -229,7 +234,7 @@ sec2faOn: 'Enabled', sec2faOff: 'Disabled', sec2faEnable: 'Enable 2FA', sec2faDi
 sec2faSetupHint: 'Add the secret to your authenticator app (Google Authenticator / 1Password / Microsoft Authenticator), then enter a code to confirm. Losing the secret means losing access — store it safely.',
 sec2faKey: 'Secret', sec2faCode: 'Code', sec2faConfirm: 'Confirm', copy: 'Copy', sec2faScan: 'Scan the QR code with your authenticator app, or enter the secret below', sec2faEnabled: '2FA enabled', sec2faDisabled: '2FA disabled',
 fTotpHint: 'This account has 2FA enabled; actions require an authenticator code',
-        submitDesc: 'Submit a new module / adapter to the store.', imgTooLarge: 'Image still exceeds 100KB after compression — try a smaller one', imgReadFail: 'Failed to read the image, please retry',
+        submitDesc: 'Submit a new module / adapter / driver / CLI extension to the store.', imgTooLarge: 'Image still exceeds 100KB after compression — try a smaller one', imgReadFail: 'Failed to read the image, please retry',
         useOwnerLogo: (o) => `Use @${o}'s avatar as logo`, logoPreviewEmpty: 'Not set — a first-letter tile will be shown', descCount: (n) => `${n} chars (min 10)`,
         errName: 'Letters / digits / _ / - only', errPackage: 'PyPI names allow letters, digits and . _ -', errDesc: 'Description needs at least 10 characters', errRepo: 'Repository must be on github.com or codeberg.org',
         submitting: 'Submitting…', saving: 'Saving…', unsaved: 'You have unsaved changes. Leave anyway?', filled: 'Auto-filled', curLogo: 'Current logo:',
@@ -282,7 +287,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         stat: { total: 'モジュール', verified: '認証済み', unverified: '未認証', users: 'ユーザー', release: '最新リリース' },
         next: '始め方', nextBody: 'サービス接続：「接続アプリ」で client を登録\n未認証モジュールをワンクリック承認\nCLI（計画中）：epsdk build / epsdk push',
         loading: '読み込み中',
-        search: 'モジュール / 作者 / パッケージ名を検索…', filterAll: 'すべて', filterUnverified: '未認証', filterMine: '自分のアプリ',
+        search: 'モジュール / 作者 / パッケージ名を検索…', filterAll: 'すべて', filterUnverified: '未認証', filterMine: '自分のアプリ', filterTypeAll: '全タイプ',
         newModule: '新規モジュール', name: 'モジュール', status: '状態', submitter: '投稿者', official: '公式', mine: '自分',
         verified: '認証済み', unverified: '未認証', verify: '承認', revoke: '承認取消', del: '削除', edit: '編集',
         noResults: '一致するモジュールなし', emptyList: 'モジュールはまだありません',
@@ -297,6 +302,7 @@ confirm: 'OK', docsLoading: 'Loading docs…', docsMissing: 'Doc not found', doc
         submitModule: '送信', saveChanges: '変更を保存', cancel: 'キャンセル',
         submitOk: '送信しました。審査後に掲載', editOk: '変更を送信しました', dispatched: '発行しました。まもなく反映',
         cat: { 1: 'ツール', 2: 'エンタメ', 3: '管理', 4: '通知', 5: 'AI', 6: 'プラットフォーム', 7: '分析' },
+        typeLabel: { module: 'モジュール', adapter: 'アダプタ', driver: 'ドライバー', cli: 'CLI 拡張' },
         usersDesc: 'ロール（admin / mod / user）はここで配布。すべての OAuth 接続先に同じロールが渡ります。',
         role: 'ロール', ban: 'BAN', unban: '解除', banned: 'BAN 済み', normal: '正常', roleUpdated: 'ロールを更新しました',
         clientsDesc: 'OAuth 接続アプリを登録すると、標準 OAuth でログインできます。',
@@ -314,7 +320,7 @@ sec2faOn: '有効', sec2faOff: '無効', sec2faEnable: '2FA を有効化', sec2f
 sec2faSetupHint: '認証アプリ（Google Authenticator / 1Password / Microsoft Authenticator など）にシークレットを手動登録し、コードを入力して確定します。シークレットを失うとログインできません。',
 sec2faKey: 'シークレット', sec2faCode: 'コード', sec2faConfirm: '確定', copy: 'コピー', sec2faScan: '認証アプリで QR コードをスキャンするか、下のシークレットを入力してください', sec2faEnabled: '2FA を有効にしました', sec2faDisabled: '2FA を無効にしました',
 fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コードが必要です',
-        submitDesc: '新しいモジュール / アダプタをストアへ提出します。', imgTooLarge: '圧縮後も 100KB を超えています。より小さい画像をお試しください', imgReadFail: '画像の読み込みに失敗しました。再試行してください',
+        submitDesc: '新しいモジュール / アダプタ / ドライバー / CLI 拡張をストアへ提出します。', imgTooLarge: '圧縮後も 100KB を超えています。より小さい画像をお試しください', imgReadFail: '画像の読み込みに失敗しました。再試行してください',
         useOwnerLogo: (o) => `@${o} のアバターをロゴに使う`, logoPreviewEmpty: '未設定。先頭文字タイルが表示されます', descCount: (n) => `${n} 文字（最小 10）`,
         errName: '英数字と _ - のみ', errPackage: 'PyPI 名は英数字と . _ - のみ', errDesc: '説明は 10 文字以上', errRepo: 'リポジトリは github.com / codeberg.org のみ',
         submitting: '送信中…', saving: '保存中…', unsaved: '未送信の変更があります。破棄して移動しますか？', filled: '自動入力しました', curLogo: '現在のロゴ：',
@@ -367,7 +373,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         stat: { total: 'Модулей', verified: 'Проверено', unverified: 'Не проверено', users: 'Пользователей', release: 'Релиз' },
         next: 'С чего начать', nextBody: 'Подключение сервисов: клиент в разделе «OAuth-клиенты»\nВерификация модулей в один клик\nCLI (в планах): epsdk build / epsdk push',
         loading: 'Загрузка',
-        search: 'Поиск по модулям / авторам / пакетам…', filterAll: 'Все', filterUnverified: 'Не проверены', filterMine: 'Мои приложения',
+        search: 'Поиск по модулям / авторам / пакетам…', filterAll: 'Все', filterUnverified: 'Не проверены', filterMine: 'Мои приложения', filterTypeAll: 'Все типы',
         newModule: 'Новый модуль', name: 'Модуль', status: 'Статус', submitter: 'Автор', official: 'Официальный', mine: 'Мой',
         verified: 'Проверен', unverified: 'Не проверен', verify: 'Подтвердить', revoke: 'Отозвать', del: 'Удалить', edit: 'Изменить',
         noResults: 'Ничего не найдено', emptyList: 'Модулей пока нет',
@@ -382,6 +388,7 @@ fTotpHint: 'このアカウントは 2FA が有効です。操作時に認証コ
         submitModule: 'Отправить', saveChanges: 'Сохранить', cancel: 'Отмена',
         submitOk: 'Отправлено — появится после проверки', editOk: 'Правка отправлена', dispatched: 'Отправлено, скоро применится',
         cat: { 1: 'Инструменты', 2: 'Развлечения', 3: 'Управление', 4: 'Уведомления', 5: 'AI', 6: 'Платформы', 7: 'Аналитика' },
+        typeLabel: { module: 'модуль', adapter: 'адаптер', driver: 'драйвер', cli: 'CLI-расширение' },
         usersDesc: 'Роли (admin / mod / user) раздаются здесь — все OAuth-клиенты видят одну и ту же роль.',
         role: 'Роль', ban: 'Бан', unban: 'Разбан', banned: 'Бан', normal: 'ОК', roleUpdated: 'Роль обновлена',
         clientsDesc: 'Регистрируйте OAuth-клиентов — сервисы входят через стандартный OAuth.',
@@ -399,7 +406,7 @@ sec2faOn: 'Включена', sec2faOff: 'Выключена', sec2faEnable: 'В
 sec2faSetupHint: 'Добавьте секрет в приложение-аутентификатор (Google Authenticator / 1Password / Microsoft Authenticator) и введите код для подтверждения. Потеря секрета означает потерю доступа — сохраните его.',
 sec2faKey: 'Секрет', sec2faCode: 'Код', sec2faConfirm: 'Подтвердить', copy: 'Копировать', sec2faScan: 'Отсканируйте QR-код в приложении-аутентификаторе или введите секрет ниже', sec2faEnabled: '2FA включена', sec2faDisabled: '2FA отключена',
 fTotpHint: 'Для этого аккаунта включена 2FA; действия требуют код аутентификатора',
-        submitDesc: 'Отправка нового модуля / адаптера в магазин.', imgTooLarge: 'После сжатия изображение всё ещё больше 100КБ — возьмите меньше', imgReadFail: 'Не удалось прочитать изображение, попробуйте снова',
+        submitDesc: 'Отправка нового модуля / адаптера / драйвера / CLI-расширения в магазин.', imgTooLarge: 'После сжатия изображение всё ещё больше 100КБ — возьмите меньше', imgReadFail: 'Не удалось прочитать изображение, попробуйте снова',
         useOwnerLogo: (o) => `Использовать аватар @${o} как логотип`, logoPreviewEmpty: 'Не задан — будет показана плитка с первой буквой', descCount: (n) => `${n} симв. (мин. 10)`,
         errName: 'Только латиница, цифры, _ и -', errPackage: 'Имена PyPI: латиница, цифры, . _ -', errDesc: 'Описание — минимум 10 символов', errRepo: 'Репозиторий только на github.com / codeberg.org',
         submitting: 'Отправка…', saving: 'Сохранение…', unsaved: 'Есть несохранённые изменения. Уйти?', filled: 'Заполнено автоматически', curLogo: 'Текущий логотип:',
@@ -449,6 +456,10 @@ const t = (key) => {
     for (const p of path) v = v && v[p];
     return typeof v === 'function' ? v : (v !== undefined ? v : key);
 };
+// 类型展示名：查 i18n typeLabel 字典，缺失时回退类型原值
+const typeLabel = ty => { const m = t('typeLabel'); return (m && typeof m === 'object' && m[ty]) || ty; };
+// 列表角标：module 为默认形态不显示角标，其余类型显示 i18n 标签
+const typeTag = ty => ({ module: '' })[ty] ?? typeLabel(ty);
 
 // ═══ 状态 ═══
 const S = {
@@ -462,6 +473,7 @@ const S = {
     twofaChallenge: null,
     twofaSetup: null,
     modFilter: 'all',
+    modTypeFilter: 'all',
     modSearch: '',
     modDetail: null,   // 当前打开的模块（详情视图）
 };
@@ -1123,6 +1135,9 @@ async function viewModules(v) {
             <div class="filter-pills">
                 ${['all', 'unverified', 'mine'].map(f => `<button class="pill ${filter === f ? 'active' : ''}" data-filter="${f}">${esc(t('filter' + f.charAt(0).toUpperCase() + f.slice(1)))}</button>`).join('')}
             </div>
+            <div class="filter-pills">
+                ${['all', ...TYPES].map(ty => `<button class="pill ${(S.modTypeFilter || 'all') === ty ? 'active' : ''}" data-typefilter="${ty}">${esc(ty === 'all' ? t('filterTypeAll') : typeLabel(ty))}</button>`).join('')}
+            </div>
             <span style="flex:1"></span>
             <span class="toolbar-actions">
                 <button class="btn sm ghost" id="sel-mode">${I.check.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(t('selectMode'))}</button>
@@ -1140,6 +1155,7 @@ async function viewModules(v) {
 
     v.querySelector('#go-submit').onclick = () => navTo('submit');
     v.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.modFilter = b.dataset.filter; loadView(); });
+    v.querySelectorAll('[data-typefilter]').forEach(b => b.onclick = () => { S.modTypeFilter = b.dataset.typefilter; loadView(); });
     const qInput = v.querySelector('#mod-q');
     qInput.oninput = () => { S.modSearch = qInput.value; renderModRows(v); };
     qInput.onkeydown = (e) => { if (e.key === 'Enter') renderModRows(v); };
@@ -1177,6 +1193,7 @@ function renderModRows(v) {
     let ms = S.modules;
     if (S.modFilter === 'unverified') ms = ms.filter(m => !m.verified);
     if (S.modFilter === 'mine') ms = ms.filter(m => m.mine);
+    if (S.modTypeFilter && S.modTypeFilter !== 'all') ms = ms.filter(m => m.type === S.modTypeFilter);
     if (q) ms = ms.filter(m => (m.name + ' ' + m.submitted_by + ' ' + m.package).toLowerCase().includes(q));
     if (!S.modSel) S.modSel = new Set();
     const selMode = !!S.modSelectMode;
@@ -1192,7 +1209,7 @@ function renderModRows(v) {
         ${selMode ? `<td class="c-sel"><input type="checkbox" class="mod-sel" data-key="${esc(key)}" ${sel ? 'checked' : ''}></td>` : ''}
         <td class="c-name" ${selMode ? '' : 'style="padding-left:20px"'}><div style="display:flex;align-items:center;gap:12px">
             ${modLogoHtml(m, 38)}
-            <div><b>${esc(m.name)}</b> <span class="muted" style="font-size:11px">${m.type === 'adapter' ? 'adapter' : ''}${m.official ? ' · ' + esc(t('official')) : ''}</span>
+            <div><b>${esc(m.name)}</b> <span class="muted" style="font-size:11px">${esc(typeTag(m.type))}${m.official ? ' · ' + esc(t('official')) : ''}</span>
             <br><span class="muted" style="font-size:11px">${esc((m.description || '').split('|')[0].trim().slice(0, 46))}</span></div>
         </div></td>
         <td class="c-status">${m.verified ? `<span class="badge verified">${esc(t('verified'))}</span>` : `<span class="badge unverified">${esc(t('unverified'))}</span>`}${m.mine ? ` <span class="badge role">${esc(t('mine'))}</span>` : ''}${busy ? ` <span class="badge ${m.pending.status === 'stale' ? 'unverified' : 'role'}">${esc(((t('opLabel') || {})[m.pending.action] || m.pending.action) + ' ' + (m.pending.status === 'stale' ? t('opStale') : t('opPending')))}</span>` : ''}</td>
@@ -1334,7 +1351,7 @@ async function viewDomains(v) {
     const myMods = (modData.modules || []).filter(x => x.mine);
     const sel = $('#dm-module');
     sel.innerHTML = myMods.length
-        ? myMods.map(m => `<option value="${esc(m.type + ':' + esc(m.name))}">${esc(m.name)} (${m.type})</option>`).join('')
+        ? myMods.map(m => `<option value="${esc(m.type + ':' + esc(m.name))}">${esc(m.name)} (${esc(typeLabel(m.type))})</option>`).join('')
         : `<option value="">—</option>`;
 
     // ── 模块详情「申请域名」入口的预填 ──
@@ -1477,7 +1494,7 @@ async function viewDomains(v) {
                 <a href="https://${esc(row.fqdn)}" target="_blank" rel="noopener" class="mono" style="font-weight:600;font-size:14px;color:inherit">${esc(row.fqdn)}</a>
                 ${statusBadge(row.status)}
                 ${row.public === 0 ? `<span class="badge" style="font-size:11px;padding:2px 8px;border:1px solid var(--bd,#e5e8ec);border-radius:999px;color:var(--tx-s,#5f6b7a)">${esc(dm('notPublic'))}</span>` : ''}
-                <span class="muted" style="font-size:12px">${esc(modeLabel(row.mode))} · ${esc(row.module_name)} (${row.module_type})${staff() && domData.all && row.owner_username ? ' · @' + esc(row.owner_username) : ''}</span>
+                <span class="muted" style="font-size:12px">${esc(modeLabel(row.mode))} · ${esc(row.module_name)} (${esc(typeLabel(row.module_type))})${staff() && domData.all && row.owner_username ? ' · @' + esc(row.owner_username) : ''}</span>
                 ${rowTargetText(row) ? `<span class="mono muted" style="font-size:11px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(rowTargetText(row))}</span>` : ''}
                 <span style="flex:1"></span>
                 ${row.mode === 'upload' && row.status !== 'disabled' ? `<button class="btn ghost sm" data-dm-reup="${esc(row.label)}">${esc(dm('reupload'))}</button><input type="file" accept=".zip" hidden data-dm-file="${esc(row.label)}">` : ''}
@@ -1559,7 +1576,7 @@ function viewModuleDetail(v) {
                     ${m.official ? `<span class="badge role">${esc(t('official'))}</span>` : ''}
                     ${m.mine ? `<span class="badge role">${esc(t('mine'))}</span>` : ''}
                 </div>
-                <div class="muted" style="font-size:12px;margin-top:4px">${esc(m.package || '')} · ${m.type} · ${esc(m.submitted_by || '')}</div>
+                <div class="muted" style="font-size:12px;margin-top:4px">${esc(m.package || '')} · ${esc(typeLabel(m.type))} · ${esc(m.submitted_by || '')}</div>
             </div>
             <div style="display:flex;gap:8px">
                 ${m.repository ? `<a class="btn ghost sm" href="${esc(m.repository)}" target="_blank" rel="noopener">${I.ext.replace('<svg', '<svg style="width:13px;height:13px"')} GitHub</a>` : ''}
@@ -1735,7 +1752,7 @@ function viewSubmit(v) {
         <div class="card" style="max-width:860px">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
                 <div class="field"><label>${esc(t('fName'))} *</label><input id="sb-name" placeholder="MyModule"></div>
-                <div class="field"><label>${esc(t('fType'))} *</label><select id="sb-type"><option value="module">module</option><option value="adapter">adapter</option></select></div>
+                <div class="field"><label>${esc(t('fType'))} *</label><select id="sb-type">${TYPES.map(ty => `<option value="${ty}">${esc(typeLabel(ty))}</option>`).join('')}</select></div>
             </div>
             <div class="field"><label>${esc(t('fPackage'))} *</label><input id="sb-package" placeholder="ErisPulse-MyModule"></div>
             <div class="field"><label>${esc(t('fDesc'))} *</label><textarea id="sb-desc" rows="3"></textarea><div class="hint sb-count" hidden></div></div>
@@ -2216,7 +2233,7 @@ async function viewClaims(v) {
         <div class="card"><table id="cl-table"><thead><tr><th>${esc(t('fName'))}</th><th>${esc(t('submitter'))}</th><th>${esc(t('clReason'))}</th><th></th></tr></thead></table></div>`;
     const data = await api('/api/admin/claims');
     v.querySelector('#cl-table').innerHTML += `<tbody>${((data.claims || []).map(c => `<tr>
-        <td><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(c.module_type)}</span></td>
+        <td><b>${esc(c.module_name)}</b> <span class="muted" style="font-size:11px">${esc(typeLabel(c.module_type))}</span></td>
         <td><b>@${esc(c.username)}</b></td>
         <td class="muted" style="font-size:12px;max-width:280px">${esc(c.reason || '—')}</td>
         <td style="white-space:nowrap">

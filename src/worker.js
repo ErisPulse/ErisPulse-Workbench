@@ -37,6 +37,13 @@ const OAUTH_TOKEN_TTL_S = 30 * 86400;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const AVATAR_MAX = 1024 * 1024;
 
+// ── 商店条目类型：与 ErisPulse-ModuleRepo/packages.json 顶层容器一致 ──
+const TYPES = ['module', 'adapter', 'driver', 'cli'];
+const TYPE_CONTAINER = { module: 'modules', adapter: 'adapters', driver: 'drivers', cli: 'clis' };
+const CONTAINER_TYPE = Object.fromEntries(Object.entries(TYPE_CONTAINER).map(([ty, c]) => [c, ty]));
+const TYPE_LABEL = { module: '模块', adapter: '适配器', driver: '驱动', cli: 'CLI 扩展' };
+const isType = ty => TYPES.includes(ty);
+
 // ── 图床（img.erisdev.com）：R2 桶 + 自定义域公开读；写入经下方 images 接口，强制 WebP ──
 const IMG_BUCKET = 'erispulse-img';
 const IMG_PUBLIC_BASE = 'https://img.erisdev.com';
@@ -368,17 +375,17 @@ async function notifyModuleApplied(env, db, op) {
         const base = 'ErisPulse 模块商店';
         if (action === 'delete') {
             subject = `[${base}] 模块已删除：${op.name}`;
-            text = `你的${op.type === 'adapter' ? '适配器' : '模块'}「${op.name}」已从商店删除。\n如非本人操作或存在疑问，请联系管理员。`;
+            text = `你的${TYPE_LABEL[op.type] || TYPE_LABEL.module}「${op.name}」已从商店删除。\n如非本人操作或存在疑问，请联系管理员。`;
         } else if (action === 'submit') {
             subject = `[${base}] 模块已收录：${op.name}`;
-            text = `你提交的${op.type === 'adapter' ? '适配器' : '模块'}「${op.name}」已进入商店索引（当前为待验证状态）。\n管理员审核通过后会再次邮件通知。`;
+            text = `你提交的${TYPE_LABEL[op.type] || TYPE_LABEL.module}「${op.name}」已进入商店索引（当前为待验证状态）。\n管理员审核通过后会再次邮件通知。`;
         } else if (action === 'verify') {
             if (op.verified) {
                 subject = `[${base}] 模块已转正：${op.name}`;
-                text = `恭喜！你的${op.type === 'adapter' ? '适配器' : '模块'}「${op.name}」已通过审核，成为商店已验证条目。`;
+                text = `恭喜！你的${TYPE_LABEL[op.type] || TYPE_LABEL.module}「${op.name}」已通过审核，成为商店已验证条目。`;
             } else {
                 subject = `[${base}] 模块已取消验证：${op.name}`;
-                text = `你的${op.type === 'adapter' ? '适配器' : '模块'}「${op.name}」已被取消验证。\n如有疑问请联系管理员。`;
+                text = `你的${TYPE_LABEL[op.type] || TYPE_LABEL.module}「${op.name}」已被取消验证。\n如有疑问请联系管理员。`;
             }
         } else return; // edit 等字段修改不属状态变更
         const u = await db.prepare('SELECT email, display_name FROM users WHERE uid = ?1').bind(op.target_uid).first();
@@ -674,7 +681,7 @@ async function ensureTables(db) {
 
 // raw.githubusercontent 的 CDN 会缓存旧内容：查询串变化即视为不同资源，用于拿到刚提交后的快照
 const packagesUrl = () => 'https://raw.githubusercontent.com/ErisPulse/ErisPulse-ModuleRepo/2x/packages.json?t=' + Date.now();
-const containerOf = (packages, type) => (type === 'adapter' ? packages.adapters : packages.modules) || {};
+const containerOf = (packages, type) => packages[TYPE_CONTAINER[type] || TYPE_CONTAINER.module] || {};
 
 // 快照是否已体现该操作的目标状态（用于「确认生效后才结清」）
 function opTargetMet(packages, op) {
@@ -861,11 +868,11 @@ async function listModules(env, request) {
     const uids = user ? new Set([...(await db.prepare('SELECT provider, provider_uid FROM identities WHERE uid=?1').bind(user.uid).all().then(r => r.results || []).catch(() => []))
         .map(r => r.provider + ':' + r.provider_uid), 'wb:' + user.uid]) : new Set();
 
-    const containers = { modules: packages.modules || {}, adapters: packages.adapters || {} };
+    const containers = Object.fromEntries(TYPES.map(ty => [TYPE_CONTAINER[ty], packages[TYPE_CONTAINER[ty]] || {}]));
     for (const op of (pending.results || [])) {
         // stale（超时未确认）只打标记不投影：避免把未生效的变更显示成已生效
         if (op.status !== 'pending') continue;
-        const container = containers[op.type === 'adapter' ? 'adapters' : 'modules'];
+        const container = containers[TYPE_CONTAINER[op.type] || TYPE_CONTAINER.module];
         if (op.action === 'submit') {
             // 提交：工作台本地构造条目（workflow 完成前先展示）
             if (!container[op.name]) {
@@ -902,7 +909,7 @@ async function listModules(env, request) {
         }
     }
 
-    // 查询参数过滤（CLI 友好）：?name= 精确单条 / ?q= 模糊搜索 / ?type=module|adapter / ?verified=0|1
+    // 查询参数过滤（CLI 友好）：?name= 精确单条 / ?q= 模糊搜索 / ?type=module|adapter|driver|cli / ?verified=0|1
     const sp = request.url ? new URL(request.url).searchParams : new URLSearchParams();
     const qName = sp.get('name');
     const qText = (sp.get('q') || '').toLowerCase().trim();
@@ -912,7 +919,7 @@ async function listModules(env, request) {
     const out = [];
     for (const [cat, dict] of Object.entries(containers)) {
         for (const [name, info] of Object.entries(dict)) {
-            const type = cat === 'adapters' ? 'adapter' : 'module';
+            const type = CONTAINER_TYPE[cat] || 'module';
             if (qType && type !== qType) continue;
             if (qName && name !== qName) continue;
             if (qText) {
@@ -1480,13 +1487,12 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
             // ═══ 模块归属认领 ═══
             if (path === '/api/modules/claim' && method === 'POST') {
                 const b = await request.json().catch(() => ({}));
-                if (!b.name || !b.type) return fail('VALIDATION', 400, '参数不完整');
+                if (!b.name || !isType(b.type)) return fail('VALIDATION', 400, '参数不完整');
                 // 已是所有者（含 OAuth 自动认领）则无需申请
                 const pkgResp = await fetch('https://raw.githubusercontent.com/ErisPulse/ErisPulse-ModuleRepo/2x/packages.json', { cf: { cacheEverything: true, cacheTtl: 120 } });
                 if (!pkgResp.ok) return fail('UPSTREAM', 502, 'packages.json 获取失败');
                 const packages = await pkgResp.json();
-                const container = b.type === 'adapter' ? 'adapters' : 'modules';
-                const info = (packages[container] || {})[b.name];
+                const info = containerOf(packages, b.type)[b.name];
                 if (!info) return fail('NOT_FOUND', 404, '模块不存在');
                 const uids = await myUids();
                 if (uids.has(info.submitted_by_uid || '')) return fail('ALREADY_OWNER', 400, '你已是该模块的所有者');
@@ -1735,7 +1741,7 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                 let objectName = '';
                 if (kind === 'logo') {
                     const modName = String(b.module_name || ''), modType = String(b.module_type || 'module');
-                    if (!/^[A-Za-z0-9_-]+$/.test(modName) || !['module', 'adapter'].includes(modType)) return freason('VALIDATION', 400, 'bad_module', 'invalid module name or type');
+                    if (!/^[A-Za-z0-9_-]+$/.test(modName) || !isType(modType)) return freason('VALIDATION', 400, 'bad_module', 'invalid module name or type');
                     if (!isStaff(me)) {
                         const cached = await getCachedPackages(db);
                         const info = cached.packages ? containerOf(cached.packages, modType)[modName] : null;
@@ -1748,7 +1754,7 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                     // 提交新模块时的预上传：模块尚未进索引。仅当该名字未被占用时放行，
                     // 防止冒用他人模块名覆盖其 logo；未完成提交的残留对象在同名模块提交时被覆盖
                     const modName = String(b.module_name || ''), modType = String(b.module_type || 'module');
-                    if (!/^[A-Za-z0-9_-]+$/.test(modName) || !['module', 'adapter'].includes(modType)) return freason('VALIDATION', 400, 'bad_module', 'invalid module name or type');
+                    if (!/^[A-Za-z0-9_-]+$/.test(modName) || !isType(modType)) return freason('VALIDATION', 400, 'bad_module', 'invalid module name or type');
                     const cached = await getCachedPackages(db);
                     if (cached.packages && containerOf(cached.packages, modType)[modName]) return freason('CONFLICT', 409, 'module_exists', 'this module already exists; edit it to change its logo');
                     objectName = modName;
@@ -1775,7 +1781,8 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
             // 操作状态查询：?name=&type= 查单个模块最近操作；缺省返回自己的最近操作
             if (path === '/api/modules/ops' && method === 'GET') {
                 const name = url.searchParams.get('name');
-                const type = url.searchParams.get('type') === 'adapter' ? 'adapter' : 'module';
+                const qType = url.searchParams.get('type');
+                const type = isType(qType) ? qType : 'module';
                 let rows;
                 if (name) {
                     const r = await listModules(env, request);
@@ -1838,7 +1845,7 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                 if (!env.CF_DNS_TOKEN || !env.CF_ZONE_ID) return fail('UNCONFIGURED', 503, 'hosted domains not configured (CF_DNS_TOKEN / CF_ZONE_ID missing)');
                 const mode = String(b.mode || 'git');
                 if (!['git', 'redirect', 'dns'].includes(mode)) return freason('VALIDATION', 400, 'bad_mode', 'mode must be git, redirect or dns');
-                if (!b.module_name || !['module', 'adapter'].includes(b.module_type)) return freason('VALIDATION', 400, 'module_missing', 'missing module_name or module_type');
+                if (!b.module_name || !isType(b.module_type)) return freason('VALIDATION', 400, 'module_missing', 'missing module_name or module_type');
                 const label = String(b.label || '').trim().toLowerCase();
                 const labelErr = await checkDomainLabel(db, label);
                 if (labelErr) return freason('VALIDATION', 400, labelErr[0], labelErr[1]);
@@ -2205,7 +2212,7 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                 if (!/^https:\/\/(github\.com|codeberg\.org)\//.test(String(b.repository))) return fail('VALIDATION', 400, '仓库地址需为 github/codeberg');
                 const catId = parseInt(b.category, 10);
                 if (![1, 2, 3, 4, 5, 6, 7].includes(catId)) return fail('VALIDATION', 400, '分类编号 1-7');
-                if (!['module', 'adapter'].includes(b.type)) return fail('VALIDATION', 400, '类型为 module/adapter');
+                if (!isType(b.type)) return fail('VALIDATION', 400, '类型为 module/adapter/driver/cli');
                 const logoErr = checkLogo(b.logo);
                 if (logoErr) return fail('VALIDATION', 400, logoErr);
 
@@ -2258,15 +2265,14 @@ button{border:none;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;fon
                 const b = await request.json().catch(() => ({}));
                 const totpErr = await requireTotp(db, me, b);
                 if (totpErr) return totpErr;
-                if (!b.name || !b.type || !b.action) return fail('VALIDATION', 400, '参数不完整');
+                if (!b.name || !isType(b.type) || !b.action) return fail('VALIDATION', 400, '参数不完整');
 
                 // 所有权：非 staff 必须是模块所有者
                 if (!isStaff(me)) {
                     const pkgResp = await fetch('https://raw.githubusercontent.com/ErisPulse/ErisPulse-ModuleRepo/2x/packages.json', { cf: { cacheEverything: true, cacheTtl: 120 } });
                     if (!pkgResp.ok) return fail('UPSTREAM', 502, 'packages.json 获取失败');
                     const packages = await pkgResp.json();
-                    const container = b.type === 'adapter' ? 'adapters' : 'modules';
-                    const info = (packages[container] || {})[b.name];
+                    const info = containerOf(packages, b.type)[b.name];
                     if (!info) return fail('NOT_FOUND', 404, '模块不存在');
                     const uids = await myUids();
                     if (!uids.has(info.submitted_by_uid || '')) return fail('FORBIDDEN', 403, '仅所有者或管理员可管理该模块');
