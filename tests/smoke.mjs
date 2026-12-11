@@ -456,6 +456,9 @@ async function testI18nParity() {
     for (const l of locales) {
         check(l + ' logo 文案为 256KB', String(T[l].fLogoHint).includes('256') && String(T[l].imgTooLarge).includes('256'));
     }
+    for (const l of locales) {
+        check(l + ' clSubmitted 不承诺邮件通知', !/邮件|郵件|mail|メール|почт/i.test(String(T[l].clSubmitted)));
+    }
 }
 
 async function testRouting() {
